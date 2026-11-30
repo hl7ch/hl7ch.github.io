@@ -550,10 +550,10 @@
       : 'published';
     return `<div class="version-row ${cls}">
       <span class="${badge.cls}">${badge.text}</span>
+      <span class="version-chip">${chips.join('')}</span>
       <span class="vno">v${escapeHtml(v.version || '—')}</span>
       <span class="fhir">${escapeHtml(fhirStr)}</span>
       <span class="date">${fmtDate(v.date)}</span>
-      <span class="version-chip">${chips.join('')}</span>
     </div>`;
   }
 
