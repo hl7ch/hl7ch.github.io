@@ -1,0 +1,341 @@
+# CH ELM Results Laboratory Observation Genotyping - CH ELM (R4) v1.16.0
+
+## ValueSet: CH ELM Results Laboratory Observation Genotyping 
+
+ **References** 
+
+* [CH ELM Observation Results for Genotyping](StructureDefinition-ch-elm-observation-results-laboratory-genotyping.md)
+* [CH ELM Observation Results for Genotyping (strict)](StructureDefinition-ch-elm-observation-results-laboratory-genotyping-strict.md)
+
+### Logical Definition (CLD)
+
+ 
+
+### Expansion
+
+-------
+
+ [Description of the above table(s)](http://build.fhir.org/ig/FHIR/ig-guidance/readingIgs.html#terminology). 
+
+
+
+## Resource Content
+
+```json
+{
+  "resourceType" : "ValueSet",
+  "id" : "ch-elm-results-laboratory-observation-geno",
+  "url" : "http://fhir.ch/ig/ch-elm/ValueSet/ch-elm-results-laboratory-observation-geno",
+  "version" : "1.16.0",
+  "name" : "ChElmResultsLaboratoryObservationGeno",
+  "title" : "CH ELM Results Laboratory Observation Genotyping",
+  "status" : "active",
+  "experimental" : false,
+  "date" : "2026-11-30T10:22:50+00:00",
+  "publisher" : "Federal Office of Public Health FOPH",
+  "contact" : [{
+    "name" : "Federal Office of Public Health FOPH",
+    "telecom" : [{
+      "system" : "url",
+      "value" : "https://www.bag.admin.ch/bag/en/home/das-bag/kontakt-standort.html"
+    }]
+  }],
+  "description" : "This CH ELM value set includes the codes for the laboratory genotyping test results.",
+  "jurisdiction" : [{
+    "coding" : [{
+      "system" : "urn:iso:std:iso:3166",
+      "code" : "CH"
+    }]
+  }],
+  "copyright" : "CC0-1.0",
+  "compose" : {
+    "include" : [{
+      "system" : "http://snomed.info/sct",
+      "concept" : [{
+        "code" : "1087501000112108",
+        "display" : "Carbapenemase-producing Buttiauxella"
+      },
+      {
+        "code" : "1089101000112105",
+        "display" : "Carbapenemase-producing Citrobacter amalonaticus"
+      },
+      {
+        "code" : "1089301000112107",
+        "display" : "Carbapenemase-producing Citrobacter braakii"
+      },
+      {
+        "code" : "1089501000112101",
+        "display" : "Carbapenemase-producing Citrobacter"
+      },
+      {
+        "code" : "1089701000112106",
+        "display" : "Carbapenemase-producing Citrobacter farmeri"
+      },
+      {
+        "code" : "1089901000112108",
+        "display" : "Carbapenemase-producing Citrobacter freundii"
+      },
+      {
+        "code" : "1090201000112105",
+        "display" : "Carbapenemase-producing Citrobacter gillenii"
+      },
+      {
+        "code" : "1090401000112109",
+        "display" : "Carbapenemase-producing Citrobacter koseri"
+      },
+      {
+        "code" : "1090601000112107",
+        "display" : "Carbapenemase-producing Citrobacter murliniae"
+      },
+      {
+        "code" : "1091001000112109",
+        "display" : "Carbapenemase-producing Citrobacter sedlakii"
+      },
+      {
+        "code" : "1091201000112104",
+        "display" : "Carbapenemase-producing Citrobacter werkmanii"
+      },
+      {
+        "code" : "1091401000112100",
+        "display" : "Carbapenemase-producing Citrobacter youngae"
+      },
+      {
+        "code" : "1092401000112105",
+        "display" : "Carbapenemase-producing Cronobacter sakazakii"
+      },
+      {
+        "code" : "1093401000112101",
+        "display" : "Carbapenemase-producing Enterobacter"
+      },
+      {
+        "code" : "1093601000112103",
+        "display" : "Carbapenemase-producing Enterobacter asburiae"
+      },
+      {
+        "code" : "1094301000112105",
+        "display" : "Carbapenemase-producing Enterobacter hormaechei"
+      },
+      {
+        "code" : "1096401000112106",
+        "display" : "Carbapenemase-producing Hafnia"
+      },
+      {
+        "code" : "1096601000112109",
+        "display" : "Carbapenemase-producing Hafnia alvei"
+      },
+      {
+        "code" : "1096801000112108",
+        "display" : "Carbapenemase-producing Klebsiella"
+      },
+      {
+        "code" : "1097701000112102",
+        "display" : "Carbapenemase-producing Klebsiella pneumoniae subsp. ozaenae"
+      },
+      {
+        "code" : "1098201000112108",
+        "display" : "Carbapenemase-producing Klebsiella pneumoniae"
+      },
+      {
+        "code" : "1099001000112108",
+        "display" : "Carbapenemase-producing Kluyvera"
+      },
+      {
+        "code" : "1099201000112103",
+        "display" : "Carbapenemase-producing Kluyvera ascorbata"
+      },
+      {
+        "code" : "1099401000112104",
+        "display" : "Carbapenemase-producing Kluyvera cryocrescens"
+      },
+      {
+        "code" : "1099601000112101",
+        "display" : "Carbapenemase-producing Kluyvera georgiana"
+      },
+      {
+        "code" : "1099801000112102",
+        "display" : "Carbapenemase-producing Kluyvera intermedia"
+      },
+      {
+        "code" : "1100001000112108",
+        "display" : "Carbapenemase-producing Leclercia"
+      },
+      {
+        "code" : "1100201000112103",
+        "display" : "Carbapenemase-producing Leclercia adecarboxylata"
+      },
+      {
+        "code" : "1101201000112109",
+        "display" : "Carbapenemase-producing Moellerella wisconsensis"
+      },
+      {
+        "code" : "1101401000112108",
+        "display" : "Carbapenemase-producing Morganella"
+      },
+      {
+        "code" : "1101601000112106",
+        "display" : "Carbapenemase-producing Morganella morganii"
+      },
+      {
+        "code" : "1101801000112105",
+        "display" : "Carbapenemase-producing Morganella morganii subspecies morganii"
+      },
+      {
+        "code" : "1102001000112107",
+        "display" : "Carbapenemase-producing Pantoea"
+      },
+      {
+        "code" : "1102201000112102",
+        "display" : "Carbapenemase-producing Pantoea agglomerans"
+      },
+      {
+        "code" : "1102601000112100",
+        "display" : "Carbapenemase-producing Proteus"
+      },
+      {
+        "code" : "1103001000112103",
+        "display" : "Carbapenemase-producing Proteus mirabilis"
+      },
+      {
+        "code" : "1103201000112108",
+        "display" : "Carbapenemase-producing Proteus penneri"
+      },
+      {
+        "code" : "1103601000112105",
+        "display" : "Carbapenemase-producing Providencia"
+      },
+      {
+        "code" : "1104001000112101",
+        "display" : "Carbapenemase-producing Providencia rettgeri"
+      },
+      {
+        "code" : "1105401000112106",
+        "display" : "Carbapenemase-producing Raoultella ornithinolytica"
+      },
+      {
+        "code" : "1105601000112109",
+        "display" : "Carbapenemase-producing Raoultella planticola"
+      },
+      {
+        "code" : "1105801000112108",
+        "display" : "Carbapenemase-producing Raoultella terrigena"
+      },
+      {
+        "code" : "1106001000112106",
+        "display" : "Carbapenemase-producing Salmonella"
+      },
+      {
+        "code" : "1106201000112101",
+        "display" : "Carbapenemase-producing Serratia"
+      },
+      {
+        "code" : "1106601000112104",
+        "display" : "Carbapenemase-producing Serratia fonticola"
+      },
+      {
+        "code" : "1107201000112104",
+        "display" : "Carbapenemase-producing Serratia marcescens"
+      },
+      {
+        "code" : "1108301000112108",
+        "display" : "Carbapenemase-producing Shigella"
+      },
+      {
+        "code" : "1112101000112106",
+        "display" : "Carbapenemase-producing Lelliottia amnigena"
+      },
+      {
+        "code" : "1112301000112108",
+        "display" : "Carbapenemase-producing Morganella morganii subspecies sibonii"
+      },
+      {
+        "code" : "1359790006",
+        "display" : "Carbapenemase-producing Morganellaceae"
+      },
+      {
+        "code" : "1359791005",
+        "display" : "Carbapenemase-producing Moellerella"
+      },
+      {
+        "code" : "1359792003",
+        "display" : "Carbapenemase-producing Erwinaceae"
+      },
+      {
+        "code" : "1359793008",
+        "display" : "Carbapenemase-producing Yersiniaceae"
+      },
+      {
+        "code" : "1359810002",
+        "display" : "Carbapenemase-producing Cronobacter"
+      },
+      {
+        "code" : "1359811003",
+        "display" : "Carbapenemase-producing Escherichia spp"
+      },
+      {
+        "code" : "1362138006",
+        "display" : "Carbapenemase-producing Lelliottia"
+      },
+      {
+        "code" : "1388125003",
+        "display" : "Carbapenemase-producing Pluralibacter (organism)"
+      },
+      {
+        "code" : "1407064004",
+        "display" : "Carbapenemase-producing Proteus vulgaris"
+      },
+      {
+        "code" : "1407065003",
+        "display" : "Carbapenemase-producing Enterobacter ludwigii"
+      },
+      {
+        "code" : "308241000087107",
+        "display" : "Carbapenemase-producing Pluralibacter gergoviae (organism)"
+      },
+      {
+        "code" : "33691000087101",
+        "display" : "Carbapenemase-producing Klebsiella variicola"
+      },
+      {
+        "code" : "44601000087107",
+        "display" : "Carbapenemase-producing Citrobacter freundii complex"
+      },
+      {
+        "code" : "51271000087100",
+        "display" : "Carbapenemase-producing Klebsiella oxytoca"
+      },
+      {
+        "code" : "51281000087103",
+        "display" : "Carbapenemase-producing Enterobacterales"
+      },
+      {
+        "code" : "734352006",
+        "display" : "Carbapenemase-producing Klebsiella aerogenes (organism)"
+      },
+      {
+        "code" : "734353001",
+        "display" : "Carbapenemase-producing Enterobacter cloacae complex (organism)"
+      },
+      {
+        "code" : "737528008",
+        "display" : "Carbapenemase-producing Escherichia coli (organism)"
+      },
+      {
+        "code" : "737529000",
+        "display" : "Carbapenemase-producing Enterobacter cloacae (organism)"
+      },
+      {
+        "code" : "770392005",
+        "display" : "Carbapenemase-producing Raoultella (organism)"
+      }]
+    },
+    {
+      "system" : "http://loinc.org",
+      "concept" : [{
+        "code" : "94053-6",
+        "display" : "Mycobacterium tuberculosis complex resistance panel by Molecular genetics method"
+      }]
+    }]
+  }
+}
+
+```

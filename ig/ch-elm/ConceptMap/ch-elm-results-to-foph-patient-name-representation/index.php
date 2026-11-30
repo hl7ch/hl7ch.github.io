@@ -7,19 +7,19 @@ function Redirect($url)
 
 $accept = $_SERVER['HTTP_ACCEPT'];
 if (strpos($accept, 'application/json+fhir') !== false)
-  Redirect('https://fhir.ch/ig/ch-elm/1.15.1/ConceptMap-ch-elm-results-to-foph-patient-name-representation.json2');
+  Redirect('https://fhir.ch/ig/ch-elm/1.16.0/ConceptMap-ch-elm-results-to-foph-patient-name-representation.json2');
 elseif (strpos($accept, 'application/fhir+json') !== false)
-  Redirect('https://fhir.ch/ig/ch-elm/1.15.1/ConceptMap-ch-elm-results-to-foph-patient-name-representation.json1');
+  Redirect('https://fhir.ch/ig/ch-elm/1.16.0/ConceptMap-ch-elm-results-to-foph-patient-name-representation.json1');
 elseif (strpos($accept, 'json') !== false)
-  Redirect('https://fhir.ch/ig/ch-elm/1.15.1/ConceptMap-ch-elm-results-to-foph-patient-name-representation.json');
+  Redirect('https://fhir.ch/ig/ch-elm/1.16.0/ConceptMap-ch-elm-results-to-foph-patient-name-representation.json');
 elseif (strpos($accept, 'application/xml+fhir') !== false)
-  Redirect('https://fhir.ch/ig/ch-elm/1.15.1/ConceptMap-ch-elm-results-to-foph-patient-name-representation.xml2');
+  Redirect('https://fhir.ch/ig/ch-elm/1.16.0/ConceptMap-ch-elm-results-to-foph-patient-name-representation.xml2');
 elseif (strpos($accept, 'application/fhir+xml') !== false)
-  Redirect('https://fhir.ch/ig/ch-elm/1.15.1/ConceptMap-ch-elm-results-to-foph-patient-name-representation.xml1');
+  Redirect('https://fhir.ch/ig/ch-elm/1.16.0/ConceptMap-ch-elm-results-to-foph-patient-name-representation.xml1');
 elseif (strpos($accept, 'html') !== false)
-  Redirect('https://fhir.ch/ig/ch-elm/1.15.1/ConceptMap-ch-elm-results-to-foph-patient-name-representation.html');
+  Redirect('https://fhir.ch/ig/ch-elm/1.16.0/ConceptMap-ch-elm-results-to-foph-patient-name-representation.html');
 else 
-  Redirect('https://fhir.ch/ig/ch-elm/1.15.1/ConceptMap-ch-elm-results-to-foph-patient-name-representation.xml');
+  Redirect('https://fhir.ch/ig/ch-elm/1.16.0/ConceptMap-ch-elm-results-to-foph-patient-name-representation.xml');
 ?>
     
 You should not be seeing this page. If you do, PHP has failed badly.

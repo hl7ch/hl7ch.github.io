@@ -12,8 +12,8 @@
   <sch:pattern>
     <sch:title>f:Quantity</sch:title>
     <sch:rule context="f:Quantity">
-      <sch:assert test="count(f:extension[@url = 'http://hl7.org/fhir/StructureDefinition/iso21090-uncertainty|5.3.0']) &lt;= 1">extension with URL = 'http://hl7.org/fhir/StructureDefinition/iso21090-uncertainty|5.3.0': maximum cardinality of 'extension' is 1</sch:assert>
-      <sch:assert test="count(f:extension[@url = 'http://hl7.org/fhir/StructureDefinition/iso21090-uncertaintyType|5.3.0']) &lt;= 1">extension with URL = 'http://hl7.org/fhir/StructureDefinition/iso21090-uncertaintyType|5.3.0': maximum cardinality of 'extension' is 1</sch:assert>
+      <sch:assert test="count(f:extension[@url = 'http://hl7.org/fhir/StructureDefinition/iso21090-uncertainty|5.4.1']) &lt;= 1">extension with URL = 'http://hl7.org/fhir/StructureDefinition/iso21090-uncertainty|5.4.1': maximum cardinality of 'extension' is 1</sch:assert>
+      <sch:assert test="count(f:extension[@url = 'http://hl7.org/fhir/StructureDefinition/iso21090-uncertaintyType|5.4.1']) &lt;= 1">extension with URL = 'http://hl7.org/fhir/StructureDefinition/iso21090-uncertaintyType|5.4.1': maximum cardinality of 'extension' is 1</sch:assert>
       <sch:assert test="count(f:value) &gt;= 1">value: minimum cardinality of 'value' is 1</sch:assert>
     </sch:rule>
   </sch:pattern>

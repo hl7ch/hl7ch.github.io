@@ -7,19 +7,19 @@ function Redirect($url)
 
 $accept = $_SERVER['HTTP_ACCEPT'];
 if (strpos($accept, 'application/json+fhir') !== false)
-  Redirect('https://fhir.ch/ig/ch-elm/1.15.1/StructureDefinition-ch-elm-idn-identifier.json2');
+  Redirect('https://fhir.ch/ig/ch-elm/1.16.0/StructureDefinition-ch-elm-idn-identifier.json2');
 elseif (strpos($accept, 'application/fhir+json') !== false)
-  Redirect('https://fhir.ch/ig/ch-elm/1.15.1/StructureDefinition-ch-elm-idn-identifier.json1');
+  Redirect('https://fhir.ch/ig/ch-elm/1.16.0/StructureDefinition-ch-elm-idn-identifier.json1');
 elseif (strpos($accept, 'json') !== false)
-  Redirect('https://fhir.ch/ig/ch-elm/1.15.1/StructureDefinition-ch-elm-idn-identifier.json');
+  Redirect('https://fhir.ch/ig/ch-elm/1.16.0/StructureDefinition-ch-elm-idn-identifier.json');
 elseif (strpos($accept, 'application/xml+fhir') !== false)
-  Redirect('https://fhir.ch/ig/ch-elm/1.15.1/StructureDefinition-ch-elm-idn-identifier.xml2');
+  Redirect('https://fhir.ch/ig/ch-elm/1.16.0/StructureDefinition-ch-elm-idn-identifier.xml2');
 elseif (strpos($accept, 'application/fhir+xml') !== false)
-  Redirect('https://fhir.ch/ig/ch-elm/1.15.1/StructureDefinition-ch-elm-idn-identifier.xml1');
+  Redirect('https://fhir.ch/ig/ch-elm/1.16.0/StructureDefinition-ch-elm-idn-identifier.xml1');
 elseif (strpos($accept, 'html') !== false)
-  Redirect('https://fhir.ch/ig/ch-elm/1.15.1/StructureDefinition-ch-elm-idn-identifier.html');
+  Redirect('https://fhir.ch/ig/ch-elm/1.16.0/StructureDefinition-ch-elm-idn-identifier.html');
 else 
-  Redirect('https://fhir.ch/ig/ch-elm/1.15.1/StructureDefinition-ch-elm-idn-identifier.xml');
+  Redirect('https://fhir.ch/ig/ch-elm/1.16.0/StructureDefinition-ch-elm-idn-identifier.xml');
 ?>
     
 You should not be seeing this page. If you do, PHP has failed badly.

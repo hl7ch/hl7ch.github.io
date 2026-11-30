@@ -7,19 +7,19 @@ function Redirect($url)
 
 $accept = $_SERVER['HTTP_ACCEPT'];
 if (strpos($accept, 'application/json+fhir') !== false)
-  Redirect('https://fhir.ch/ig/ch-elm/1.15.1/Patient-Pat-PartialBirthDate.json2');
+  Redirect('https://fhir.ch/ig/ch-elm/1.16.0/Patient-Pat-PartialBirthDate.json2');
 elseif (strpos($accept, 'application/fhir+json') !== false)
-  Redirect('https://fhir.ch/ig/ch-elm/1.15.1/Patient-Pat-PartialBirthDate.json1');
+  Redirect('https://fhir.ch/ig/ch-elm/1.16.0/Patient-Pat-PartialBirthDate.json1');
 elseif (strpos($accept, 'json') !== false)
-  Redirect('https://fhir.ch/ig/ch-elm/1.15.1/Patient-Pat-PartialBirthDate.json');
+  Redirect('https://fhir.ch/ig/ch-elm/1.16.0/Patient-Pat-PartialBirthDate.json');
 elseif (strpos($accept, 'application/xml+fhir') !== false)
-  Redirect('https://fhir.ch/ig/ch-elm/1.15.1/Patient-Pat-PartialBirthDate.xml2');
+  Redirect('https://fhir.ch/ig/ch-elm/1.16.0/Patient-Pat-PartialBirthDate.xml2');
 elseif (strpos($accept, 'application/fhir+xml') !== false)
-  Redirect('https://fhir.ch/ig/ch-elm/1.15.1/Patient-Pat-PartialBirthDate.xml1');
+  Redirect('https://fhir.ch/ig/ch-elm/1.16.0/Patient-Pat-PartialBirthDate.xml1');
 elseif (strpos($accept, 'html') !== false)
-  Redirect('https://fhir.ch/ig/ch-elm/1.15.1/Patient-Pat-PartialBirthDate.html');
+  Redirect('https://fhir.ch/ig/ch-elm/1.16.0/Patient-Pat-PartialBirthDate.html');
 else 
-  Redirect('https://fhir.ch/ig/ch-elm/1.15.1/Patient-Pat-PartialBirthDate.xml');
+  Redirect('https://fhir.ch/ig/ch-elm/1.16.0/Patient-Pat-PartialBirthDate.xml');
 ?>
     
 You should not be seeing this page. If you do, PHP has failed badly.

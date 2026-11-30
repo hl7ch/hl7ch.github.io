@@ -7,19 +7,19 @@ function Redirect($url)
 
 $accept = $_SERVER['HTTP_ACCEPT'];
 if (strpos($accept, 'application/json+fhir') !== false)
-  Redirect('https://fhir.ch/ig/ch-elm/1.15.1/StructureDefinition-ChElmPatientHIV.json2');
+  Redirect('https://fhir.ch/ig/ch-elm/1.16.0/StructureDefinition-ChElmPatientHIV.json2');
 elseif (strpos($accept, 'application/fhir+json') !== false)
-  Redirect('https://fhir.ch/ig/ch-elm/1.15.1/StructureDefinition-ChElmPatientHIV.json1');
+  Redirect('https://fhir.ch/ig/ch-elm/1.16.0/StructureDefinition-ChElmPatientHIV.json1');
 elseif (strpos($accept, 'json') !== false)
-  Redirect('https://fhir.ch/ig/ch-elm/1.15.1/StructureDefinition-ChElmPatientHIV.json');
+  Redirect('https://fhir.ch/ig/ch-elm/1.16.0/StructureDefinition-ChElmPatientHIV.json');
 elseif (strpos($accept, 'application/xml+fhir') !== false)
-  Redirect('https://fhir.ch/ig/ch-elm/1.15.1/StructureDefinition-ChElmPatientHIV.xml2');
+  Redirect('https://fhir.ch/ig/ch-elm/1.16.0/StructureDefinition-ChElmPatientHIV.xml2');
 elseif (strpos($accept, 'application/fhir+xml') !== false)
-  Redirect('https://fhir.ch/ig/ch-elm/1.15.1/StructureDefinition-ChElmPatientHIV.xml1');
+  Redirect('https://fhir.ch/ig/ch-elm/1.16.0/StructureDefinition-ChElmPatientHIV.xml1');
 elseif (strpos($accept, 'html') !== false)
-  Redirect('https://fhir.ch/ig/ch-elm/1.15.1/StructureDefinition-ChElmPatientHIV.html');
+  Redirect('https://fhir.ch/ig/ch-elm/1.16.0/StructureDefinition-ChElmPatientHIV.html');
 else 
-  Redirect('https://fhir.ch/ig/ch-elm/1.15.1/StructureDefinition-ChElmPatientHIV.xml');
+  Redirect('https://fhir.ch/ig/ch-elm/1.16.0/StructureDefinition-ChElmPatientHIV.xml');
 ?>
     
 You should not be seeing this page. If you do, PHP has failed badly.
