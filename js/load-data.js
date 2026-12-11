@@ -6,12 +6,22 @@
 // Data source (same-origin browser fetch, no build step):
 //   ./package-registry.json + ./ig/<package>/package-list.json
 // Served by the repo root — no CORS, no upstream dependency.
+//
+// Also exposes window.FHIR_CH_IGS_READY, a promise of the same array that
+// rejects when loading fails. The feedback form (/feedback/) and its backend
+// (hl7ch/feedback-backend, which runs this file in a sandbox) read it to find
+// each IG's GitHub repository from links.source, so keep this file free of
+// DOM access outside the guarded document.currentScript below.
 
 (function () {
   'use strict';
 
   // ───────────────────────────── Source ──────────────────────────────
-  var GH_BASE = '.';
+  // The site root, found from this script's own URL (js/load-data.js) so
+  // that pages in sub-folders such as /feedback/ load the same files.
+  var GH_BASE = (typeof document !== 'undefined' && document.currentScript)
+    ? new URL('..', document.currentScript.src).href.replace(/\/$/, '')
+    : '.';
   var REGISTRY_URL = GH_BASE + '/package-registry.json';
 
   // ──────────────────────────── Blacklist ────────────────────────────
@@ -595,7 +605,8 @@
   }
 
   // ════════════════════════════ Wire-up ══════════════════════════════
-  loadIgs().then(function (igs) {
+  window.FHIR_CH_IGS_READY = loadIgs();
+  window.FHIR_CH_IGS_READY.then(function (igs) {
     window.FHIR_CH_IGS = igs;
     console.info('[load-data] IGs:', igs.length);
   }).catch(function (err) {
