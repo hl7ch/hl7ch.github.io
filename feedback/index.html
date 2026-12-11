@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Feedback — fhir.ch</title>
+  <meta name="description" content="Send feedback on a Swiss FHIR Implementation Guide published on fhir.ch.">
+
+  <!-- Where the form is sent: the feedback-backend service (github.com/hl7ch/feedback-backend). -->
+  <meta name="feedback-backend" content="https://feedback.fhir.ch">
+
+  <link rel="shortcut icon" href="/assets/favicon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/css/site.css">
+  <link rel="stylesheet" href="/feedback/feedback.css">
+
+  <script src="/js/load-data.js" defer></script>
+  <script type="module" src="/feedback/feedback.js"></script>
+</head>
+<body>
+
+  <!-- ─── Top utility bar ───────────────────────────────────────── -->
+  <div class="utility-bar">
+    <div class="container">
+      <div class="links">
+        <a href="https://www.hl7.ch/">hl7.ch ↗</a>
+        <a href="https://www.hl7.org/">hl7.org ↗</a>
+        <a href="https://www.hl7.org/fhir/">hl7.org/fhir ↗</a>
+        <a href="https://tx.fhir.ch/r4/">tx.fhir.ch/r4 ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── Main header ───────────────────────────────────────────── -->
+  <header class="main-header">
+    <div class="container">
+      <a class="brand-text" href="/">fhir<span class="dot">.</span>ch</a>
+
+      <span class="affiliate-logo">
+        <img src="/assets/hl7-affiliate.png" alt="HL7® Affiliate | Switzerland">
+      </span>
+
+      <span class="fhir-logo">
+        <img src="/assets/hl7-fhir.png" alt="HL7® FHIR®">
+      </span>
+
+      <nav class="main-nav">
+        <a href="/">Implementation Guides</a>
+        <a href="https://www.hl7.ch/de/news">News</a>
+        <a href="https://www.hl7.ch/de/veranstaltungen">Events</a>
+        <a href="https://github.com/hl7ch">
+          <span class="gh-dot"></span> GitHub
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ─── Hero ──────────────────────────────────────────────────── -->
+  <section class="hero">
+    <div class="container">
+      <div>
+        <div class="hero-eyebrow" id="hero-eyebrow">— Feedback</div>
+        <h1 class="hero-title" id="hero-title">Propose a change.</h1>
+        <p class="hero-intro" id="hero-intro">
+          Found an error, something unclear, or a missing use case? Tell the editors.
+          Your feedback is filed as an issue in the guide's public GitHub repository, where it is
+          discussed and tracked.
+        </p>
+      </div>
+
+      <!-- Which IG the feedback is about (filled by feedback.js) -->
+      <div class="stats fb-target" id="fb-target" hidden>
+        <div class="card published">
+          <div class="label">Implementation guide</div>
+          <div class="fb-ig-title" id="fb-ig-title"></div>
+          <div class="footnote" id="fb-ig-id"></div>
+        </div>
+        <div class="card ballot">
+          <div class="label">● Filed in</div>
+          <div class="fb-repo" id="fb-repo"></div>
+          <div class="footnote">GitHub repository</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Form ──────────────────────────────────────────────────── -->
+  <section class="registry">
+    <div class="container">
+
+      <p class="empty-state" id="fb-loading">Loading…</p>
+
+      <!-- Shown when the ig parameter is missing or not on fhir.ch -->
+      <div class="empty-state filtered" id="fb-unknown" hidden>
+        <p class="empty-line" id="fb-unknown-line">This link does not name an implementation guide published on fhir.ch.</p>
+        <p class="empty-hint" id="fb-unknown-hint">
+          Use the feedback link in the guide's pages, or contact <a href="mailto:tc@hl7.ch">tc@hl7.ch</a>.
+        </p>
+        <div class="empty-actions">
+          <a class="btn outline" href="/">Browse the implementation guides</a>
+        </div>
+      </div>
+
+      <div class="fb-layout" id="fb-main" hidden>
+        <form class="fb-form" id="fb-form" novalidate>
+          <div class="org-header">
+            <div class="left">
+              <span class="by">01</span>
+              <h2>Your feedback</h2>
+            </div>
+          </div>
+
+          <div class="fb-field">
+            <label for="fb-page">Page <span class="fb-optional">optional</span></label>
+            <input id="fb-page" name="page" type="text" maxlength="500" autocomplete="off" spellcheck="false" class="fb-mono"
+                   aria-describedby="fb-page-help fb-page-error">
+            <p class="fb-help" id="fb-page-help">The page of the guide your feedback is about. <a id="fb-page-link" target="_blank" rel="noopener" hidden>Open it ↗</a></p>
+            <p class="fb-error" id="fb-page-error"></p>
+          </div>
+
+          <div class="fb-field">
+            <label for="fb-title">Title</label>
+            <input id="fb-title" name="title" type="text" required minlength="3" maxlength="200" autocomplete="off"
+                   aria-describedby="fb-title-error">
+            <p class="fb-error" id="fb-title-error"></p>
+          </div>
+
+          <div class="fb-field">
+            <label for="fb-description">Description</label>
+            <textarea id="fb-description" name="description" required minlength="10" maxlength="20000" rows="10"
+                      aria-describedby="fb-description-help fb-description-error"></textarea>
+            <p class="fb-help" id="fb-description-help">What is wrong or missing, and what would you change? Markdown is supported.</p>
+            <p class="fb-error" id="fb-description-error"></p>
+          </div>
+
+          <div class="org-header fb-section">
+            <div class="left">
+              <span class="by">02</span>
+              <h2>About you</h2>
+            </div>
+          </div>
+
+          <div class="fb-row">
+            <div class="fb-field">
+              <label for="fb-name">Name</label>
+              <input id="fb-name" name="name" type="text" required minlength="2" maxlength="200" autocomplete="name"
+                     aria-describedby="fb-name-error">
+              <p class="fb-error" id="fb-name-error"></p>
+            </div>
+            <div class="fb-field">
+              <label for="fb-organization">Organization <span class="fb-optional">optional</span></label>
+              <input id="fb-organization" name="organization" type="text" maxlength="200" autocomplete="organization"
+                     aria-describedby="fb-organization-error">
+              <p class="fb-error" id="fb-organization-error"></p>
+            </div>
+          </div>
+
+          <div class="fb-field">
+            <label for="fb-email">Email <span class="fb-optional">optional</span></label>
+            <input id="fb-email" name="email" type="email" maxlength="254" autocomplete="email"
+                   aria-describedby="fb-email-help fb-email-error">
+            <p class="fb-help" id="fb-email-help">So the editors can contact you. <strong>It is shown in the public GitHub issue.</strong></p>
+            <p class="fb-error" id="fb-email-error"></p>
+          </div>
+
+          <!-- Honeypot: hidden from people, filled in by some bots -->
+          <div class="fb-hp" aria-hidden="true">
+            <label for="fb-website">Website</label>
+            <input id="fb-website" name="website" type="text" tabindex="-1" autocomplete="off">
+          </div>
+
+          <div class="fb-submit">
+            <button class="btn primary" id="fb-submit" type="submit">Send feedback →</button>
+            <span class="fb-pow" id="fb-pow" role="status" aria-live="polite"></span>
+          </div>
+
+          <div class="fb-alert" id="fb-alert" role="alert" hidden></div>
+        </form>
+
+        <!-- Success panel, replaces the form -->
+        <div class="fb-done" id="fb-done" hidden>
+          <div class="org-header">
+            <div class="left">
+              <span class="by">✓</span>
+              <h2>Thank you.</h2>
+            </div>
+          </div>
+          <p class="fb-done-text" id="fb-done-text"></p>
+          <div class="hero-cta">
+            <a class="btn primary" id="fb-done-issue" target="_blank" rel="noopener" hidden>View the issue on GitHub ↗</a>
+            <a class="btn outline" id="fb-done-back" href="/">Back to the guide</a>
+            <button class="btn ghost" id="fb-done-again" type="button">Send more feedback</button>
+          </div>
+        </div>
+
+        <aside class="fb-aside">
+          <div class="fb-aside-card">
+            <div class="label">Prefer GitHub?</div>
+            <p>
+              If you have a GitHub account, you can open the issue yourself, with what you have typed
+              so far already filled in.
+            </p>
+            <a class="chip secondary" id="fb-github-link" target="_blank" rel="noopener">⎇ Open a new issue on GitHub ↗</a>
+          </div>
+          <div class="fb-aside-card">
+            <div class="label">What happens next</div>
+            <p>
+              The issue is public. The guide's editors review it and may ask questions there, or in
+              the <a href="https://github.com/hl7ch/ch-core/wiki">FHIR.ch work group calls</a>.
+            </p>
+          </div>
+          <div class="fb-aside-card">
+            <div class="label">Anti-spam</div>
+            <p>
+              Your browser solves a small puzzle before sending the form. No cookies and no third-party
+              service are used.
+            </p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Footer ────────────────────────────────────────────────── -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-row">
+        <div class="left">
+          <span>© 2026 HL7 Benutzergruppe Schweiz</span>
+          <a href="mailto:tc@hl7.ch">tc@hl7.ch</a>
+          <a href="https://www.hl7.ch/de/datenschutzerklärung">Datenschutzerklärung</a>
+        </div>
+        <div class="right">
+          <span class="legal">FHIR® and the Flame design mark are registered trademarks of HL7®.</span>
+          <span class="sep">|</span>
+          <a href="https://github.com/hl7ch">GitHub</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

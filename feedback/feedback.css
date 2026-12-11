@@ -1,0 +1,200 @@
+/* Feedback form — builds on /css/site.css and uses the same colours and type. */
+
+.brand-text { text-decoration: none; }
+
+/* Hero: the IG card reuses .stats, with a title in place of the number */
+.fb-target { align-self: end; }
+.fb-target[hidden] { display: none; }
+.fb-ig-title {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  color: #0c2a4d;
+}
+.fb-repo {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: #fff;
+  word-break: break-word;
+}
+.fb-repo a { color: inherit; text-decoration: none; border-bottom: 1px solid #a8bcd6; }
+
+/* Layout: form | aside */
+.fb-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 64px;
+  align-items: start;
+}
+.fb-layout[hidden] { display: none; }
+.fb-form, .fb-done { grid-column: 1; }
+.fb-aside { grid-column: 2; grid-row: 1; }
+.fb-form[hidden], .fb-done[hidden] { display: none; }
+
+.fb-form .org-header,
+.fb-done .org-header { margin-bottom: 24px; }
+.fb-section { margin-top: 40px; }
+
+/* Fields */
+.fb-field { margin-bottom: 22px; }
+.fb-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+.fb-field label {
+  display: block;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #0c2a4d;
+  margin-bottom: 8px;
+}
+.fb-optional {
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  text-transform: none;
+  color: #94a3b8;
+  margin-left: 6px;
+}
+.fb-field input,
+.fb-field textarea {
+  display: block;
+  width: 100%;
+  font-family: inherit;
+  font-size: 15px;
+  line-height: 1.45;
+  color: #0f172a;
+  background: #fff;
+  border: 1px solid #cbd5e1;
+  border-radius: 0;
+  padding: 11px 12px;
+}
+.fb-field textarea { resize: vertical; min-height: 200px; }
+.fb-field .fb-mono { font-family: 'IBM Plex Mono', monospace; font-size: 13px; }
+.fb-field input:focus,
+.fb-field textarea:focus {
+  outline: none;
+  border-color: #1f5aa6;
+  box-shadow: 0 0 0 3px #dbe7f5;
+}
+.fb-field.invalid input,
+.fb-field.invalid textarea { border-color: #d62828; }
+.fb-field.invalid input:focus,
+.fb-field.invalid textarea:focus { box-shadow: 0 0 0 3px #fbe1e1; }
+
+.fb-help {
+  font-size: 13px;
+  line-height: 1.45;
+  color: #64748b;
+  margin-top: 6px;
+}
+.fb-help strong { color: #334155; font-weight: 600; }
+.fb-help a, .fb-aside a, .fb-done-text a, .fb-alert a {
+  color: #1f5aa6;
+  text-decoration: none;
+  border-bottom: 1px solid #b4c4d8;
+}
+.fb-error {
+  font-size: 13px;
+  color: #b91c1c;
+  margin-top: 6px;
+}
+.fb-error:empty { display: none; }
+
+/* Honeypot */
+.fb-hp {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+/* Submit row */
+.fb-submit {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+.fb-submit .btn { border-radius: 0; }
+.fb-submit .btn:disabled { opacity: 0.6; cursor: progress; }
+.fb-pow {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: #64748b;
+}
+.fb-pow.ok { color: #1f6b3a; }
+.fb-pow.fail { color: #b91c1c; }
+
+/* Alerts */
+.fb-alert {
+  margin-top: 22px;
+  padding: 14px 16px;
+  font-size: 14px;
+  line-height: 1.5;
+  border: 1px solid #f3b4b4;
+  border-left: 4px solid #d62828;
+  background: #fdf2f2;
+  color: #7f1d1d;
+}
+.fb-alert[hidden] { display: none; }
+
+/* Success */
+.fb-done-text {
+  font-size: 17px;
+  line-height: 1.55;
+  color: #334155;
+  max-width: 640px;
+  margin-bottom: 28px;
+}
+.fb-done .org-header .by { color: #1f6b3a; font-size: 16px; }
+
+/* Aside */
+.fb-aside {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border: 1px solid #cbd5e1;
+}
+.fb-aside-card {
+  padding: 20px 22px;
+  border-bottom: 1px solid #e2e8f0;
+}
+.fb-aside-card:last-child { border-bottom: none; }
+.fb-aside-card:first-child { background: #f4f6f8; }
+.fb-aside .label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  color: #1f5aa6;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.fb-aside p {
+  font-size: 13px;
+  line-height: 1.5;
+  color: #334155;
+  margin-bottom: 12px;
+}
+.fb-aside p:last-child { margin-bottom: 0; }
+.fb-aside .chip[hidden] { display: none; }
+
+@media (max-width: 980px) {
+  .fb-layout { grid-template-columns: 1fr; gap: 40px; }
+  .fb-aside { grid-column: 1; grid-row: auto; }
+}
+@media (max-width: 640px) {
+  .container { padding: 0 20px; }
+  .hero-title { font-size: 40px; }
+  .fb-row { grid-template-columns: 1fr; gap: 0; }
+  .main-nav { gap: 18px; flex-wrap: wrap; }
+}
