@@ -5,8 +5,10 @@
 // "source" link there; an IG without a GitHub source link cannot take feedback. The
 // feedback-backend service runs the same load-data.js to decide where the issue goes.
 //
-// The form is sent to the backend named in <meta name="feedback-backend">, together with the
-// solution of an ALTCHA proof-of-work challenge, solved in pow-worker.js.
+// Opening the issue on GitHub, prefilled with part 01, is the preferred route. People without a
+// GitHub account fill in part 02 and send the form to the backend named in
+// <meta name="feedback-backend">, together with the solution of an ALTCHA proof-of-work challenge,
+// solved in pow-worker.js. The challenge is only fetched once part 02 is touched.
 //
 // Loaded as a module (<script type="module">): strict mode, deferred, and its own scope.
 
@@ -14,7 +16,6 @@ const RELATIVE_PAGE = /^[A-Za-z0-9._~-]+(?:\/[A-Za-z0-9._~-]+)*(?:#[A-Za-z0-9._~
 const FHIR_CH_URL = /^https:\/\/(www\.)?fhir\.ch\/[^\s<>()]*$/;
 const VERSION = /^[0-9A-Za-z][0-9A-Za-z.+-]{0,39}$/;
 const GITHUB_SOURCE = /^https:\/\/github\.com\/([A-Za-z0-9-]+\/[A-Za-z0-9._-]+?)(?:\.git)?\/?$/;
-const EMAIL = /^[^\s@<>()[\]\\,;:"]+@[^\s@<>()[\]\\,;:"]+\.[^\s@<>()[\]\\,;:"]+$/;
 const GITHUB_URL_MAX = 7000;
 
 const RULES = {
@@ -22,7 +23,6 @@ const RULES = {
   description:  { required: true,  min: 10, max: 20000 },
   name:         { required: true,  min: 2,  max: 200 },
   organization: { required: false, min: 0,  max: 200 },
-  email:        { required: false, min: 0,  max: 254 },
   page:         { required: false, min: 0,  max: 500 },
 };
 
@@ -31,7 +31,7 @@ const HTML_ESCAPES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'
 const params = new URLSearchParams(location.search);
 let guide = null;   // { id, title, canonical, repository }
 let version = '';
-let powPromise = null;
+let powPromise = null;   // the current challenge, solved or being solved; null until part 02 is touched
 
 const $ = (id) => document.getElementById(id);
 const show = (el, visible) => { el.hidden = !visible; };
@@ -81,10 +81,14 @@ function guideBaseUrl() {
   return version ? `${base}/${version}` : base;
 }
 
+/** The IG template sends page.url, which starts with "/" ("/" alone for the home page): drop it. */
+const normalizePage = (page) => (page ?? '').trim().replace(/^\/+/, '');
+
 /** Link to the page on fhir.ch, or null when the value is not a plain relative path or fhir.ch URL. */
-function pageUrl(page) {
+function pageUrl(value) {
+  if (FHIR_CH_URL.test(value)) return value;
+  const page = normalizePage(value);
   if (!page) return null;
-  if (FHIR_CH_URL.test(page)) return page;
   if (!RELATIVE_PAGE.test(page) || page.split('/').includes('..') || !guide.canonical) return null;
   return `${guideBaseUrl()}/${page}`;
 }
@@ -166,11 +170,16 @@ function startPow() {
   return powPromise;
 }
 
+/** Starts the anti-spam check the first time part 02 is used. */
+function startPowOnce() {
+  if (!powPromise) startPow();
+}
+
 /** A solved, unexpired payload, solving a new challenge if needed. */
 async function powPayload() {
   let solved;
   try {
-    solved = await powPromise;
+    solved = await (powPromise ?? startPow());
   } catch {
     solved = await startPow();
   }
@@ -198,7 +207,6 @@ function validate() {
     if (rule.required && !length) message = 'This field is required.';
     else if (length && length < rule.min) message = `Please enter at least ${rule.min} characters.`;
     else if (length > rule.max) message = `Please enter at most ${rule.max} characters.`;
-    else if (name === 'email' && value && !EMAIL.test(value)) message = 'Please enter a valid email address.';
     setFieldError(name, message);
     if (message && !first) first = $(`fb-${name}`);
   }
@@ -228,7 +236,6 @@ async function send(altcha) {
     description: fieldValue('description'),
     name: fieldValue('name'),
     organization: fieldValue('organization'),
-    email: fieldValue('email'),
     website: $('fb-website').value,
     altcha,
   };
@@ -293,7 +300,9 @@ function done({ issue, repository }) {
   show($('fb-form'), false);
   show($('fb-done'), true);
   $('fb-done').scrollIntoView({ behavior: 'smooth', block: 'start' });
-  startPow();
+  // The solution is used up; the next submission solves a new challenge.
+  powPromise = null;
+  setPow('');
 }
 
 function again() {
@@ -354,9 +363,10 @@ async function init() {
     textContent: guide.repository,
   });
   $('fb-repo').append(repoLink);
+  $('fb-github-repo').textContent = guide.repository;
   show($('fb-target'), true);
 
-  $('fb-page').value = (params.get('page') ?? '').trim().slice(0, RULES.page.max);
+  $('fb-page').value = normalizePage(params.get('page')).slice(0, RULES.page.max);
   $('fb-done-back').href = `${guideBaseUrl()}/`;
   for (const id of ['fb-title', 'fb-description', 'fb-page']) {
     $(id).addEventListener('input', refreshLinks);
@@ -364,13 +374,14 @@ async function init() {
   for (const name of Object.keys(RULES)) {
     $(`fb-${name}`).addEventListener('input', () => setFieldError(name));
   }
+  $('fb-about').addEventListener('focusin', startPowOnce);
+  $('fb-about').addEventListener('input', startPowOnce);
   $('fb-form').addEventListener('submit', onSubmit);
   $('fb-done-again').addEventListener('click', again);
   refreshLinks();
 
   show($('fb-loading'), false);
   show($('fb-main'), true);
-  startPow();
 }
 
 init();
