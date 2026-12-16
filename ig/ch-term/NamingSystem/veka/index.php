@@ -7,19 +7,19 @@ function Redirect($url)
 
 $accept = $_SERVER['HTTP_ACCEPT'];
 if (strpos($accept, 'application/json+fhir') !== false)
-  Redirect('http://fhir.ch/ig/ch-term/3.4.0/NamingSystem-veka.json2');
+  Redirect('https://fhir.ch/ig/ch-term/3.5.0/NamingSystem-veka.json2');
 elseif (strpos($accept, 'application/fhir+json') !== false)
-  Redirect('http://fhir.ch/ig/ch-term/3.4.0/NamingSystem-veka.json1');
+  Redirect('https://fhir.ch/ig/ch-term/3.5.0/NamingSystem-veka.json1');
 elseif (strpos($accept, 'json') !== false)
-  Redirect('http://fhir.ch/ig/ch-term/3.4.0/NamingSystem-veka.json');
+  Redirect('https://fhir.ch/ig/ch-term/3.5.0/NamingSystem-veka.json');
 elseif (strpos($accept, 'application/xml+fhir') !== false)
-  Redirect('http://fhir.ch/ig/ch-term/3.4.0/NamingSystem-veka.xml2');
+  Redirect('https://fhir.ch/ig/ch-term/3.5.0/NamingSystem-veka.xml2');
 elseif (strpos($accept, 'application/fhir+xml') !== false)
-  Redirect('http://fhir.ch/ig/ch-term/3.4.0/NamingSystem-veka.xml1');
+  Redirect('https://fhir.ch/ig/ch-term/3.5.0/NamingSystem-veka.xml1');
 elseif (strpos($accept, 'html') !== false)
-  Redirect('http://fhir.ch/ig/ch-term/3.4.0/NamingSystem-veka.html');
+  Redirect('https://fhir.ch/ig/ch-term/3.5.0/NamingSystem-veka.html');
 else 
-  Redirect('http://fhir.ch/ig/ch-term/3.4.0/NamingSystem-veka.xml');
+  Redirect('https://fhir.ch/ig/ch-term/3.5.0/NamingSystem-veka.xml');
 ?>
     
 You should not be seeing this page. If you do, PHP has failed badly.

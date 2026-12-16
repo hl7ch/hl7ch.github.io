@@ -7,19 +7,19 @@ function Redirect($url)
 
 $accept = $_SERVER['HTTP_ACCEPT'];
 if (strpos($accept, 'application/json+fhir') !== false)
-  Redirect('http://fhir.ch/ig/ch-term/3.4.0/ValueSet-ech-7-cantonabbreviation.json2');
+  Redirect('https://fhir.ch/ig/ch-term/3.5.0/ValueSet-ech-7-cantonabbreviation.json2');
 elseif (strpos($accept, 'application/fhir+json') !== false)
-  Redirect('http://fhir.ch/ig/ch-term/3.4.0/ValueSet-ech-7-cantonabbreviation.json1');
+  Redirect('https://fhir.ch/ig/ch-term/3.5.0/ValueSet-ech-7-cantonabbreviation.json1');
 elseif (strpos($accept, 'json') !== false)
-  Redirect('http://fhir.ch/ig/ch-term/3.4.0/ValueSet-ech-7-cantonabbreviation.json');
+  Redirect('https://fhir.ch/ig/ch-term/3.5.0/ValueSet-ech-7-cantonabbreviation.json');
 elseif (strpos($accept, 'application/xml+fhir') !== false)
-  Redirect('http://fhir.ch/ig/ch-term/3.4.0/ValueSet-ech-7-cantonabbreviation.xml2');
+  Redirect('https://fhir.ch/ig/ch-term/3.5.0/ValueSet-ech-7-cantonabbreviation.xml2');
 elseif (strpos($accept, 'application/fhir+xml') !== false)
-  Redirect('http://fhir.ch/ig/ch-term/3.4.0/ValueSet-ech-7-cantonabbreviation.xml1');
+  Redirect('https://fhir.ch/ig/ch-term/3.5.0/ValueSet-ech-7-cantonabbreviation.xml1');
 elseif (strpos($accept, 'html') !== false)
-  Redirect('http://fhir.ch/ig/ch-term/3.4.0/ValueSet-ech-7-cantonabbreviation.html');
+  Redirect('https://fhir.ch/ig/ch-term/3.5.0/ValueSet-ech-7-cantonabbreviation.html');
 else 
-  Redirect('http://fhir.ch/ig/ch-term/3.4.0/ValueSet-ech-7-cantonabbreviation.xml');
+  Redirect('https://fhir.ch/ig/ch-term/3.5.0/ValueSet-ech-7-cantonabbreviation.xml');
 ?>
     
 You should not be seeing this page. If you do, PHP has failed badly.

@@ -7,19 +7,19 @@ function Redirect($url)
 
 $accept = $_SERVER['HTTP_ACCEPT'];
 if (strpos($accept, 'application/json+fhir') !== false)
-  Redirect('http://fhir.ch/ig/ch-term/3.4.0/CodeSystem-ch-etoc-conditioncategory.json2');
+  Redirect('https://fhir.ch/ig/ch-term/3.5.0/CodeSystem-ch-etoc-conditioncategory.json2');
 elseif (strpos($accept, 'application/fhir+json') !== false)
-  Redirect('http://fhir.ch/ig/ch-term/3.4.0/CodeSystem-ch-etoc-conditioncategory.json1');
+  Redirect('https://fhir.ch/ig/ch-term/3.5.0/CodeSystem-ch-etoc-conditioncategory.json1');
 elseif (strpos($accept, 'json') !== false)
-  Redirect('http://fhir.ch/ig/ch-term/3.4.0/CodeSystem-ch-etoc-conditioncategory.json');
+  Redirect('https://fhir.ch/ig/ch-term/3.5.0/CodeSystem-ch-etoc-conditioncategory.json');
 elseif (strpos($accept, 'application/xml+fhir') !== false)
-  Redirect('http://fhir.ch/ig/ch-term/3.4.0/CodeSystem-ch-etoc-conditioncategory.xml2');
+  Redirect('https://fhir.ch/ig/ch-term/3.5.0/CodeSystem-ch-etoc-conditioncategory.xml2');
 elseif (strpos($accept, 'application/fhir+xml') !== false)
-  Redirect('http://fhir.ch/ig/ch-term/3.4.0/CodeSystem-ch-etoc-conditioncategory.xml1');
+  Redirect('https://fhir.ch/ig/ch-term/3.5.0/CodeSystem-ch-etoc-conditioncategory.xml1');
 elseif (strpos($accept, 'html') !== false)
-  Redirect('http://fhir.ch/ig/ch-term/3.4.0/CodeSystem-ch-etoc-conditioncategory.html');
+  Redirect('https://fhir.ch/ig/ch-term/3.5.0/CodeSystem-ch-etoc-conditioncategory.html');
 else 
-  Redirect('http://fhir.ch/ig/ch-term/3.4.0/CodeSystem-ch-etoc-conditioncategory.xml');
+  Redirect('https://fhir.ch/ig/ch-term/3.5.0/CodeSystem-ch-etoc-conditioncategory.xml');
 ?>
     
 You should not be seeing this page. If you do, PHP has failed badly.

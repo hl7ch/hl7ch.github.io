@@ -7,19 +7,19 @@ function Redirect($url)
 
 $accept = $_SERVER['HTTP_ACCEPT'];
 if (strpos($accept, 'application/json+fhir') !== false)
-  Redirect('http://fhir.ch/ig/ch-term/3.4.0/ValueSet-ch-core-maritalstatus.json2');
+  Redirect('https://fhir.ch/ig/ch-term/3.5.0/ValueSet-ch-core-maritalstatus.json2');
 elseif (strpos($accept, 'application/fhir+json') !== false)
-  Redirect('http://fhir.ch/ig/ch-term/3.4.0/ValueSet-ch-core-maritalstatus.json1');
+  Redirect('https://fhir.ch/ig/ch-term/3.5.0/ValueSet-ch-core-maritalstatus.json1');
 elseif (strpos($accept, 'json') !== false)
-  Redirect('http://fhir.ch/ig/ch-term/3.4.0/ValueSet-ch-core-maritalstatus.json');
+  Redirect('https://fhir.ch/ig/ch-term/3.5.0/ValueSet-ch-core-maritalstatus.json');
 elseif (strpos($accept, 'application/xml+fhir') !== false)
-  Redirect('http://fhir.ch/ig/ch-term/3.4.0/ValueSet-ch-core-maritalstatus.xml2');
+  Redirect('https://fhir.ch/ig/ch-term/3.5.0/ValueSet-ch-core-maritalstatus.xml2');
 elseif (strpos($accept, 'application/fhir+xml') !== false)
-  Redirect('http://fhir.ch/ig/ch-term/3.4.0/ValueSet-ch-core-maritalstatus.xml1');
+  Redirect('https://fhir.ch/ig/ch-term/3.5.0/ValueSet-ch-core-maritalstatus.xml1');
 elseif (strpos($accept, 'html') !== false)
-  Redirect('http://fhir.ch/ig/ch-term/3.4.0/ValueSet-ch-core-maritalstatus.html');
+  Redirect('https://fhir.ch/ig/ch-term/3.5.0/ValueSet-ch-core-maritalstatus.html');
 else 
-  Redirect('http://fhir.ch/ig/ch-term/3.4.0/ValueSet-ch-core-maritalstatus.xml');
+  Redirect('https://fhir.ch/ig/ch-term/3.5.0/ValueSet-ch-core-maritalstatus.xml');
 ?>
     
 You should not be seeing this page. If you do, PHP has failed badly.
