@@ -7,19 +7,19 @@ function Redirect($url)
 
 $accept = $_SERVER['HTTP_ACCEPT'];
 if (strpos($accept, 'application/json+fhir') !== false)
-  Redirect('http://fhir.ch/ig/ch-core/7.0.0-ballot/Condition-Urticaria.json2');
+  Redirect('https://fhir.ch/ig/ch-core/7.0.0/Condition-Urticaria.json2');
 elseif (strpos($accept, 'application/fhir+json') !== false)
-  Redirect('http://fhir.ch/ig/ch-core/7.0.0-ballot/Condition-Urticaria.json1');
+  Redirect('https://fhir.ch/ig/ch-core/7.0.0/Condition-Urticaria.json1');
 elseif (strpos($accept, 'json') !== false)
-  Redirect('http://fhir.ch/ig/ch-core/7.0.0-ballot/Condition-Urticaria.json');
+  Redirect('https://fhir.ch/ig/ch-core/7.0.0/Condition-Urticaria.json');
 elseif (strpos($accept, 'application/xml+fhir') !== false)
-  Redirect('http://fhir.ch/ig/ch-core/7.0.0-ballot/Condition-Urticaria.xml2');
+  Redirect('https://fhir.ch/ig/ch-core/7.0.0/Condition-Urticaria.xml2');
 elseif (strpos($accept, 'application/fhir+xml') !== false)
-  Redirect('http://fhir.ch/ig/ch-core/7.0.0-ballot/Condition-Urticaria.xml1');
+  Redirect('https://fhir.ch/ig/ch-core/7.0.0/Condition-Urticaria.xml1');
 elseif (strpos($accept, 'html') !== false)
-  Redirect('http://fhir.ch/ig/ch-core/7.0.0-ballot/Condition-Urticaria.html');
+  Redirect('https://fhir.ch/ig/ch-core/7.0.0/Condition-Urticaria.html');
 else 
-  Redirect('http://fhir.ch/ig/ch-core/7.0.0-ballot/Condition-Urticaria.xml');
+  Redirect('https://fhir.ch/ig/ch-core/7.0.0/Condition-Urticaria.xml');
 ?>
     
 You should not be seeing this page. If you do, PHP has failed badly.

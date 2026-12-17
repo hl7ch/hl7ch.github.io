@@ -7,19 +7,19 @@ function Redirect($url)
 
 $accept = $_SERVER['HTTP_ACCEPT'];
 if (strpos($accept, 'application/json+fhir') !== false)
-  Redirect('http://fhir.ch/ig/ch-core/7.0.0-ballot/Organization-ClaimBiller.json2');
+  Redirect('https://fhir.ch/ig/ch-core/7.0.0/Organization-ClaimBiller.json2');
 elseif (strpos($accept, 'application/fhir+json') !== false)
-  Redirect('http://fhir.ch/ig/ch-core/7.0.0-ballot/Organization-ClaimBiller.json1');
+  Redirect('https://fhir.ch/ig/ch-core/7.0.0/Organization-ClaimBiller.json1');
 elseif (strpos($accept, 'json') !== false)
-  Redirect('http://fhir.ch/ig/ch-core/7.0.0-ballot/Organization-ClaimBiller.json');
+  Redirect('https://fhir.ch/ig/ch-core/7.0.0/Organization-ClaimBiller.json');
 elseif (strpos($accept, 'application/xml+fhir') !== false)
-  Redirect('http://fhir.ch/ig/ch-core/7.0.0-ballot/Organization-ClaimBiller.xml2');
+  Redirect('https://fhir.ch/ig/ch-core/7.0.0/Organization-ClaimBiller.xml2');
 elseif (strpos($accept, 'application/fhir+xml') !== false)
-  Redirect('http://fhir.ch/ig/ch-core/7.0.0-ballot/Organization-ClaimBiller.xml1');
+  Redirect('https://fhir.ch/ig/ch-core/7.0.0/Organization-ClaimBiller.xml1');
 elseif (strpos($accept, 'html') !== false)
-  Redirect('http://fhir.ch/ig/ch-core/7.0.0-ballot/Organization-ClaimBiller.html');
+  Redirect('https://fhir.ch/ig/ch-core/7.0.0/Organization-ClaimBiller.html');
 else 
-  Redirect('http://fhir.ch/ig/ch-core/7.0.0-ballot/Organization-ClaimBiller.xml');
+  Redirect('https://fhir.ch/ig/ch-core/7.0.0/Organization-ClaimBiller.xml');
 ?>
     
 You should not be seeing this page. If you do, PHP has failed badly.

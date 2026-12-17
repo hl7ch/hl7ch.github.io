@@ -7,19 +7,19 @@ function Redirect($url)
 
 $accept = $_SERVER['HTTP_ACCEPT'];
 if (strpos($accept, 'application/json+fhir') !== false)
-  Redirect('http://fhir.ch/ig/ch-core/7.0.0-ballot/StructureDefinition-ch-ext-ech-11-maritaldata-separation.json2');
+  Redirect('https://fhir.ch/ig/ch-core/7.0.0/StructureDefinition-ch-ext-ech-11-maritaldata-separation.json2');
 elseif (strpos($accept, 'application/fhir+json') !== false)
-  Redirect('http://fhir.ch/ig/ch-core/7.0.0-ballot/StructureDefinition-ch-ext-ech-11-maritaldata-separation.json1');
+  Redirect('https://fhir.ch/ig/ch-core/7.0.0/StructureDefinition-ch-ext-ech-11-maritaldata-separation.json1');
 elseif (strpos($accept, 'json') !== false)
-  Redirect('http://fhir.ch/ig/ch-core/7.0.0-ballot/StructureDefinition-ch-ext-ech-11-maritaldata-separation.json');
+  Redirect('https://fhir.ch/ig/ch-core/7.0.0/StructureDefinition-ch-ext-ech-11-maritaldata-separation.json');
 elseif (strpos($accept, 'application/xml+fhir') !== false)
-  Redirect('http://fhir.ch/ig/ch-core/7.0.0-ballot/StructureDefinition-ch-ext-ech-11-maritaldata-separation.xml2');
+  Redirect('https://fhir.ch/ig/ch-core/7.0.0/StructureDefinition-ch-ext-ech-11-maritaldata-separation.xml2');
 elseif (strpos($accept, 'application/fhir+xml') !== false)
-  Redirect('http://fhir.ch/ig/ch-core/7.0.0-ballot/StructureDefinition-ch-ext-ech-11-maritaldata-separation.xml1');
+  Redirect('https://fhir.ch/ig/ch-core/7.0.0/StructureDefinition-ch-ext-ech-11-maritaldata-separation.xml1');
 elseif (strpos($accept, 'html') !== false)
-  Redirect('http://fhir.ch/ig/ch-core/7.0.0-ballot/StructureDefinition-ch-ext-ech-11-maritaldata-separation.html');
+  Redirect('https://fhir.ch/ig/ch-core/7.0.0/StructureDefinition-ch-ext-ech-11-maritaldata-separation.html');
 else 
-  Redirect('http://fhir.ch/ig/ch-core/7.0.0-ballot/StructureDefinition-ch-ext-ech-11-maritaldata-separation.xml');
+  Redirect('https://fhir.ch/ig/ch-core/7.0.0/StructureDefinition-ch-ext-ech-11-maritaldata-separation.xml');
 ?>
     
 You should not be seeing this page. If you do, PHP has failed badly.

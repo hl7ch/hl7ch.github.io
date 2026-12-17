@@ -7,19 +7,19 @@ function Redirect($url)
 
 $accept = $_SERVER['HTTP_ACCEPT'];
 if (strpos($accept, 'application/json+fhir') !== false)
-  Redirect('http://fhir.ch/ig/ch-core/7.0.0-ballot/AllergyIntolerance-AllergyToCatDander.json2');
+  Redirect('https://fhir.ch/ig/ch-core/7.0.0/AllergyIntolerance-AllergyToCatDander.json2');
 elseif (strpos($accept, 'application/fhir+json') !== false)
-  Redirect('http://fhir.ch/ig/ch-core/7.0.0-ballot/AllergyIntolerance-AllergyToCatDander.json1');
+  Redirect('https://fhir.ch/ig/ch-core/7.0.0/AllergyIntolerance-AllergyToCatDander.json1');
 elseif (strpos($accept, 'json') !== false)
-  Redirect('http://fhir.ch/ig/ch-core/7.0.0-ballot/AllergyIntolerance-AllergyToCatDander.json');
+  Redirect('https://fhir.ch/ig/ch-core/7.0.0/AllergyIntolerance-AllergyToCatDander.json');
 elseif (strpos($accept, 'application/xml+fhir') !== false)
-  Redirect('http://fhir.ch/ig/ch-core/7.0.0-ballot/AllergyIntolerance-AllergyToCatDander.xml2');
+  Redirect('https://fhir.ch/ig/ch-core/7.0.0/AllergyIntolerance-AllergyToCatDander.xml2');
 elseif (strpos($accept, 'application/fhir+xml') !== false)
-  Redirect('http://fhir.ch/ig/ch-core/7.0.0-ballot/AllergyIntolerance-AllergyToCatDander.xml1');
+  Redirect('https://fhir.ch/ig/ch-core/7.0.0/AllergyIntolerance-AllergyToCatDander.xml1');
 elseif (strpos($accept, 'html') !== false)
-  Redirect('http://fhir.ch/ig/ch-core/7.0.0-ballot/AllergyIntolerance-AllergyToCatDander.html');
+  Redirect('https://fhir.ch/ig/ch-core/7.0.0/AllergyIntolerance-AllergyToCatDander.html');
 else 
-  Redirect('http://fhir.ch/ig/ch-core/7.0.0-ballot/AllergyIntolerance-AllergyToCatDander.xml');
+  Redirect('https://fhir.ch/ig/ch-core/7.0.0/AllergyIntolerance-AllergyToCatDander.xml');
 ?>
     
 You should not be seeing this page. If you do, PHP has failed badly.
