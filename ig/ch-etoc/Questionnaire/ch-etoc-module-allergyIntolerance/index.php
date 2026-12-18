@@ -7,19 +7,19 @@ function Redirect($url)
 
 $accept = $_SERVER['HTTP_ACCEPT'];
 if (strpos($accept, 'application/json+fhir') !== false)
-  Redirect('http://fhir.ch/ig/ch-etoc/3.0.1/Questionnaire-ch-etoc-module-allergyIntolerance.json2');
+  Redirect('https://fhir.ch/ig/ch-etoc/3.0.2/Questionnaire-ch-etoc-module-allergyIntolerance.json2');
 elseif (strpos($accept, 'application/fhir+json') !== false)
-  Redirect('http://fhir.ch/ig/ch-etoc/3.0.1/Questionnaire-ch-etoc-module-allergyIntolerance.json1');
+  Redirect('https://fhir.ch/ig/ch-etoc/3.0.2/Questionnaire-ch-etoc-module-allergyIntolerance.json1');
 elseif (strpos($accept, 'json') !== false)
-  Redirect('http://fhir.ch/ig/ch-etoc/3.0.1/Questionnaire-ch-etoc-module-allergyIntolerance.json');
+  Redirect('https://fhir.ch/ig/ch-etoc/3.0.2/Questionnaire-ch-etoc-module-allergyIntolerance.json');
 elseif (strpos($accept, 'application/xml+fhir') !== false)
-  Redirect('http://fhir.ch/ig/ch-etoc/3.0.1/Questionnaire-ch-etoc-module-allergyIntolerance.xml2');
+  Redirect('https://fhir.ch/ig/ch-etoc/3.0.2/Questionnaire-ch-etoc-module-allergyIntolerance.xml2');
 elseif (strpos($accept, 'application/fhir+xml') !== false)
-  Redirect('http://fhir.ch/ig/ch-etoc/3.0.1/Questionnaire-ch-etoc-module-allergyIntolerance.xml1');
+  Redirect('https://fhir.ch/ig/ch-etoc/3.0.2/Questionnaire-ch-etoc-module-allergyIntolerance.xml1');
 elseif (strpos($accept, 'html') !== false)
-  Redirect('http://fhir.ch/ig/ch-etoc/3.0.1/Questionnaire-ch-etoc-module-allergyIntolerance.html');
+  Redirect('https://fhir.ch/ig/ch-etoc/3.0.2/Questionnaire-ch-etoc-module-allergyIntolerance.html');
 else 
-  Redirect('http://fhir.ch/ig/ch-etoc/3.0.1/Questionnaire-ch-etoc-module-allergyIntolerance.xml');
+  Redirect('https://fhir.ch/ig/ch-etoc/3.0.2/Questionnaire-ch-etoc-module-allergyIntolerance.xml');
 ?>
     
 You should not be seeing this page. If you do, PHP has failed badly.
