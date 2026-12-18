@@ -7,19 +7,19 @@ function Redirect($url)
 
 $accept = $_SERVER['HTTP_ACCEPT'];
 if (strpos($accept, 'application/json+fhir') !== false)
-  Redirect('http://fhir.ch/ig/ch-ems/2.0.0-ballot/Composition-2b-Einsatzprotokoll-Composition.json2');
+  Redirect('https://fhir.ch/ig/ch-ems/2.0.0/Composition-2b-Einsatzprotokoll-Composition.json2');
 elseif (strpos($accept, 'application/fhir+json') !== false)
-  Redirect('http://fhir.ch/ig/ch-ems/2.0.0-ballot/Composition-2b-Einsatzprotokoll-Composition.json1');
+  Redirect('https://fhir.ch/ig/ch-ems/2.0.0/Composition-2b-Einsatzprotokoll-Composition.json1');
 elseif (strpos($accept, 'json') !== false)
-  Redirect('http://fhir.ch/ig/ch-ems/2.0.0-ballot/Composition-2b-Einsatzprotokoll-Composition.json');
+  Redirect('https://fhir.ch/ig/ch-ems/2.0.0/Composition-2b-Einsatzprotokoll-Composition.json');
 elseif (strpos($accept, 'application/xml+fhir') !== false)
-  Redirect('http://fhir.ch/ig/ch-ems/2.0.0-ballot/Composition-2b-Einsatzprotokoll-Composition.xml2');
+  Redirect('https://fhir.ch/ig/ch-ems/2.0.0/Composition-2b-Einsatzprotokoll-Composition.xml2');
 elseif (strpos($accept, 'application/fhir+xml') !== false)
-  Redirect('http://fhir.ch/ig/ch-ems/2.0.0-ballot/Composition-2b-Einsatzprotokoll-Composition.xml1');
+  Redirect('https://fhir.ch/ig/ch-ems/2.0.0/Composition-2b-Einsatzprotokoll-Composition.xml1');
 elseif (strpos($accept, 'html') !== false)
-  Redirect('http://fhir.ch/ig/ch-ems/2.0.0-ballot/Composition-2b-Einsatzprotokoll-Composition.html');
+  Redirect('https://fhir.ch/ig/ch-ems/2.0.0/Composition-2b-Einsatzprotokoll-Composition.html');
 else 
-  Redirect('http://fhir.ch/ig/ch-ems/2.0.0-ballot/Composition-2b-Einsatzprotokoll-Composition.xml');
+  Redirect('https://fhir.ch/ig/ch-ems/2.0.0/Composition-2b-Einsatzprotokoll-Composition.xml');
 ?>
     
 You should not be seeing this page. If you do, PHP has failed badly.
