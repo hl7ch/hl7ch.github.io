@@ -7,19 +7,19 @@ function Redirect($url)
 
 $accept = $_SERVER['HTTP_ACCEPT'];
 if (strpos($accept, 'application/json+fhir') !== false)
-  Redirect('http://fhir.ch/ig/ch-ems/2.0.0-ballot/StructureDefinition-ch-ems-observation-conditionchange.json2');
+  Redirect('https://fhir.ch/ig/ch-ems/2.0.0/StructureDefinition-ch-ems-observation-conditionchange.json2');
 elseif (strpos($accept, 'application/fhir+json') !== false)
-  Redirect('http://fhir.ch/ig/ch-ems/2.0.0-ballot/StructureDefinition-ch-ems-observation-conditionchange.json1');
+  Redirect('https://fhir.ch/ig/ch-ems/2.0.0/StructureDefinition-ch-ems-observation-conditionchange.json1');
 elseif (strpos($accept, 'json') !== false)
-  Redirect('http://fhir.ch/ig/ch-ems/2.0.0-ballot/StructureDefinition-ch-ems-observation-conditionchange.json');
+  Redirect('https://fhir.ch/ig/ch-ems/2.0.0/StructureDefinition-ch-ems-observation-conditionchange.json');
 elseif (strpos($accept, 'application/xml+fhir') !== false)
-  Redirect('http://fhir.ch/ig/ch-ems/2.0.0-ballot/StructureDefinition-ch-ems-observation-conditionchange.xml2');
+  Redirect('https://fhir.ch/ig/ch-ems/2.0.0/StructureDefinition-ch-ems-observation-conditionchange.xml2');
 elseif (strpos($accept, 'application/fhir+xml') !== false)
-  Redirect('http://fhir.ch/ig/ch-ems/2.0.0-ballot/StructureDefinition-ch-ems-observation-conditionchange.xml1');
+  Redirect('https://fhir.ch/ig/ch-ems/2.0.0/StructureDefinition-ch-ems-observation-conditionchange.xml1');
 elseif (strpos($accept, 'html') !== false)
-  Redirect('http://fhir.ch/ig/ch-ems/2.0.0-ballot/StructureDefinition-ch-ems-observation-conditionchange.html');
+  Redirect('https://fhir.ch/ig/ch-ems/2.0.0/StructureDefinition-ch-ems-observation-conditionchange.html');
 else 
-  Redirect('http://fhir.ch/ig/ch-ems/2.0.0-ballot/StructureDefinition-ch-ems-observation-conditionchange.xml');
+  Redirect('https://fhir.ch/ig/ch-ems/2.0.0/StructureDefinition-ch-ems-observation-conditionchange.xml');
 ?>
     
 You should not be seeing this page. If you do, PHP has failed badly.

@@ -12,7 +12,7 @@
   <sch:pattern>
     <sch:title>f:Procedure</sch:title>
     <sch:rule context="f:Procedure">
-      <sch:assert test="count(f:extension[@url = 'http://fhir.ch/ig/ch-ems/StructureDefinition/ch-ems-ext-performer']) &lt;= 1">extension with URL = 'http://fhir.ch/ig/ch-ems/StructureDefinition/ch-ems-ext-performer': maximum cardinality of 'extension' is 1</sch:assert>
+      <sch:assert test="count(f:extension[@url = 'http://fhir.ch/ig/ch-ems/StructureDefinition/ch-ems-ext-performer-qualification']) &lt;= 1">extension with URL = 'http://fhir.ch/ig/ch-ems/StructureDefinition/ch-ems-ext-performer-qualification': maximum cardinality of 'extension' is 1</sch:assert>
       <sch:assert test="count(f:category) &gt;= 1">category: minimum cardinality of 'category' is 1</sch:assert>
     </sch:rule>
   </sch:pattern>
