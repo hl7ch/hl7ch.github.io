@@ -7,19 +7,19 @@ function Redirect($url)
 
 $accept = $_SERVER['HTTP_ACCEPT'];
 if (strpos($accept, 'application/json+fhir') !== false)
-  Redirect('http://fhir.ch/ig/ch-epreg/1.0.0/Observation-4a907770-6665-4fb4-b186-afd0ddf48742.json2');
+  Redirect('https://fhir.ch/ig/ch-epreg/1.0.1/Observation-4a907770-6665-4fb4-b186-afd0ddf48742.json2');
 elseif (strpos($accept, 'application/fhir+json') !== false)
-  Redirect('http://fhir.ch/ig/ch-epreg/1.0.0/Observation-4a907770-6665-4fb4-b186-afd0ddf48742.json1');
+  Redirect('https://fhir.ch/ig/ch-epreg/1.0.1/Observation-4a907770-6665-4fb4-b186-afd0ddf48742.json1');
 elseif (strpos($accept, 'json') !== false)
-  Redirect('http://fhir.ch/ig/ch-epreg/1.0.0/Observation-4a907770-6665-4fb4-b186-afd0ddf48742.json');
+  Redirect('https://fhir.ch/ig/ch-epreg/1.0.1/Observation-4a907770-6665-4fb4-b186-afd0ddf48742.json');
 elseif (strpos($accept, 'application/xml+fhir') !== false)
-  Redirect('http://fhir.ch/ig/ch-epreg/1.0.0/Observation-4a907770-6665-4fb4-b186-afd0ddf48742.xml2');
+  Redirect('https://fhir.ch/ig/ch-epreg/1.0.1/Observation-4a907770-6665-4fb4-b186-afd0ddf48742.xml2');
 elseif (strpos($accept, 'application/fhir+xml') !== false)
-  Redirect('http://fhir.ch/ig/ch-epreg/1.0.0/Observation-4a907770-6665-4fb4-b186-afd0ddf48742.xml1');
+  Redirect('https://fhir.ch/ig/ch-epreg/1.0.1/Observation-4a907770-6665-4fb4-b186-afd0ddf48742.xml1');
 elseif (strpos($accept, 'html') !== false)
-  Redirect('http://fhir.ch/ig/ch-epreg/1.0.0/Observation-4a907770-6665-4fb4-b186-afd0ddf48742.html');
+  Redirect('https://fhir.ch/ig/ch-epreg/1.0.1/Observation-4a907770-6665-4fb4-b186-afd0ddf48742.html');
 else 
-  Redirect('http://fhir.ch/ig/ch-epreg/1.0.0/Observation-4a907770-6665-4fb4-b186-afd0ddf48742.xml');
+  Redirect('https://fhir.ch/ig/ch-epreg/1.0.1/Observation-4a907770-6665-4fb4-b186-afd0ddf48742.xml');
 ?>
     
 You should not be seeing this page. If you do, PHP has failed badly.

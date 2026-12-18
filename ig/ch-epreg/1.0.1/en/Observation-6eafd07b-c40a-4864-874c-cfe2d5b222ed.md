@@ -1,0 +1,38 @@
+# UC 2: Rb/2 (27.03.2025) - CH EPREG (R4) v1.0.1
+
+## Example Observation: UC 2: Rb/2 (27.03.2025)
+
+
+
+## Resource Content
+
+```json
+{
+  "resourceType" : "Observation",
+  "id" : "6eafd07b-c40a-4864-874c-cfe2d5b222ed",
+  "language" : "de-CH",
+  "status" : "final",
+  "code" : {
+    "coding" : [{
+      "system" : "http://snomed.info/sct",
+      "code" : "364265003",
+      "display" : "Height of gravid uterus (observable entity)"
+    }]
+  },
+  "subject" : {
+    "reference" : "urn:uuid:76c2c5aa-3d7f-438d-b23d-56ce827695fd",
+    "display" : "Fabienne Babyglück"
+  },
+  "encounter" : {
+    "reference" : "urn:uuid:1ba6df42-ae1a-4b4a-886f-33d6b2223b1f",
+    "display" : "Untersuchung Mutter, 27.03.2025"
+  },
+  "effectiveDateTime" : "2025-03-27",
+  "performer" : [{
+    "reference" : "urn:uuid:89029102-999c-4b69-a836-e4dbfbd55527",
+    "display" : "Tanja Allesgut @ Geburtsklinik"
+  }],
+  "valueString" : "Rb/2"
+}
+
+```
