@@ -1,0 +1,418 @@
+@prefix fhir: <http://hl7.org/fhir/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# - resource -------------------------------------------------------------------
+
+<http://fhir.ch/ig/ch-orf/Questionnaire/ch-orf-module-patient> a fhir:Questionnaire ;
+  fhir:nodeRole fhir:treeRoot ;
+  fhir:Resource.id [ fhir:value "ch-orf-module-patient"] ;
+  fhir:Resource.language [ fhir:value "en"] ;
+  fhir:DomainResource.text [
+     fhir:Narrative.status [ fhir:value "extensions" ]
+  ] ;
+  fhir:DomainResource.extension [
+     fhir:index -1 ;
+     fhir:Extension.url [ fhir:value "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-assemble-expectation" ] ;
+     fhir:Extension.valueCode [ fhir:value "assemble-child" ]
+  ] ;
+  fhir:Questionnaire.url [ fhir:value "http://fhir.ch/ig/ch-orf/Questionnaire/ch-orf-module-patient"] ;
+  fhir:Questionnaire.version [ fhir:value "3.0.3"] ;
+  fhir:Questionnaire.name [ fhir:value "ModuleQuestionnaireOrderPatient"] ;
+  fhir:Questionnaire.title [ fhir:value "Module Questionnaire Order Patient"] ;
+  fhir:Questionnaire.status [ fhir:value "active"] ;
+  fhir:Questionnaire.date [ fhir:value "2022-05-04"^^xsd:date] ;
+  fhir:Questionnaire.publisher [ fhir:value "HL7 Switzerland"] ;
+  fhir:Questionnaire.contact [
+     fhir:index -1 ;
+     fhir:ContactDetail.name [ fhir:value "HL7 Switzerland" ] ;
+     fhir:ContactDetail.telecom [
+       fhir:index -1 ;
+       fhir:ContactPoint.system [ fhir:value "url" ] ;
+       fhir:ContactPoint.value [ fhir:value "https://www.hl7.ch/" ]
+     ]
+  ] ;
+  fhir:Questionnaire.jurisdiction [
+     fhir:index -1 ;
+     fhir:CodeableConcept.coding [
+       fhir:index -1 ;
+       fhir:Coding.system [ fhir:value "urn:iso:std:iso:3166" ] ;
+       fhir:Coding.code [ fhir:value "CH" ]
+     ]
+  ] ;
+  fhir:Questionnaire.copyright [ fhir:value "CC0-1.0"] ;
+  fhir:Questionnaire.item [
+     fhir:index -1 ;
+     fhir:Element.extension [
+       fhir:index -1 ;
+       fhir:Extension.url [ fhir:value "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-initialExpression" ] ;
+       fhir:Extension.valueExpression [
+         fhir:Expression.language [ fhir:value "text/fhirpath" ] ;
+         fhir:Expression.expression [ fhir:value "%patient.name.where(use='official').family" ]
+       ]
+     ] ;
+     fhir:Questionnaire.item.linkId [ fhir:value "patient.familyName" ] ;
+     fhir:Questionnaire.item.definition [ fhir:value "http://fhir.ch/ig/ch-core/StructureDefinition/ch-core-patient#Patient.name.family" ] ;
+     fhir:Questionnaire.item.text [ fhir:value "Name" ] ;
+     fhir:Questionnaire.item.type [ fhir:value "string" ]
+  ], [
+     fhir:index -1 ;
+     fhir:Element.extension [
+       fhir:index -1 ;
+       fhir:Extension.url [ fhir:value "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-initialExpression" ] ;
+       fhir:Extension.valueExpression [
+         fhir:Expression.language [ fhir:value "text/fhirpath" ] ;
+         fhir:Expression.expression [ fhir:value "%patient.name.where(use='maiden').family" ]
+       ]
+     ] ;
+     fhir:Questionnaire.item.linkId [ fhir:value "patient.maidenName" ] ;
+     fhir:Questionnaire.item.definition [ fhir:value "http://fhir.ch/ig/ch-core/StructureDefinition/ch-core-patient#Patient.name.family" ] ;
+     fhir:Questionnaire.item.text [ fhir:value "Ledigname" ] ;
+     fhir:Questionnaire.item.type [ fhir:value "string" ]
+  ], [
+     fhir:index -1 ;
+     fhir:Element.extension [
+       fhir:index -1 ;
+       fhir:Extension.url [ fhir:value "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-initialExpression" ] ;
+       fhir:Extension.valueExpression [
+         fhir:Expression.language [ fhir:value "text/fhirpath" ] ;
+         fhir:Expression.expression [ fhir:value "%patient.name.where(use='official').given" ]
+       ]
+     ] ;
+     fhir:Questionnaire.item.linkId [ fhir:value "patient.givenName" ] ;
+     fhir:Questionnaire.item.definition [ fhir:value "http://fhir.ch/ig/ch-core/StructureDefinition/ch-core-patient#Patient.name.given" ] ;
+     fhir:Questionnaire.item.text [ fhir:value "Vorname" ] ;
+     fhir:Questionnaire.item.type [ fhir:value "string" ]
+  ], [
+     fhir:index -1 ;
+     fhir:Element.extension [
+       fhir:index -1 ;
+       fhir:Extension.url [ fhir:value "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-initialExpression" ] ;
+       fhir:Extension.valueExpression [
+         fhir:Expression.language [ fhir:value "text/fhirpath" ] ;
+         fhir:Expression.expression [ fhir:value "%patient.identifier.where(type.coding.where(system='http://terminology.hl7.org/CodeSystem/v2-0203' and code='MR').exists()).value" ]
+       ]
+     ] ;
+     fhir:Questionnaire.item.linkId [ fhir:value "patient.localPid" ] ;
+     fhir:Questionnaire.item.definition [ fhir:value "http://fhir.ch/ig/ch-core/StructureDefinition/ch-core-patient#Patient.identifier:LocalPid.value" ] ;
+     fhir:Questionnaire.item.text [ fhir:value "Lokale Patienten-ID" ] ;
+     fhir:Questionnaire.item.type [ fhir:value "string" ]
+  ], [
+     fhir:index -1 ;
+     fhir:Element.extension [
+       fhir:index -1 ;
+       fhir:Extension.url [ fhir:value "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden" ] ;
+       fhir:Extension.valueBoolean [ fhir:value "true"^^xsd:boolean ]
+     ] ;
+     fhir:Questionnaire.item.linkId [ fhir:value "patient.localPidDomain" ] ;
+     fhir:Questionnaire.item.definition [ fhir:value "http://fhir.ch/ig/ch-core/StructureDefinition/ch-core-patient#Patient.identifier:LocalPid.system" ] ;
+     fhir:Questionnaire.item.text [ fhir:value "Lokale Patienten-ID Domain" ] ;
+     fhir:Questionnaire.item.type [ fhir:value "string" ]
+  ], [
+     fhir:index -1 ;
+     fhir:Element.extension [
+       fhir:index -1 ;
+       fhir:Extension.url [ fhir:value "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-initialExpression" ] ;
+       fhir:Extension.valueExpression [
+         fhir:Expression.language [ fhir:value "text/fhirpath" ] ;
+         fhir:Expression.expression [ fhir:value "%patient.birthDate" ]
+       ]
+     ] ;
+     fhir:Questionnaire.item.linkId [ fhir:value "patient.birthDate" ] ;
+     fhir:Questionnaire.item.definition [ fhir:value "http://fhir.ch/ig/ch-core/StructureDefinition/ch-core-patient#Patient.birthDate" ] ;
+     fhir:Questionnaire.item.text [ fhir:value "Geburtsdatum" ] ;
+     fhir:Questionnaire.item.type [ fhir:value "date" ]
+  ], [
+     fhir:index -1 ;
+     fhir:Element.extension [
+       fhir:index -1 ;
+       fhir:Extension.url [ fhir:value "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-initialExpression" ] ;
+       fhir:Extension.valueExpression [
+         fhir:Expression.language [ fhir:value "text/fhirpath" ] ;
+         fhir:Expression.expression [ fhir:value "%questionnaire.repeat(item).where(linkId='patient.gender').answerOption.valueCoding.where(code=%patient.gender)" ]
+       ]
+     ] ;
+     fhir:Questionnaire.item.linkId [ fhir:value "patient.gender" ] ;
+     fhir:Questionnaire.item.definition [ fhir:value "http://fhir.ch/ig/ch-core/StructureDefinition/ch-core-patient#Patient.gender" ] ;
+     fhir:Questionnaire.item.text [ fhir:value "Geschlecht" ] ;
+     fhir:Questionnaire.item.type [ fhir:value "choice" ] ;
+     fhir:Questionnaire.item.answerOption [
+       fhir:index -1 ;
+       fhir:Questionnaire.item.answerOption.valueCoding [
+         fhir:Coding.system [ fhir:value "http://hl7.org/fhir/administrative-gender" ] ;
+         fhir:Coding.code [ fhir:value "male" ] ;
+         fhir:Coding.display [ fhir:value "Männlich" ]
+       ] ;
+       fhir:Questionnaire.item.answerOption.initialSelected [ fhir:value "true"^^xsd:boolean ]
+     ], [
+       fhir:index -1 ;
+       fhir:Questionnaire.item.answerOption.valueCoding [
+         fhir:Coding.system [ fhir:value "http://hl7.org/fhir/administrative-gender" ] ;
+         fhir:Coding.code [ fhir:value "female" ] ;
+         fhir:Coding.display [ fhir:value "Weiblich" ]
+       ]
+     ], [
+       fhir:index -1 ;
+       fhir:Questionnaire.item.answerOption.valueCoding [
+         fhir:Coding.system [ fhir:value "http://hl7.org/fhir/administrative-gender" ] ;
+         fhir:Coding.code [ fhir:value "other" ] ;
+         fhir:Coding.display [ fhir:value "Anderes" ]
+       ]
+     ]
+  ], [
+     fhir:index -1 ;
+     fhir:Element.extension [
+       fhir:index -1 ;
+       fhir:Extension.url [ fhir:value "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-initialExpression" ] ;
+       fhir:Extension.valueExpression [
+         fhir:Expression.language [ fhir:value "text/fhirpath" ] ;
+         fhir:Expression.expression [ fhir:value "%patient.maritalStatus" ]
+       ]
+     ] ;
+     fhir:Questionnaire.item.linkId [ fhir:value "patient.maritalStatus" ] ;
+     fhir:Questionnaire.item.definition [ fhir:value "http://fhir.ch/ig/ch-core/StructureDefinition/ch-core-patient#Patient.maritalStatus" ] ;
+     fhir:Questionnaire.item.text [ fhir:value "Zivilstand" ] ;
+     fhir:Questionnaire.item.type [ fhir:value "choice" ] ;
+     fhir:Questionnaire.item.answerOption [
+       fhir:index -1 ;
+       fhir:Questionnaire.item.answerOption.valueCoding [
+         fhir:Coding.system [ fhir:value "http://fhir.ch/ig/ch-core/CodeSystem/ech-11-maritalstatus" ] ;
+         fhir:Coding.code [ fhir:value "1" ] ;
+         fhir:Coding.display [ fhir:value "ledig" ]
+       ]
+     ], [
+       fhir:index -1 ;
+       fhir:Questionnaire.item.answerOption.valueCoding [
+         fhir:Coding.system [ fhir:value "http://fhir.ch/ig/ch-core/CodeSystem/ech-11-maritalstatus" ] ;
+         fhir:Coding.code [ fhir:value "2" ] ;
+         fhir:Coding.display [ fhir:value "verheiratet" ]
+       ]
+     ], [
+       fhir:index -1 ;
+       fhir:Questionnaire.item.answerOption.valueCoding [
+         fhir:Coding.system [ fhir:value "http://fhir.ch/ig/ch-core/CodeSystem/ech-11-maritalstatus" ] ;
+         fhir:Coding.code [ fhir:value "3" ] ;
+         fhir:Coding.display [ fhir:value "verwitwet" ]
+       ]
+     ], [
+       fhir:index -1 ;
+       fhir:Questionnaire.item.answerOption.valueCoding [
+         fhir:Coding.system [ fhir:value "http://fhir.ch/ig/ch-core/CodeSystem/ech-11-maritalstatus" ] ;
+         fhir:Coding.code [ fhir:value "4" ] ;
+         fhir:Coding.display [ fhir:value "geschieden" ]
+       ]
+     ], [
+       fhir:index -1 ;
+       fhir:Questionnaire.item.answerOption.valueCoding [
+         fhir:Coding.system [ fhir:value "http://fhir.ch/ig/ch-core/CodeSystem/ech-11-maritalstatus" ] ;
+         fhir:Coding.code [ fhir:value "5" ] ;
+         fhir:Coding.display [ fhir:value "unverheiratet" ]
+       ]
+     ], [
+       fhir:index -1 ;
+       fhir:Questionnaire.item.answerOption.valueCoding [
+         fhir:Coding.system [ fhir:value "http://fhir.ch/ig/ch-core/CodeSystem/ech-11-maritalstatus" ] ;
+         fhir:Coding.code [ fhir:value "6" ] ;
+         fhir:Coding.display [ fhir:value "in eingetragener Partnerschaft" ]
+       ]
+     ], [
+       fhir:index -1 ;
+       fhir:Questionnaire.item.answerOption.valueCoding [
+         fhir:Coding.system [ fhir:value "http://fhir.ch/ig/ch-core/CodeSystem/ech-11-maritalstatus" ] ;
+         fhir:Coding.code [ fhir:value "7" ] ;
+         fhir:Coding.display [ fhir:value "aufgelöste Partnerschaft" ]
+       ]
+     ], [
+       fhir:index -1 ;
+       fhir:Questionnaire.item.answerOption.valueCoding [
+         fhir:Coding.system [ fhir:value "http://fhir.ch/ig/ch-core/CodeSystem/ech-11-maritalstatus" ] ;
+         fhir:Coding.code [ fhir:value "9" ] ;
+         fhir:Coding.display [ fhir:value "unbekannt" ]
+       ]
+     ]
+  ], [
+     fhir:index -1 ;
+     fhir:Element.extension [
+       fhir:index -1 ;
+       fhir:Extension.url [ fhir:value "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-initialExpression" ] ;
+       fhir:Extension.valueExpression [
+         fhir:Expression.language [ fhir:value "text/fhirpath" ] ;
+         fhir:Expression.expression [ fhir:value "%patient.telecom.where(system='phone').value" ]
+       ]
+     ] ;
+     fhir:Questionnaire.item.linkId [ fhir:value "patient.phone" ] ;
+     fhir:Questionnaire.item.definition [ fhir:value "http://fhir.ch/ig/ch-core/StructureDefinition/ch-core-patient#Patient.telecom.value" ] ;
+     fhir:Questionnaire.item.text [ fhir:value "Telefon" ] ;
+     fhir:Questionnaire.item.type [ fhir:value "string" ] ;
+     fhir:Questionnaire.item.repeats [ fhir:value "true"^^xsd:boolean ]
+  ], [
+     fhir:index -1 ;
+     fhir:Element.extension [
+       fhir:index -1 ;
+       fhir:Extension.url [ fhir:value "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-initialExpression" ] ;
+       fhir:Extension.valueExpression [
+         fhir:Expression.language [ fhir:value "text/fhirpath" ] ;
+         fhir:Expression.expression [ fhir:value "%patient.telecom.where(system='email').value" ]
+       ]
+     ] ;
+     fhir:Questionnaire.item.linkId [ fhir:value "patient.email" ] ;
+     fhir:Questionnaire.item.definition [ fhir:value "http://fhir.ch/ig/ch-core/StructureDefinition/ch-core-patient#Patient.telecom.value" ] ;
+     fhir:Questionnaire.item.text [ fhir:value "E-Mail" ] ;
+     fhir:Questionnaire.item.type [ fhir:value "string" ]
+  ], [
+     fhir:index -1 ;
+     fhir:Element.extension [
+       fhir:index -1 ;
+       fhir:Extension.url [ fhir:value "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-subQuestionnaire" ] ;
+       fhir:Extension.valueCanonical [
+         fhir:value "http://fhir.ch/ig/ch-orf/Questionnaire/ch-orf-module-address|3.0.1" ;
+         fhir:link <http://fhir.ch/ig/ch-orf/Questionnaire/ch-orf-module-address|3.0.1>
+       ]
+     ] ;
+     fhir:Questionnaire.item.linkId [ fhir:value "address.1" ] ;
+     fhir:Questionnaire.item.text [ fhir:value "Unable to resolve 'address' sub-questionnaire" ] ;
+     fhir:Questionnaire.item.type [ fhir:value "display" ]
+  ], [
+     fhir:index -1 ;
+     fhir:Element.extension [
+       fhir:index -1 ;
+       fhir:Extension.url [ fhir:value "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-initialExpression" ] ;
+       fhir:Extension.valueExpression [
+         fhir:Expression.language [ fhir:value "text/fhirpath" ] ;
+         fhir:Expression.expression [ fhir:value "%patient.communication.where(preferred=true).language.coding" ]
+       ]
+     ] ;
+     fhir:Questionnaire.item.linkId [ fhir:value "patient.languageOfCorrespondence" ] ;
+     fhir:Questionnaire.item.definition [ fhir:value "http://fhir.ch/ig/ch-core/StructureDefinition/ch-core-patient#Patient.communication:languageOfCorrespondence" ] ;
+     fhir:Questionnaire.item.text [ fhir:value "Korrespondenzsprache" ] ;
+     fhir:Questionnaire.item.type [ fhir:value "choice" ] ;
+     fhir:Questionnaire.item.answerValueSet [
+       fhir:value "http://fhir.ch/ig/ch-term/ValueSet/DocumentEntry.languageCode" ;
+       fhir:link <http://fhir.ch/ig/ch-term/ValueSet/DocumentEntry.languageCode>
+     ]
+  ], [
+     fhir:index -1 ;
+     fhir:Element.extension [
+       fhir:index -1 ;
+       fhir:Extension.url [ fhir:value "http://hl7.org/fhir/StructureDefinition/variable" ] ;
+       fhir:Extension.valueExpression [
+         fhir:Expression.name [ fhir:value "contact" ] ;
+         fhir:Expression.language [ fhir:value "text/fhirpath" ] ;
+         fhir:Expression.expression [ fhir:value "%patient.contact" ]
+       ]
+     ] ;
+     fhir:Questionnaire.item.linkId [ fhir:value "patient.contactperson" ] ;
+     fhir:Questionnaire.item.definition [ fhir:value "http://fhir.ch/ig/ch-core/StructureDefinition/ch-core-patient#Patient.contact" ] ;
+     fhir:Questionnaire.item.text [ fhir:value "Kontaktperson" ] ;
+     fhir:Questionnaire.item.type [ fhir:value "group" ] ;
+     fhir:Questionnaire.item.repeats [ fhir:value "true"^^xsd:boolean ] ;
+     fhir:Questionnaire.item.item [
+       fhir:index -1 ;
+       fhir:Element.extension [
+         fhir:index -1 ;
+         fhir:Extension.url [ fhir:value "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-initialExpression" ] ;
+         fhir:Extension.valueExpression [
+           fhir:Expression.language [ fhir:value "text/fhirpath" ] ;
+           fhir:Expression.expression [ fhir:value "%contact.relationship.text" ]
+         ]
+       ] ;
+       fhir:Questionnaire.item.linkId [ fhir:value "patient.contactperson.relationship" ] ;
+       fhir:Questionnaire.item.definition [ fhir:value "http://fhir.ch/ig/ch-core/StructureDefinition/ch-core-patient#Patient.contact.relationship.text" ] ;
+       fhir:Questionnaire.item.text [ fhir:value "Beziehung" ] ;
+       fhir:Questionnaire.item.type [ fhir:value "string" ]
+     ], [
+       fhir:index -1 ;
+       fhir:Element.extension [
+         fhir:index -1 ;
+         fhir:Extension.url [ fhir:value "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-initialExpression" ] ;
+         fhir:Extension.valueExpression [
+           fhir:Expression.language [ fhir:value "text/fhirpath" ] ;
+           fhir:Expression.expression [ fhir:value "%contact.name.family" ]
+         ]
+       ] ;
+       fhir:Questionnaire.item.linkId [ fhir:value "patient.contactperson.familyName" ] ;
+       fhir:Questionnaire.item.definition [ fhir:value "http://fhir.ch/ig/ch-core/StructureDefinition/ch-core-patient#Patient.contact.name.family" ] ;
+       fhir:Questionnaire.item.text [ fhir:value "Name" ] ;
+       fhir:Questionnaire.item.type [ fhir:value "string" ]
+     ], [
+       fhir:index -1 ;
+       fhir:Element.extension [
+         fhir:index -1 ;
+         fhir:Extension.url [ fhir:value "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-initialExpression" ] ;
+         fhir:Extension.valueExpression [
+           fhir:Expression.language [ fhir:value "text/fhirpath" ] ;
+           fhir:Expression.expression [ fhir:value "%contact.name.given" ]
+         ]
+       ] ;
+       fhir:Questionnaire.item.linkId [ fhir:value "patient.contactperson.givenName" ] ;
+       fhir:Questionnaire.item.definition [ fhir:value "http://fhir.ch/ig/ch-core/StructureDefinition/ch-core-patient#Patient.contact.name.given" ] ;
+       fhir:Questionnaire.item.text [ fhir:value "Vorname" ] ;
+       fhir:Questionnaire.item.type [ fhir:value "string" ]
+     ], [
+       fhir:index -1 ;
+       fhir:Element.extension [
+         fhir:index -1 ;
+         fhir:Extension.url [ fhir:value "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-initialExpression" ] ;
+         fhir:Extension.valueExpression [
+           fhir:Expression.language [ fhir:value "text/fhirpath" ] ;
+           fhir:Expression.expression [ fhir:value "%contact.telecom.where(system='phone').value" ]
+         ]
+       ] ;
+       fhir:Questionnaire.item.linkId [ fhir:value "patient.contactperson.phone" ] ;
+       fhir:Questionnaire.item.definition [ fhir:value "http://fhir.ch/ig/ch-core/StructureDefinition/ch-core-patient#Patient.contact.telecom.value" ] ;
+       fhir:Questionnaire.item.text [ fhir:value "Telefon" ] ;
+       fhir:Questionnaire.item.type [ fhir:value "string" ] ;
+       fhir:Questionnaire.item.repeats [ fhir:value "true"^^xsd:boolean ]
+     ], [
+       fhir:index -1 ;
+       fhir:Element.extension [
+         fhir:index -1 ;
+         fhir:Extension.url [ fhir:value "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-initialExpression" ] ;
+         fhir:Extension.valueExpression [
+           fhir:Expression.language [ fhir:value "text/fhirpath" ] ;
+           fhir:Expression.expression [ fhir:value "%contact.telecom.where(system='email').value" ]
+         ]
+       ] ;
+       fhir:Questionnaire.item.linkId [ fhir:value "patient.contactperson.email" ] ;
+       fhir:Questionnaire.item.definition [ fhir:value "http://fhir.ch/ig/ch-core/StructureDefinition/ch-core-patient#Patient.contact.telecom.value" ] ;
+       fhir:Questionnaire.item.text [ fhir:value "E-Mail" ] ;
+       fhir:Questionnaire.item.type [ fhir:value "string" ]
+     ]
+  ], [
+     fhir:index -1 ;
+     fhir:Questionnaire.item.linkId [ fhir:value "familydoctor" ] ;
+     fhir:Questionnaire.item.definition [ fhir:value "http://fhir.ch/ig/ch-core/StructureDefinition/ch-core-patient#Patient.generalPractitioner" ] ;
+     fhir:Questionnaire.item.text [ fhir:value "Hausarzt" ] ;
+     fhir:Questionnaire.item.type [ fhir:value "group" ] ;
+     fhir:Questionnaire.item.item [
+       fhir:index -1 ;
+       fhir:Element.extension [
+         fhir:index -1 ;
+         fhir:Extension.url [ fhir:value "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-subQuestionnaire" ] ;
+         fhir:Extension.valueCanonical [
+           fhir:value "http://fhir.ch/ig/ch-orf/Questionnaire/ch-orf-module-familydoctor|3.0.1" ;
+           fhir:link <http://fhir.ch/ig/ch-orf/Questionnaire/ch-orf-module-familydoctor|3.0.1>
+         ]
+       ], [
+         fhir:index -1 ;
+         fhir:Extension.url [ fhir:value "http://hl7.org/fhir/StructureDefinition/variable" ] ;
+         fhir:Extension.valueExpression [
+           fhir:Expression.name [ fhir:value "linkIdPrefix" ] ;
+           fhir:Expression.language [ fhir:value "text/fhirpath" ] ;
+           fhir:Expression.expression [ fhir:value "'familydoctor.'" ]
+         ]
+       ] ;
+       fhir:Questionnaire.item.linkId [ fhir:value "patientfamilydoctor.1" ] ;
+       fhir:Questionnaire.item.text [ fhir:value "Unable to resolve 'familydoctor' sub-questionnaire" ] ;
+       fhir:Questionnaire.item.type [ fhir:value "display" ]
+     ]
+  ] .
+
+# - ontology header ------------------------------------------------------------
+
+<http://fhir.ch/ig/ch-orf/Questionnaire/ch-orf-module-patient.ttl> a owl:Ontology ;
+  owl:imports fhir:fhir.ttl .
+
+# -------------------------------------------------------------------------------------
+

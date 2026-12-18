@@ -1,6 +1,5 @@
 @prefix fhir: <http://hl7.org/fhir/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
-@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
@@ -8,81 +7,85 @@
 
 <http://fhir.ch/ig/ch-orf/Patient/SUfferer> a fhir:Patient ;
   fhir:nodeRole fhir:treeRoot ;
-  fhir:id [ fhir:v "SUfferer"] ; # 
-  fhir:meta [
-     fhir:profile ( [
-       fhir:v "http://fhir.ch/ig/ch-core/StructureDefinition/ch-core-patient"^^xsd:anyURI ;
-       fhir:l <http://fhir.ch/ig/ch-core/StructureDefinition/ch-core-patient>
-     ] )
-  ] ; # 
-  fhir:text [
-     fhir:status [ fhir:v "generated" ] ;
-     fhir:div [ fhir:v "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>Generated Narrative: Patient SUfferer</b></p><a name=\"SUfferer\"> </a><a name=\"hcSUfferer\"> </a><div style=\"display: inline-block; background-color: #d9e0e7; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%\"><p style=\"margin-bottom: 0px\"/><p style=\"margin-bottom: 0px\">Profile: <a href=\"http://fhir.ch/ig/ch-core/6.0.0/StructureDefinition-ch-core-patient.html\">CH Core Patient</a></p></div><p style=\"border: 1px #661aff solid; background-color: #e6e6ff; padding: 10px;\">Susanna Ufferer (official) Female, DoB: 1970-03-14</p><hr/><table class=\"grid\"><tr><td style=\"background-color: #f3f5da\" title=\"Alternate names (see the one above)\">Alt. Name:</td><td colspan=\"3\">Leidend (Name changed for Marriage)</td></tr><tr><td style=\"background-color: #f3f5da\" title=\"Ways to contact the Patient\">Contact Detail</td><td colspan=\"3\"><ul><li><a href=\"tel:+41799797979\">+41 79 979 79 79</a></li><li><a href=\"mailto:susanna@ufferer.ch\">susanna@ufferer.ch</a></li><li>Musterweg 6a Zürich 8000 Schweiz (home)</li></ul></td></tr><tr><td style=\"background-color: #f3f5da\" title=\"Patient Links\">Links:</td><td colspan=\"3\"><ul><li>General Practitioner: <a href=\"PractitionerRole-ChOrfPractitionerRoleFAmily.html\">PractitionerRole</a></li></ul></td></tr></table></div>"^^rdf:XMLLiteral ]
-  ] ; # 
-  fhir:name ( [
-     fhir:use [ fhir:v "official" ] ;
-     fhir:family [
-       fhir:v "Ufferer" ;
-       fhir:extension ( [
-         fhir:url [
-           fhir:v "http://fhir.ch/ig/ch-core/StructureDefinition/ch-ext-ech-11-name"^^xsd:anyURI ;
-           fhir:l <http://fhir.ch/ig/ch-core/StructureDefinition/ch-ext-ech-11-name>
-         ] ;
-         fhir:value [
-           a fhir:Code ;
-           fhir:v "officialName"
-         ]
-       ] )
-     ] ;
-     fhir:given ( [
-       fhir:v "Susanna" ;
-       fhir:extension ( [
-         fhir:url [
-           fhir:v "http://fhir.ch/ig/ch-core/StructureDefinition/ch-ext-ech-11-firstname"^^xsd:anyURI ;
-           fhir:l <http://fhir.ch/ig/ch-core/StructureDefinition/ch-ext-ech-11-firstname>
-         ] ;
-         fhir:value [
-           a fhir:Code ;
-           fhir:v "officialFirstName"
-         ]
-       ] )
-     ] )
-  ] [
-     fhir:use [ fhir:v "maiden" ] ;
-     fhir:family [
-       fhir:v "Leidend" ;
-       fhir:extension ( [
-         fhir:url [
-           fhir:v "http://fhir.ch/ig/ch-core/StructureDefinition/ch-ext-ech-11-name"^^xsd:anyURI ;
-           fhir:l <http://fhir.ch/ig/ch-core/StructureDefinition/ch-ext-ech-11-name>
-         ] ;
-         fhir:value [
-           a fhir:Code ;
-           fhir:v "originalName"
-         ]
-       ] )
+  fhir:Resource.id [ fhir:value "SUfferer"] ;
+  fhir:Resource.meta [
+     fhir:Meta.profile [
+       fhir:value "http://fhir.ch/ig/ch-core/StructureDefinition/ch-core-patient" ;
+       fhir:index 0 ;
+       fhir:link <http://fhir.ch/ig/ch-core/StructureDefinition/ch-core-patient>
      ]
-  ] ) ; # 
-  fhir:telecom ( [
-     fhir:system [ fhir:v "phone" ] ;
-     fhir:value [ fhir:v "+41 79 979 79 79" ]
-  ] [
-     fhir:system [ fhir:v "email" ] ;
-     fhir:value [ fhir:v "susanna@ufferer.ch" ]
-  ] ) ; # 
-  fhir:gender [ fhir:v "female"] ; # 
-  fhir:birthDate [ fhir:v "1970-03-14"^^xsd:date] ; # 
-  fhir:address ( [
-     fhir:use [ fhir:v "home" ] ;
-     fhir:line ( [ fhir:v "Musterweg" ] [ fhir:v "6a" ] ) ;
-     fhir:city [ fhir:v "Zürich" ] ;
-     fhir:postalCode [ fhir:v "8000" ] ;
-     fhir:country [ fhir:v "Schweiz" ]
-  ] ) ; # 
-  fhir:generalPractitioner ( [
-     fhir:l <http://fhir.ch/ig/ch-orf/PractitionerRole/ChOrfPractitionerRoleFAmily> ;
-     fhir:reference [ fhir:v "PractitionerRole/ChOrfPractitionerRoleFAmily" ]
-  ] ) . # 
+  ] ;
+  fhir:DomainResource.text [
+     fhir:Narrative.status [ fhir:value "generated" ] ;
+     fhir:Narrative.div "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>Generated Narrative: Patient SUfferer</b></p><a name=\"SUfferer\"> </a><a name=\"hcSUfferer\"> </a><div style=\"display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%\"><p style=\"margin-bottom: 0px\"/><p style=\"margin-bottom: 0px\">Profile: <a href=\"http://fhir.ch/ig/ch-core/7.0.0/StructureDefinition-ch-core-patient.html\">CH Core Patient</a></p></div><p style=\"border: 1px #661aff solid; background-color: #e6e6ff; padding: 10px;\">Susanna Ufferer (official) Female, DoB: 1970-03-14</p><hr/><table class=\"grid\"><tr><td style=\"background-color: #f3f5da\" title=\"Alternate names (see the one above)\">Alt. Name:</td><td colspan=\"3\">Leidend (Name changed for Marriage)</td></tr><tr><td style=\"background-color: #f3f5da\" title=\"Ways to contact the Patient\">Contact Detail</td><td colspan=\"3\"><ul><li><a href=\"tel:+41799797979\">+41 79 979 79 79</a></li><li><a href=\"mailto:susanna@ufferer.ch\">susanna@ufferer.ch</a></li><li>Musterweg 6a Zürich 8000 Schweiz (home)</li></ul></td></tr><tr><td style=\"background-color: #f3f5da\" title=\"Patient Links\">Links:</td><td colspan=\"3\"><ul><li>General Practitioner: <a href=\"PractitionerRole-ChOrfPractitionerRoleFAmily.html\">Florence Amily</a></li></ul></td></tr></table></div>"
+  ] ;
+  fhir:Patient.name [
+     fhir:index 0 ;
+     fhir:HumanName.use [ fhir:value "official" ] ;
+     fhir:HumanName.family [
+       fhir:value "Ufferer" ;
+       fhir:Element.extension [
+         fhir:index 0 ;
+         fhir:Extension.url [ fhir:value "http://fhir.ch/ig/ch-core/StructureDefinition/ch-ext-ech-11-name" ] ;
+         fhir:Extension.valueCode [ fhir:value "officialName" ]
+       ]
+     ] ;
+     fhir:HumanName.given [
+       fhir:value "Susanna" ;
+       fhir:index 0 ;
+       fhir:Element.extension [
+         fhir:index 0 ;
+         fhir:Extension.url [ fhir:value "http://fhir.ch/ig/ch-core/StructureDefinition/ch-ext-ech-11-firstname" ] ;
+         fhir:Extension.valueCode [ fhir:value "officialFirstName" ]
+       ]
+     ]
+  ], [
+     fhir:index 1 ;
+     fhir:HumanName.use [ fhir:value "maiden" ] ;
+     fhir:HumanName.family [
+       fhir:value "Leidend" ;
+       fhir:Element.extension [
+         fhir:index 0 ;
+         fhir:Extension.url [ fhir:value "http://fhir.ch/ig/ch-core/StructureDefinition/ch-ext-ech-11-name" ] ;
+         fhir:Extension.valueCode [ fhir:value "originalName" ]
+       ]
+     ]
+  ] ;
+  fhir:Patient.telecom [
+     fhir:index 0 ;
+     fhir:ContactPoint.system [ fhir:value "phone" ] ;
+     fhir:ContactPoint.value [ fhir:value "+41 79 979 79 79" ]
+  ], [
+     fhir:index 1 ;
+     fhir:ContactPoint.system [ fhir:value "email" ] ;
+     fhir:ContactPoint.value [ fhir:value "susanna@ufferer.ch" ]
+  ] ;
+  fhir:Patient.gender [ fhir:value "female"] ;
+  fhir:Patient.birthDate [ fhir:value "1970-03-14"^^xsd:date] ;
+  fhir:Patient.address [
+     fhir:index 0 ;
+     fhir:Address.use [ fhir:value "home" ] ;
+     fhir:Address.line [
+       fhir:value "Musterweg" ;
+       fhir:index 0
+     ], [
+       fhir:value "6a" ;
+       fhir:index 1
+     ] ;
+     fhir:Address.city [ fhir:value "Zürich" ] ;
+     fhir:Address.postalCode [ fhir:value "8000" ] ;
+     fhir:Address.country [ fhir:value "Schweiz" ]
+  ] ;
+  fhir:Patient.generalPractitioner [
+     fhir:index 0 ;
+     fhir:link <http://fhir.ch/ig/ch-orf/PractitionerRole/ChOrfPractitionerRoleFAmily> ;
+     fhir:Reference.reference [ fhir:value "PractitionerRole/ChOrfPractitionerRoleFAmily" ]
+  ] .
+
+# - ontology header ------------------------------------------------------------
+
+<http://fhir.ch/ig/ch-orf/Patient/SUfferer.ttl> a owl:Ontology ;
+  owl:imports fhir:fhir.ttl .
 
 # -------------------------------------------------------------------------------------
 

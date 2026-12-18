@@ -7,19 +7,19 @@ function Redirect($url)
 
 $accept = $_SERVER['HTTP_ACCEPT'];
 if (strpos($accept, 'application/json+fhir') !== false)
-  Redirect('http://fhir.ch/ig/ch-orf/3.0.2/StructureDefinition-ch-orf-locationandtime.json2');
+  Redirect('https://fhir.ch/ig/ch-orf/3.0.3/StructureDefinition-ch-orf-locationandtime.json2');
 elseif (strpos($accept, 'application/fhir+json') !== false)
-  Redirect('http://fhir.ch/ig/ch-orf/3.0.2/StructureDefinition-ch-orf-locationandtime.json1');
+  Redirect('https://fhir.ch/ig/ch-orf/3.0.3/StructureDefinition-ch-orf-locationandtime.json1');
 elseif (strpos($accept, 'json') !== false)
-  Redirect('http://fhir.ch/ig/ch-orf/3.0.2/StructureDefinition-ch-orf-locationandtime.json');
+  Redirect('https://fhir.ch/ig/ch-orf/3.0.3/StructureDefinition-ch-orf-locationandtime.json');
 elseif (strpos($accept, 'application/xml+fhir') !== false)
-  Redirect('http://fhir.ch/ig/ch-orf/3.0.2/StructureDefinition-ch-orf-locationandtime.xml2');
+  Redirect('https://fhir.ch/ig/ch-orf/3.0.3/StructureDefinition-ch-orf-locationandtime.xml2');
 elseif (strpos($accept, 'application/fhir+xml') !== false)
-  Redirect('http://fhir.ch/ig/ch-orf/3.0.2/StructureDefinition-ch-orf-locationandtime.xml1');
+  Redirect('https://fhir.ch/ig/ch-orf/3.0.3/StructureDefinition-ch-orf-locationandtime.xml1');
 elseif (strpos($accept, 'html') !== false)
-  Redirect('http://fhir.ch/ig/ch-orf/3.0.2/StructureDefinition-ch-orf-locationandtime.html');
+  Redirect('https://fhir.ch/ig/ch-orf/3.0.3/StructureDefinition-ch-orf-locationandtime.html');
 else 
-  Redirect('http://fhir.ch/ig/ch-orf/3.0.2/StructureDefinition-ch-orf-locationandtime.xml');
+  Redirect('https://fhir.ch/ig/ch-orf/3.0.3/StructureDefinition-ch-orf-locationandtime.xml');
 ?>
     
 You should not be seeing this page. If you do, PHP has failed badly.

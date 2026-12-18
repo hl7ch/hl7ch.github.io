@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Questionnaire xmlns="http://hl7.org/fhir">
+  <id value="ch-orf-module-appointment"/>
+  <language value="en"/>
+  <text>
+    <status value="generated"/>
+  </text>
+  <extension url="http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-assemble-expectation">
+    <valueCode value="assemble-child"/>
+  </extension>
+  <url value="http://fhir.ch/ig/ch-orf/Questionnaire/ch-orf-module-appointment"/>
+  <version value="3.0.3"/>
+  <name value="ModuleQuestionnaireOrderAppointment"/>
+  <title value="Module Questionnaire Order Appointment"/>
+  <status value="active"/>
+  <date value="2022-05-04"/>
+  <publisher value="HL7 Switzerland"/>
+  <contact>
+    <name value="HL7 Switzerland"/>
+    <telecom>
+      <system value="url"/>
+      <value value="https://www.hl7.ch/"/>
+    </telecom>
+  </contact>
+  <jurisdiction>
+    <coding>
+      <system value="urn:iso:std:iso:3166"/>
+      <code value="CH"/>
+    </coding>
+  </jurisdiction>
+  <copyright value="CC0-1.0"/>
+  <item>
+    <extension url="http://hl7.org/fhir/StructureDefinition/variable">
+      <valueExpression>
+        <name value="linkIdPrefix"/>
+        <language value="text/fhirpath"/>
+        <expression value="'appointment.location.'"/>
+      </valueExpression>
+    </extension>
+    <linkId value="appointment.location"/>
+    <definition value="http://fhir.ch/ig/ch-orf/StructureDefinition/ch-orf-appointment#Appointment.participant.actor"/>
+    <text value="Ort der Durchführung"/>
+    <type value="group"/>
+    <item>
+      <linkId value="appointment.location.name"/>
+      <definition value="http://fhir.ch/ig/ch-orf/StructureDefinition/ch-orf-location#Location.name"/>
+      <text value="Name"/>
+      <type value="string"/>
+      <required value="true"/>
+    </item>
+    <item>
+      <linkId value="appointment.location.phone"/>
+      <definition value="http://fhir.ch/ig/ch-orf/StructureDefinition/ch-orf-location#Location.telecom"/>
+      <text value="Telefon"/>
+      <type value="string"/>
+    </item>
+    <item>
+      <linkId value="appointment.location.email"/>
+      <definition value="http://fhir.ch/ig/ch-orf/StructureDefinition/ch-orf-location#Location.telecom"/>
+      <text value="E-Mail"/>
+      <type value="string"/>
+    </item>
+    <item>
+      <extension url="http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-subQuestionnaire">
+        <valueCanonical value="http://fhir.ch/ig/ch-orf/Questionnaire/ch-orf-module-address|3.0.1"/>
+      </extension>
+      <linkId value="appointment.location.1"/>
+      <text value="Unable to resolve 'address' sub-questionnaire"/>
+      <type value="display"/>
+    </item>
+  </item>
+  <item>
+    <linkId value="appointment.requestedPeriod"/>
+    <definition value="http://fhir.ch/ig/ch-orf/StructureDefinition/ch-orf-appointment#Appointment.requestedPeriod"/>
+    <text value="Datum und Zeit, wann der Termin bevorzugt geplant werden soll"/>
+    <type value="group"/>
+    <item>
+      <linkId value="appointment.requestedPeriod.start"/>
+      <definition value="http://fhir.ch/ig/ch-orf/StructureDefinition/ch-orf-appointment#Appointment.requestedPeriod.start"/>
+      <text value="Von"/>
+      <type value="dateTime"/>
+    </item>
+    <item>
+      <linkId value="appointment.requestedPeriod.end"/>
+      <definition value="http://fhir.ch/ig/ch-orf/StructureDefinition/ch-orf-appointment#Appointment.requestedPeriod.end"/>
+      <text value="Bis"/>
+      <type value="dateTime"/>
+    </item>
+  </item>
+  <item>
+    <linkId value="appointment.status"/>
+    <definition value="http://fhir.ch/ig/ch-orf/StructureDefinition/ch-orf-appointment#Appointment.status"/>
+    <text value="Status"/>
+    <type value="choice"/>
+    <required value="true"/>
+    <answerOption>
+      <valueCoding>
+        <system value="http://hl7.org/fhir/appointmentstatus"/>
+        <code value="proposed"/>
+        <display value="Wunsch des Patienten (vorgeschlagen)"/>
+      </valueCoding>
+      <initialSelected value="true"/>
+    </answerOption>
+    <answerOption>
+      <valueCoding>
+        <system value="http://hl7.org/fhir/appointmentstatus"/>
+        <code value="pending"/>
+        <display value="Vom Patienten bestätigt, aber vom Leistungserbringer noch nicht (ausstehend)"/>
+      </valueCoding>
+    </answerOption>
+    <answerOption>
+      <valueCoding>
+        <system value="http://hl7.org/fhir/appointmentstatus"/>
+        <code value="booked"/>
+        <display value="Vom Patienten und Leistungserbringer bestätigt (gebucht)"/>
+      </valueCoding>
+    </answerOption>
+  </item>
+  <item>
+    <linkId value="appointment.patientInstruction"/>
+    <definition value="http://fhir.ch/ig/ch-orf/StructureDefinition/ch-orf-appointment#Appointment.patientInstruction"/>
+    <text value="Patienteninformation für diesen Termin"/>
+    <type value="string"/>
+  </item>
+</Questionnaire>

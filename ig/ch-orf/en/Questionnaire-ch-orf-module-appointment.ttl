@@ -1,0 +1,156 @@
+@prefix fhir: <http://hl7.org/fhir/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# - resource -------------------------------------------------------------------
+
+<http://fhir.ch/ig/ch-orf/Questionnaire/ch-orf-module-appointment> a fhir:Questionnaire ;
+  fhir:nodeRole fhir:treeRoot ;
+  fhir:Resource.id [ fhir:value "ch-orf-module-appointment"] ;
+  fhir:Resource.language [ fhir:value "en"] ;
+  fhir:DomainResource.text [
+     fhir:Narrative.status [ fhir:value "generated" ]
+  ] ;
+  fhir:DomainResource.extension [
+     fhir:index -1 ;
+     fhir:Extension.url [ fhir:value "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-assemble-expectation" ] ;
+     fhir:Extension.valueCode [ fhir:value "assemble-child" ]
+  ] ;
+  fhir:Questionnaire.url [ fhir:value "http://fhir.ch/ig/ch-orf/Questionnaire/ch-orf-module-appointment"] ;
+  fhir:Questionnaire.version [ fhir:value "3.0.3"] ;
+  fhir:Questionnaire.name [ fhir:value "ModuleQuestionnaireOrderAppointment"] ;
+  fhir:Questionnaire.title [ fhir:value "Module Questionnaire Order Appointment"] ;
+  fhir:Questionnaire.status [ fhir:value "active"] ;
+  fhir:Questionnaire.date [ fhir:value "2022-05-04"^^xsd:date] ;
+  fhir:Questionnaire.publisher [ fhir:value "HL7 Switzerland"] ;
+  fhir:Questionnaire.contact [
+     fhir:index -1 ;
+     fhir:ContactDetail.name [ fhir:value "HL7 Switzerland" ] ;
+     fhir:ContactDetail.telecom [
+       fhir:index -1 ;
+       fhir:ContactPoint.system [ fhir:value "url" ] ;
+       fhir:ContactPoint.value [ fhir:value "https://www.hl7.ch/" ]
+     ]
+  ] ;
+  fhir:Questionnaire.jurisdiction [
+     fhir:index -1 ;
+     fhir:CodeableConcept.coding [
+       fhir:index -1 ;
+       fhir:Coding.system [ fhir:value "urn:iso:std:iso:3166" ] ;
+       fhir:Coding.code [ fhir:value "CH" ]
+     ]
+  ] ;
+  fhir:Questionnaire.copyright [ fhir:value "CC0-1.0"] ;
+  fhir:Questionnaire.item [
+     fhir:index -1 ;
+     fhir:Element.extension [
+       fhir:index -1 ;
+       fhir:Extension.url [ fhir:value "http://hl7.org/fhir/StructureDefinition/variable" ] ;
+       fhir:Extension.valueExpression [
+         fhir:Expression.name [ fhir:value "linkIdPrefix" ] ;
+         fhir:Expression.language [ fhir:value "text/fhirpath" ] ;
+         fhir:Expression.expression [ fhir:value "'appointment.location.'" ]
+       ]
+     ] ;
+     fhir:Questionnaire.item.linkId [ fhir:value "appointment.location" ] ;
+     fhir:Questionnaire.item.definition [ fhir:value "http://fhir.ch/ig/ch-orf/StructureDefinition/ch-orf-appointment#Appointment.participant.actor" ] ;
+     fhir:Questionnaire.item.text [ fhir:value "Ort der Durchführung" ] ;
+     fhir:Questionnaire.item.type [ fhir:value "group" ] ;
+     fhir:Questionnaire.item.item [
+       fhir:index -1 ;
+       fhir:Questionnaire.item.linkId [ fhir:value "appointment.location.name" ] ;
+       fhir:Questionnaire.item.definition [ fhir:value "http://fhir.ch/ig/ch-orf/StructureDefinition/ch-orf-location#Location.name" ] ;
+       fhir:Questionnaire.item.text [ fhir:value "Name" ] ;
+       fhir:Questionnaire.item.type [ fhir:value "string" ] ;
+       fhir:Questionnaire.item.required [ fhir:value "true"^^xsd:boolean ]
+     ], [
+       fhir:index -1 ;
+       fhir:Questionnaire.item.linkId [ fhir:value "appointment.location.phone" ] ;
+       fhir:Questionnaire.item.definition [ fhir:value "http://fhir.ch/ig/ch-orf/StructureDefinition/ch-orf-location#Location.telecom" ] ;
+       fhir:Questionnaire.item.text [ fhir:value "Telefon" ] ;
+       fhir:Questionnaire.item.type [ fhir:value "string" ]
+     ], [
+       fhir:index -1 ;
+       fhir:Questionnaire.item.linkId [ fhir:value "appointment.location.email" ] ;
+       fhir:Questionnaire.item.definition [ fhir:value "http://fhir.ch/ig/ch-orf/StructureDefinition/ch-orf-location#Location.telecom" ] ;
+       fhir:Questionnaire.item.text [ fhir:value "E-Mail" ] ;
+       fhir:Questionnaire.item.type [ fhir:value "string" ]
+     ], [
+       fhir:index -1 ;
+       fhir:Element.extension [
+         fhir:index -1 ;
+         fhir:Extension.url [ fhir:value "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-subQuestionnaire" ] ;
+         fhir:Extension.valueCanonical [
+           fhir:value "http://fhir.ch/ig/ch-orf/Questionnaire/ch-orf-module-address|3.0.1" ;
+           fhir:link <http://fhir.ch/ig/ch-orf/Questionnaire/ch-orf-module-address|3.0.1>
+         ]
+       ] ;
+       fhir:Questionnaire.item.linkId [ fhir:value "appointment.location.1" ] ;
+       fhir:Questionnaire.item.text [ fhir:value "Unable to resolve 'address' sub-questionnaire" ] ;
+       fhir:Questionnaire.item.type [ fhir:value "display" ]
+     ]
+  ], [
+     fhir:index -1 ;
+     fhir:Questionnaire.item.linkId [ fhir:value "appointment.requestedPeriod" ] ;
+     fhir:Questionnaire.item.definition [ fhir:value "http://fhir.ch/ig/ch-orf/StructureDefinition/ch-orf-appointment#Appointment.requestedPeriod" ] ;
+     fhir:Questionnaire.item.text [ fhir:value "Datum und Zeit, wann der Termin bevorzugt geplant werden soll" ] ;
+     fhir:Questionnaire.item.type [ fhir:value "group" ] ;
+     fhir:Questionnaire.item.item [
+       fhir:index -1 ;
+       fhir:Questionnaire.item.linkId [ fhir:value "appointment.requestedPeriod.start" ] ;
+       fhir:Questionnaire.item.definition [ fhir:value "http://fhir.ch/ig/ch-orf/StructureDefinition/ch-orf-appointment#Appointment.requestedPeriod.start" ] ;
+       fhir:Questionnaire.item.text [ fhir:value "Von" ] ;
+       fhir:Questionnaire.item.type [ fhir:value "dateTime" ]
+     ], [
+       fhir:index -1 ;
+       fhir:Questionnaire.item.linkId [ fhir:value "appointment.requestedPeriod.end" ] ;
+       fhir:Questionnaire.item.definition [ fhir:value "http://fhir.ch/ig/ch-orf/StructureDefinition/ch-orf-appointment#Appointment.requestedPeriod.end" ] ;
+       fhir:Questionnaire.item.text [ fhir:value "Bis" ] ;
+       fhir:Questionnaire.item.type [ fhir:value "dateTime" ]
+     ]
+  ], [
+     fhir:index -1 ;
+     fhir:Questionnaire.item.linkId [ fhir:value "appointment.status" ] ;
+     fhir:Questionnaire.item.definition [ fhir:value "http://fhir.ch/ig/ch-orf/StructureDefinition/ch-orf-appointment#Appointment.status" ] ;
+     fhir:Questionnaire.item.text [ fhir:value "Status" ] ;
+     fhir:Questionnaire.item.type [ fhir:value "choice" ] ;
+     fhir:Questionnaire.item.required [ fhir:value "true"^^xsd:boolean ] ;
+     fhir:Questionnaire.item.answerOption [
+       fhir:index -1 ;
+       fhir:Questionnaire.item.answerOption.valueCoding [
+         fhir:Coding.system [ fhir:value "http://hl7.org/fhir/appointmentstatus" ] ;
+         fhir:Coding.code [ fhir:value "proposed" ] ;
+         fhir:Coding.display [ fhir:value "Wunsch des Patienten (vorgeschlagen)" ]
+       ] ;
+       fhir:Questionnaire.item.answerOption.initialSelected [ fhir:value "true"^^xsd:boolean ]
+     ], [
+       fhir:index -1 ;
+       fhir:Questionnaire.item.answerOption.valueCoding [
+         fhir:Coding.system [ fhir:value "http://hl7.org/fhir/appointmentstatus" ] ;
+         fhir:Coding.code [ fhir:value "pending" ] ;
+         fhir:Coding.display [ fhir:value "Vom Patienten bestätigt, aber vom Leistungserbringer noch nicht (ausstehend)" ]
+       ]
+     ], [
+       fhir:index -1 ;
+       fhir:Questionnaire.item.answerOption.valueCoding [
+         fhir:Coding.system [ fhir:value "http://hl7.org/fhir/appointmentstatus" ] ;
+         fhir:Coding.code [ fhir:value "booked" ] ;
+         fhir:Coding.display [ fhir:value "Vom Patienten und Leistungserbringer bestätigt (gebucht)" ]
+       ]
+     ]
+  ], [
+     fhir:index -1 ;
+     fhir:Questionnaire.item.linkId [ fhir:value "appointment.patientInstruction" ] ;
+     fhir:Questionnaire.item.definition [ fhir:value "http://fhir.ch/ig/ch-orf/StructureDefinition/ch-orf-appointment#Appointment.patientInstruction" ] ;
+     fhir:Questionnaire.item.text [ fhir:value "Patienteninformation für diesen Termin" ] ;
+     fhir:Questionnaire.item.type [ fhir:value "string" ]
+  ] .
+
+# - ontology header ------------------------------------------------------------
+
+<http://fhir.ch/ig/ch-orf/Questionnaire/ch-orf-module-appointment.ttl> a owl:Ontology ;
+  owl:imports fhir:fhir.ttl .
+
+# -------------------------------------------------------------------------------------
+

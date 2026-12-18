@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Questionnaire xmlns="http://hl7.org/fhir">
+  <id value="ch-orf-module-order"/>
+  <language value="en"/>
+  <text>
+    <status value="extensions"/>
+  </text>
+  <extension url="http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-assemble-expectation">
+    <valueCode value="assemble-child"/>
+  </extension>
+  <url value="http://fhir.ch/ig/ch-orf/Questionnaire/ch-orf-module-order"/>
+  <version value="3.0.3"/>
+  <name value="ModuleQuestionnaireOrderForm"/>
+  <title value="Module Questionnaire Order Form"/>
+  <status value="active"/>
+  <date value="2022-05-04"/>
+  <publisher value="HL7 Switzerland"/>
+  <contact>
+    <name value="HL7 Switzerland"/>
+    <telecom>
+      <system value="url"/>
+      <value value="https://www.hl7.ch/"/>
+    </telecom>
+  </contact>
+  <jurisdiction>
+    <coding>
+      <system value="urn:iso:std:iso:3166"/>
+      <code value="CH"/>
+    </coding>
+  </jurisdiction>
+  <copyright value="CC0-1.0"/>
+  <item>
+    <linkId value="order.authoredOn"/>
+    <definition value="http://fhir.ch/ig/ch-orf/StructureDefinition/ch-orf-servicerequest#ServiceRequest.authoredOn"/>
+    <text value="Datum/Zeit der Auftragserteilung"/>
+    <type value="dateTime"/>
+  </item>
+  <item>
+    <linkId value="order.placerOrderIdentifier"/>
+    <definition value="http://fhir.ch/ig/ch-orf/StructureDefinition/ch-orf-servicerequest#ServiceRequest.identifier"/>
+    <text value="Auftragsnummer des Auftraggebers"/>
+    <type value="string"/>
+  </item>
+  <item>
+    <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-hidden">
+      <valueBoolean value="true"/>
+    </extension>
+    <linkId value="order.placerOrderIdentifierDomain"/>
+    <definition value="http://fhir.ch/ig/ch-orf/StructureDefinition/ch-orf-servicerequest#ServiceRequest.identifier"/>
+    <text value="Identifier Domain der Auftragsnummer des Auftraggebers"/>
+    <type value="string"/>
+  </item>
+  <item>
+    <linkId value="order.fillerOrderIdentifier"/>
+    <definition value="http://fhir.ch/ig/ch-orf/StructureDefinition/ch-orf-servicerequest#ServiceRequest.identifier"/>
+    <text value="Auftragsnummer des Auftragsempfängers"/>
+    <type value="string"/>
+  </item>
+  <item>
+    <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-hidden">
+      <valueBoolean value="true"/>
+    </extension>
+    <linkId value="order.fillerOrderIdentifierDomain"/>
+    <definition value="http://fhir.ch/ig/ch-orf/StructureDefinition/ch-orf-servicerequest#ServiceRequest.identifier"/>
+    <text value="Identifier Domain der Auftragsnummer des Auftragsempfängers"/>
+    <type value="string"/>
+  </item>
+  <item>
+    <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-hidden">
+      <valueBoolean value="true"/>
+    </extension>
+    <linkId value="order.precedentDocumentIdentifier"/>
+    <definition value="http://fhir.ch/ig/ch-orf/StructureDefinition/ch-orf-composition#Composition.extension"/>
+    <text value="Identifier des Vorgängerdokuments"/>
+    <type value="string"/>
+  </item>
+  <item>
+    <linkId value="order.notificationContactDocument"/>
+    <definition value="http://fhir.ch/ig/ch-orf/StructureDefinition/ch-orf-composition#Composition.extension"/>
+    <text value="Dringender Benachrichtigungskontakt für dieses Dokument"/>
+    <type value="group"/>
+    <item>
+      <extension url="http://hl7.org/fhir/StructureDefinition/variable">
+        <valueExpression>
+          <name value="linkIdPrefix"/>
+          <language value="text/fhirpath"/>
+          <expression value="'order.notificationContactDocument.practitioner.'"/>
+        </valueExpression>
+      </extension>
+      <linkId value="order.notificationContactDocument.practitioner"/>
+      <definition value="http://fhir.ch/ig/ch-core/StructureDefinition/ch-core-practitionerrole#PractitionerRole.practitioner"/>
+      <text value="Zu benachrichtigende Person"/>
+      <type value="group"/>
+      <item>
+        <extension url="http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-subQuestionnaire">
+          <valueCanonical value="http://fhir.ch/ig/ch-orf/Questionnaire/ch-orf-module-practitioner-nametel|3.0.1"/>
+        </extension>
+        <linkId value="order.notificationContactDocument.practitioner.1"/>
+        <text value="Unable to resolve 'practitioner-nametel' sub-questionnaire"/>
+        <type value="display"/>
+      </item>
+    </item>
+  </item>
+  <item>
+    <linkId value="order.notificationContactDocumentResponse"/>
+    <definition value="http://fhir.ch/ig/ch-orf/StructureDefinition/ch-orf-composition#Composition.extension"/>
+    <text value="Dringender Benachrichtigungskontakt für die Antwort auf dieses Dokument"/>
+    <type value="group"/>
+    <item>
+      <extension url="http://hl7.org/fhir/StructureDefinition/variable">
+        <valueExpression>
+          <name value="linkIdPrefix"/>
+          <language value="text/fhirpath"/>
+          <expression value="'order.notificationContactDocumentResponse.practitioner.'"/>
+        </valueExpression>
+      </extension>
+      <linkId value="order.notificationContactDocumentResponse.practitioner"/>
+      <definition value="http://fhir.ch/ig/ch-core/StructureDefinition/ch-core-practitionerrole#PractitionerRole.practitioner"/>
+      <text value="Zu benachrichtigende Person"/>
+      <type value="group"/>
+      <item>
+        <extension url="http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-subQuestionnaire">
+          <valueCanonical value="http://fhir.ch/ig/ch-orf/Questionnaire/ch-orf-module-practitioner-nametel|3.0.1"/>
+        </extension>
+        <linkId value="order.notificationContactDocumentResponse.practitioner.1"/>
+        <text value="Unable to resolve 'practitioner-nametel' sub-questionnaire"/>
+        <type value="display"/>
+      </item>
+    </item>
+  </item>
+  <item>
+    <linkId value="order.priority"/>
+    <definition value="http://fhir.ch/ig/ch-orf/StructureDefinition/ch-orf-servicerequest#ServiceRequest.priority"/>
+    <text value="Auftragspriorität"/>
+    <type value="choice"/>
+    <answerOption>
+      <valueCoding>
+        <system value="http://hl7.org/fhir/request-priority"/>
+        <code value="routine"/>
+        <display value="Die Anfrage hat normale Priorität."/>
+      </valueCoding>
+      <initialSelected value="true"/>
+    </answerOption>
+    <answerOption>
+      <valueCoding>
+        <system value="http://hl7.org/fhir/request-priority"/>
+        <code value="urgent"/>
+        <display value="Die Anfrage sollte dringend bearbeitet werden - höhere Priorität als normal."/>
+      </valueCoding>
+    </answerOption>
+    <answerOption>
+      <valueCoding>
+        <system value="http://hl7.org/fhir/request-priority"/>
+        <code value="asap"/>
+        <display value="Die Anfrage sollte so schnell wie möglich bearbeitet werden - höhere Priorität als dringend."/>
+      </valueCoding>
+    </answerOption>
+    <answerOption>
+      <valueCoding>
+        <system value="http://hl7.org/fhir/request-priority"/>
+        <code value="stat"/>
+        <display value="Die Anfrage sollte sofort bearbeitet werden - höchstmögliche Priorität. Z.B. bei einem Notfall."/>
+      </valueCoding>
+    </answerOption>
+  </item>
+</Questionnaire>

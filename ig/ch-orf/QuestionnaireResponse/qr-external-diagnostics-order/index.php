@@ -7,19 +7,19 @@ function Redirect($url)
 
 $accept = $_SERVER['HTTP_ACCEPT'];
 if (strpos($accept, 'application/json+fhir') !== false)
-  Redirect('http://fhir.ch/ig/ch-orf/3.0.2/QuestionnaireResponse-qr-external-diagnostics-order.json2');
+  Redirect('https://fhir.ch/ig/ch-orf/3.0.3/QuestionnaireResponse-qr-external-diagnostics-order.json2');
 elseif (strpos($accept, 'application/fhir+json') !== false)
-  Redirect('http://fhir.ch/ig/ch-orf/3.0.2/QuestionnaireResponse-qr-external-diagnostics-order.json1');
+  Redirect('https://fhir.ch/ig/ch-orf/3.0.3/QuestionnaireResponse-qr-external-diagnostics-order.json1');
 elseif (strpos($accept, 'json') !== false)
-  Redirect('http://fhir.ch/ig/ch-orf/3.0.2/QuestionnaireResponse-qr-external-diagnostics-order.json');
+  Redirect('https://fhir.ch/ig/ch-orf/3.0.3/QuestionnaireResponse-qr-external-diagnostics-order.json');
 elseif (strpos($accept, 'application/xml+fhir') !== false)
-  Redirect('http://fhir.ch/ig/ch-orf/3.0.2/QuestionnaireResponse-qr-external-diagnostics-order.xml2');
+  Redirect('https://fhir.ch/ig/ch-orf/3.0.3/QuestionnaireResponse-qr-external-diagnostics-order.xml2');
 elseif (strpos($accept, 'application/fhir+xml') !== false)
-  Redirect('http://fhir.ch/ig/ch-orf/3.0.2/QuestionnaireResponse-qr-external-diagnostics-order.xml1');
+  Redirect('https://fhir.ch/ig/ch-orf/3.0.3/QuestionnaireResponse-qr-external-diagnostics-order.xml1');
 elseif (strpos($accept, 'html') !== false)
-  Redirect('http://fhir.ch/ig/ch-orf/3.0.2/QuestionnaireResponse-qr-external-diagnostics-order.html');
+  Redirect('https://fhir.ch/ig/ch-orf/3.0.3/QuestionnaireResponse-qr-external-diagnostics-order.html');
 else 
-  Redirect('http://fhir.ch/ig/ch-orf/3.0.2/QuestionnaireResponse-qr-external-diagnostics-order.xml');
+  Redirect('https://fhir.ch/ig/ch-orf/3.0.3/QuestionnaireResponse-qr-external-diagnostics-order.xml');
 ?>
     
 You should not be seeing this page. If you do, PHP has failed badly.

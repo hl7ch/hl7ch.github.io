@@ -1,0 +1,229 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Questionnaire xmlns="http://hl7.org/fhir">
+  <id value="ch-orf-module-initiator"/>
+  <language value="en"/>
+  <text>
+    <status value="generated"/>
+  </text>
+  <extension url="http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-assemble-expectation">
+    <valueCode value="assemble-child"/>
+  </extension>
+  <url value="http://fhir.ch/ig/ch-orf/Questionnaire/ch-orf-module-initiator"/>
+  <version value="3.0.3"/>
+  <name value="ModuleQuestionnaireOrderInitiator"/>
+  <title value="Module Questionnaire Order Initiator"/>
+  <status value="active"/>
+  <date value="2022-06-20"/>
+  <publisher value="HL7 Switzerland"/>
+  <contact>
+    <name value="HL7 Switzerland"/>
+    <telecom>
+      <system value="url"/>
+      <value value="https://www.hl7.ch/"/>
+    </telecom>
+  </contact>
+  <jurisdiction>
+    <coding>
+      <system value="urn:iso:std:iso:3166"/>
+      <code value="CH"/>
+    </coding>
+  </jurisdiction>
+  <copyright value="CC0-1.0"/>
+  <item>
+    <linkId value="initiator.legalrelation"/>
+    <definition value="http://fhir.ch/ig/ch-orf/StructureDefinition/ch-orf-initiator#Extension"/>
+    <text value="Juristische Beziehung zum Patienten"/>
+    <type value="choice"/>
+    <answerOption>
+      <valueCoding>
+        <system value="http://snomed.info/sct"/>
+        <code value="373068000"/>
+        <display value="Nicht definiert"/>
+      </valueCoding>
+    </answerOption>
+    <answerOption>
+      <valueCoding>
+        <system value="http://snomed.info/sct"/>
+        <code value="58626002"/>
+        <display value="Gesetzlicher Vertreter"/>
+      </valueCoding>
+    </answerOption>
+  </item>
+  <item>
+    <linkId value="initiator.personalrelation"/>
+    <definition value="http://fhir.ch/ig/ch-orf/StructureDefinition/ch-orf-initiator#Extension"/>
+    <text value="Persönliche Beziehung zum Patienten?"/>
+    <type value="choice"/>
+    <answerOption>
+      <valueCoding>
+        <system value="http://snomed.info/sct"/>
+        <code value="66089001"/>
+        <display value="Tochter"/>
+      </valueCoding>
+    </answerOption>
+    <answerOption>
+      <valueCoding>
+        <system value="http://snomed.info/sct"/>
+        <code value="65616008"/>
+        <display value="Sohn"/>
+      </valueCoding>
+    </answerOption>
+    <answerOption>
+      <valueCoding>
+        <system value="http://snomed.info/sct"/>
+        <code value="127849001"/>
+        <display value="Ehemann"/>
+      </valueCoding>
+    </answerOption>
+    <answerOption>
+      <valueCoding>
+        <system value="http://snomed.info/sct"/>
+        <code value="127850001"/>
+        <display value="Ehefrau"/>
+      </valueCoding>
+    </answerOption>
+    <answerOption>
+      <valueCoding>
+        <system value="http://snomed.info/sct"/>
+        <code value="394921008"/>
+        <display value="Partner (eingetragene  Partnerschaft)"/>
+      </valueCoding>
+    </answerOption>
+    <answerOption>
+      <valueCoding>
+        <system value="http://snomed.info/sct"/>
+        <code value="70924004"/>
+        <display value="Bruder"/>
+      </valueCoding>
+    </answerOption>
+    <answerOption>
+      <valueCoding>
+        <system value="http://snomed.info/sct"/>
+        <code value="27733009"/>
+        <display value="Schwester"/>
+      </valueCoding>
+    </answerOption>
+    <answerOption>
+      <valueCoding>
+        <system value="http://snomed.info/sct"/>
+        <code value="72705000"/>
+        <display value="Mutter"/>
+      </valueCoding>
+    </answerOption>
+    <answerOption>
+      <valueCoding>
+        <system value="http://snomed.info/sct"/>
+        <code value="66839005"/>
+        <display value="Vater"/>
+      </valueCoding>
+    </answerOption>
+    <answerOption>
+      <valueCoding>
+        <system value="http://snomed.info/sct"/>
+        <code value="48385004"/>
+        <display value="Bekannt"/>
+      </valueCoding>
+    </answerOption>
+  </item>
+  <item>
+    <linkId value="initiator.practitionerRole"/>
+    <definition value="http://fhir.ch/ig/ch-core/StructureDefinition/ch-core-practitionerrole#PractitionerRole.practitioner"/>
+    <text value="Gesundheitsfachperson oder -organisation"/>
+    <type value="group"/>
+    <item>
+      <extension url="http://hl7.org/fhir/StructureDefinition/variable">
+        <valueExpression>
+          <name value="linkIdPrefix"/>
+          <language value="text/fhirpath"/>
+          <expression value="'initiator.practitionerRole.practitioner.'"/>
+        </valueExpression>
+      </extension>
+      <linkId value="initiator.practitionerRole.practitioner"/>
+      <definition value="http://fhir.ch/ig/ch-core/StructureDefinition/ch-core-practitionerrole#PractitionerRole.practitioner"/>
+      <text value="Gesundheitsfachperson"/>
+      <type value="group"/>
+      <item>
+        <extension url="http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-subQuestionnaire">
+          <valueCanonical value="http://fhir.ch/ig/ch-orf/Questionnaire/ch-orf-module-practitioner-nametel|3.0.1"/>
+        </extension>
+        <linkId value="initiator.practitionerRole.practitioner.1"/>
+        <text value="Unable to resolve 'practitioner-nametel' sub-questionnaire"/>
+        <type value="display"/>
+      </item>
+    </item>
+    <item>
+      <extension url="http://hl7.org/fhir/StructureDefinition/variable">
+        <valueExpression>
+          <name value="linkIdPrefix"/>
+          <language value="text/fhirpath"/>
+          <expression value="'initiator.practitionerRole.organization.'"/>
+        </valueExpression>
+      </extension>
+      <linkId value="initiator.practitionerRole.organization"/>
+      <definition value="http://fhir.ch/ig/ch-core/StructureDefinition/ch-core-practitionerrole#PractitionerRole.organization"/>
+      <text value="Gesundheitsorganisatiton"/>
+      <type value="group"/>
+      <item>
+        <linkId value="initiator.practitionerRole.organization.name"/>
+        <definition value="http://fhir.ch/ig/ch-core/StructureDefinition/ch-core-organization#Organization.name"/>
+        <text value="Name der Organisation"/>
+        <type value="string"/>
+      </item>
+      <item>
+        <extension url="http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-subQuestionnaire">
+          <valueCanonical value="http://fhir.ch/ig/ch-orf/Questionnaire/ch-orf-module-address|3.0.1"/>
+        </extension>
+        <linkId value="initiator.practitionerRole.organization.1"/>
+        <text value="Unable to resolve 'address' sub-questionnaire"/>
+        <type value="display"/>
+      </item>
+    </item>
+  </item>
+  <item>
+    <linkId value="initiator.relatedPerson"/>
+    <definition value="http://hl7.org/fhir/StructureDefinition/RelatedPerson#RelatedPerson"/>
+    <text value="Andere Person"/>
+    <type value="group"/>
+    <item>
+      <extension url="http://hl7.org/fhir/StructureDefinition/variable">
+        <valueExpression>
+          <name value="linkIdPrefix"/>
+          <language value="text/fhirpath"/>
+          <expression value="'initiator.relatedPerson.'"/>
+        </valueExpression>
+      </extension>
+      <linkId value="initiator.relatedPerson.familyName"/>
+      <definition value="http://hl7.org/fhir/StructureDefinition/RelatedPerson#RelatedPerson.name.family"/>
+      <text value="Name"/>
+      <type value="string"/>
+    </item>
+    <item>
+      <linkId value="initiator.relatedPerson.givenName"/>
+      <definition value="http://hl7.org/fhir/StructureDefinition/RelatedPerson#RelatedPerson.name.given"/>
+      <text value="Vorname"/>
+      <type value="string"/>
+    </item>
+    <item>
+      <linkId value="initiator.relatedPerson.phone"/>
+      <definition value="http://hl7.org/fhir/StructureDefinition/RelatedPerson#RelatedPerson.telecom.value"/>
+      <text value="Telefon"/>
+      <type value="string"/>
+      <repeats value="true"/>
+    </item>
+    <item>
+      <linkId value="initiator.relatedPerson.email"/>
+      <definition value="http://hl7.org/fhir/StructureDefinition/RelatedPerson#RelatedPerson.telecom.value"/>
+      <text value="E-Mail"/>
+      <type value="string"/>
+    </item>
+    <item>
+      <extension url="http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-subQuestionnaire">
+        <valueCanonical value="http://fhir.ch/ig/ch-orf/Questionnaire/ch-orf-module-address|3.0.1"/>
+      </extension>
+      <linkId value="initiator.relatedPerson.1"/>
+      <text value="Unable to resolve 'address' sub-questionnaire"/>
+      <type value="display"/>
+    </item>
+  </item>
+</Questionnaire>

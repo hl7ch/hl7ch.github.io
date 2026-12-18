@@ -7,19 +7,19 @@ function Redirect($url)
 
 $accept = $_SERVER['HTTP_ACCEPT'];
 if (strpos($accept, 'application/json+fhir') !== false)
-  Redirect('http://fhir.ch/ig/ch-orf/3.0.2/Practitioner-ChOrfPractitionerSPitex.json2');
+  Redirect('https://fhir.ch/ig/ch-orf/3.0.3/Practitioner-ChOrfPractitionerSPitex.json2');
 elseif (strpos($accept, 'application/fhir+json') !== false)
-  Redirect('http://fhir.ch/ig/ch-orf/3.0.2/Practitioner-ChOrfPractitionerSPitex.json1');
+  Redirect('https://fhir.ch/ig/ch-orf/3.0.3/Practitioner-ChOrfPractitionerSPitex.json1');
 elseif (strpos($accept, 'json') !== false)
-  Redirect('http://fhir.ch/ig/ch-orf/3.0.2/Practitioner-ChOrfPractitionerSPitex.json');
+  Redirect('https://fhir.ch/ig/ch-orf/3.0.3/Practitioner-ChOrfPractitionerSPitex.json');
 elseif (strpos($accept, 'application/xml+fhir') !== false)
-  Redirect('http://fhir.ch/ig/ch-orf/3.0.2/Practitioner-ChOrfPractitionerSPitex.xml2');
+  Redirect('https://fhir.ch/ig/ch-orf/3.0.3/Practitioner-ChOrfPractitionerSPitex.xml2');
 elseif (strpos($accept, 'application/fhir+xml') !== false)
-  Redirect('http://fhir.ch/ig/ch-orf/3.0.2/Practitioner-ChOrfPractitionerSPitex.xml1');
+  Redirect('https://fhir.ch/ig/ch-orf/3.0.3/Practitioner-ChOrfPractitionerSPitex.xml1');
 elseif (strpos($accept, 'html') !== false)
-  Redirect('http://fhir.ch/ig/ch-orf/3.0.2/Practitioner-ChOrfPractitionerSPitex.html');
+  Redirect('https://fhir.ch/ig/ch-orf/3.0.3/Practitioner-ChOrfPractitionerSPitex.html');
 else 
-  Redirect('http://fhir.ch/ig/ch-orf/3.0.2/Practitioner-ChOrfPractitionerSPitex.xml');
+  Redirect('https://fhir.ch/ig/ch-orf/3.0.3/Practitioner-ChOrfPractitionerSPitex.xml');
 ?>
     
 You should not be seeing this page. If you do, PHP has failed badly.

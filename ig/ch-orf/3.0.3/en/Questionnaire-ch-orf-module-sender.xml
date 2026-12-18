@@ -1,0 +1,231 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Questionnaire xmlns="http://hl7.org/fhir">
+  <id value="ch-orf-module-sender"/>
+  <language value="en"/>
+  <text>
+    <status value="generated"/>
+  </text>
+  <extension url="http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-assemble-expectation">
+    <valueCode value="assemble-child"/>
+  </extension>
+  <url value="http://fhir.ch/ig/ch-orf/Questionnaire/ch-orf-module-sender"/>
+  <version value="3.0.3"/>
+  <name value="ModuleQuestionnaireOrderSender"/>
+  <title value="Module Questionnaire Order Sender"/>
+  <status value="active"/>
+  <date value="2022-05-04"/>
+  <publisher value="HL7 Switzerland"/>
+  <contact>
+    <name value="HL7 Switzerland"/>
+    <telecom>
+      <system value="url"/>
+      <value value="https://www.hl7.ch/"/>
+    </telecom>
+  </contact>
+  <jurisdiction>
+    <coding>
+      <system value="urn:iso:std:iso:3166"/>
+      <code value="CH"/>
+    </coding>
+  </jurisdiction>
+  <copyright value="CC0-1.0"/>
+  <item>
+    <extension url="http://hl7.org/fhir/StructureDefinition/variable">
+      <valueExpression>
+        <name value="senderPractitionerRoles"/>
+        <language value="application/x-fhir-query"/>
+        <expression value="PractitionerRole?practitioner={{%user.id}}"/>
+      </valueExpression>
+    </extension>
+    <extension url="http://hl7.org/fhir/StructureDefinition/variable">
+      <valueExpression>
+        <name value="senderPractitionerRole"/>
+        <language value="text/fhirpath"/>
+        <expression value="%senderPractitionerRoles.entry[0].resource"/>
+      </valueExpression>
+    </extension>
+    <extension url="http://hl7.org/fhir/StructureDefinition/variable">
+      <valueExpression>
+        <name value="senderOrganizations"/>
+        <language value="application/x-fhir-query"/>
+        <expression value="Organization?_id={{%senderPractitionerRole.organization.reference}}"/>
+      </valueExpression>
+    </extension>
+    <extension url="http://hl7.org/fhir/StructureDefinition/variable">
+      <valueExpression>
+        <name value="senderOrganization"/>
+        <language value="text/fhirpath"/>
+        <expression value="%senderOrganizations.entry[0].resource"/>
+      </valueExpression>
+    </extension>
+    <extension url="http://hl7.org/fhir/StructureDefinition/variable">
+      <valueExpression>
+        <name value="address"/>
+        <language value="text/fhirpath"/>
+        <expression value="%senderOrganization.address"/>
+      </valueExpression>
+    </extension>
+    <linkId value="sender.author"/>
+    <definition value="http://fhir.ch/ig/ch-orf/StructureDefinition/ch-orf-composition#Composition.author"/>
+    <text value="Verantwortlicher"/>
+    <type value="group"/>
+    <required value="true"/>
+    <item>
+      <linkId value="sender.author.practitioner"/>
+      <definition value="http://fhir.ch/ig/ch-core/StructureDefinition/ch-core-practitionerrole#PractitionerRole.practitioner"/>
+      <text value="Verantwortliche Person"/>
+      <type value="group"/>
+      <item>
+        <linkId value="sender.author.practitioner.title"/>
+        <definition value="http://fhir.ch/ig/ch-core/StructureDefinition/ch-core-practitioner#Practitioner.name.prefix"/>
+        <text value="Titel"/>
+        <type value="string"/>
+      </item>
+      <item>
+        <extension url="http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-initialExpression">
+          <valueExpression>
+            <language value="text/fhirpath"/>
+            <expression value="%user.name.family"/>
+          </valueExpression>
+        </extension>
+        <linkId value="sender.author.practitioner.familyName"/>
+        <definition value="http://fhir.ch/ig/ch-core/StructureDefinition/ch-core-practitioner#Practitioner.name.family"/>
+        <text value="Name"/>
+        <type value="string"/>
+      </item>
+      <item>
+        <extension url="http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-initialExpression">
+          <valueExpression>
+            <language value="text/fhirpath"/>
+            <expression value="%user.name.given"/>
+          </valueExpression>
+        </extension>
+        <linkId value="sender.author.practitioner.givenName"/>
+        <definition value="http://fhir.ch/ig/ch-core/StructureDefinition/ch-core-practitioner#Practitioner.name.given"/>
+        <text value="Vorname"/>
+        <type value="string"/>
+      </item>
+      <item>
+        <extension url="http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-initialExpression">
+          <valueExpression>
+            <language value="text/fhirpath"/>
+            <expression value="%user.identifier.where(system='urn:oid:2.51.1.3').value"/>
+          </valueExpression>
+        </extension>
+        <linkId value="sender.author.practitioner.gln"/>
+        <definition value="http://fhir.ch/ig/ch-core/StructureDefinition/ch-core-practitioner#Practitioner.identifier:GLN.value"/>
+        <text value="GLN"/>
+        <type value="string"/>
+      </item>
+      <item>
+        <extension url="http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-initialExpression">
+          <valueExpression>
+            <language value="text/fhirpath"/>
+            <expression value="%user.identifier.where(system='urn:oid:2.16.756.5.30.1.123.100.2.1.1').value"/>
+          </valueExpression>
+        </extension>
+        <linkId value="sender.author.practitioner.zsr"/>
+        <definition value="http://fhir.ch/ig/ch-core/StructureDefinition/ch-core-practitioner#Practitioner.identifier:ZSR.value"/>
+        <text value="ZSR (fr/it: RCC)"/>
+        <type value="string"/>
+      </item>
+      <item>
+        <extension url="http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-initialExpression">
+          <valueExpression>
+            <language value="text/fhirpath"/>
+            <expression value="%user.telecom.where(system='phone').value"/>
+          </valueExpression>
+        </extension>
+        <linkId value="sender.author.practitioner.phone"/>
+        <definition value="http://fhir.ch/ig/ch-core/StructureDefinition/ch-core-practitioner#Practitioner.telecom.value"/>
+        <text value="Telefon"/>
+        <type value="string"/>
+      </item>
+      <item>
+        <extension url="http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-initialExpression">
+          <valueExpression>
+            <language value="text/fhirpath"/>
+            <expression value="%user.telecom.where(system='email').value"/>
+          </valueExpression>
+        </extension>
+        <linkId value="sender.author.practitioner.email"/>
+        <definition value="http://fhir.ch/ig/ch-core/StructureDefinition/ch-core-practitioner#Practitioner.telecom.value"/>
+        <text value="E-Mail"/>
+        <type value="string"/>
+      </item>
+    </item>
+    <item>
+      <extension url="http://hl7.org/fhir/StructureDefinition/variable">
+        <valueExpression>
+          <name value="linkIdPrefix"/>
+          <language value="text/fhirpath"/>
+          <expression value="'sender.author.organization.'"/>
+        </valueExpression>
+      </extension>
+      <linkId value="sender.author.organization"/>
+      <definition value="http://fhir.ch/ig/ch-core/StructureDefinition/ch-core-practitionerrole#PractitionerRole.organization"/>
+      <text value="Verantwortliche Organisation"/>
+      <type value="group"/>
+      <item>
+        <extension url="http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-initialExpression">
+          <valueExpression>
+            <language value="text/fhirpath"/>
+            <expression value="%senderOrganization.name"/>
+          </valueExpression>
+        </extension>
+        <linkId value="sender.author.organization.name"/>
+        <definition value="http://fhir.ch/ig/ch-core/StructureDefinition/ch-core-organization#Organization.name"/>
+        <text value="Name der Organisation"/>
+        <type value="string"/>
+      </item>
+      <item>
+        <extension url="http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-initialExpression">
+          <valueExpression>
+            <language value="text/fhirpath"/>
+            <expression value="%senderOrganization.identifier.where(system='urn:oid:2.51.1.3').value"/>
+          </valueExpression>
+        </extension>
+        <linkId value="sender.author.organization.gln"/>
+        <definition value="http://fhir.ch/ig/ch-core/StructureDefinition/ch-core-organization#Organization.identifier:GLN"/>
+        <text value="GLN"/>
+        <type value="string"/>
+      </item>
+      <item>
+        <extension url="http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-subQuestionnaire">
+          <valueCanonical value="http://fhir.ch/ig/ch-orf/Questionnaire/ch-orf-module-address|3.0.1"/>
+        </extension>
+        <linkId value="sender.author.organization.1"/>
+        <text value="Unable to resolve 'address' sub-questionnaire"/>
+        <type value="display"/>
+      </item>
+    </item>
+  </item>
+  <item>
+    <linkId value="sender.dataenterer"/>
+    <definition value="http://fhir.ch/ig/ch-orf/StructureDefinition/ch-orf-composition#Composition.extension"/>
+    <text value="Erfasser"/>
+    <type value="group"/>
+    <item>
+      <extension url="http://hl7.org/fhir/StructureDefinition/variable">
+        <valueExpression>
+          <name value="linkIdPrefix"/>
+          <language value="text/fhirpath"/>
+          <expression value="'sender.dataenterer.practitioner.'"/>
+        </valueExpression>
+      </extension>
+      <linkId value="sender.dataenterer.practitioner"/>
+      <definition value="http://fhir.ch/ig/ch-core/StructureDefinition/ch-core-practitionerrole#PractitionerRole.practitioner"/>
+      <text value="Erfassende Person"/>
+      <type value="group"/>
+      <item>
+        <extension url="http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-subQuestionnaire">
+          <valueCanonical value="http://fhir.ch/ig/ch-orf/Questionnaire/ch-orf-module-practitioner-nametel|3.0.1"/>
+        </extension>
+        <linkId value="sender.dataenterer.practitioner.1"/>
+        <text value="Unable to resolve 'practitioner-nametel' sub-questionnaire"/>
+        <type value="display"/>
+      </item>
+    </item>
+  </item>
+</Questionnaire>

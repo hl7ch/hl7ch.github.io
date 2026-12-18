@@ -1,0 +1,292 @@
+@prefix fhir: <http://hl7.org/fhir/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# - resource -------------------------------------------------------------------
+
+<http://fhir.ch/ig/ch-orf/Questionnaire/ch-orf-module-sender> a fhir:Questionnaire ;
+  fhir:nodeRole fhir:treeRoot ;
+  fhir:Resource.id [ fhir:value "ch-orf-module-sender"] ;
+  fhir:Resource.language [ fhir:value "en"] ;
+  fhir:DomainResource.text [
+     fhir:Narrative.status [ fhir:value "generated" ]
+  ] ;
+  fhir:DomainResource.extension [
+     fhir:index -1 ;
+     fhir:Extension.url [ fhir:value "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-assemble-expectation" ] ;
+     fhir:Extension.valueCode [ fhir:value "assemble-child" ]
+  ] ;
+  fhir:Questionnaire.url [ fhir:value "http://fhir.ch/ig/ch-orf/Questionnaire/ch-orf-module-sender"] ;
+  fhir:Questionnaire.version [ fhir:value "3.0.3"] ;
+  fhir:Questionnaire.name [ fhir:value "ModuleQuestionnaireOrderSender"] ;
+  fhir:Questionnaire.title [ fhir:value "Module Questionnaire Order Sender"] ;
+  fhir:Questionnaire.status [ fhir:value "active"] ;
+  fhir:Questionnaire.date [ fhir:value "2022-05-04"^^xsd:date] ;
+  fhir:Questionnaire.publisher [ fhir:value "HL7 Switzerland"] ;
+  fhir:Questionnaire.contact [
+     fhir:index -1 ;
+     fhir:ContactDetail.name [ fhir:value "HL7 Switzerland" ] ;
+     fhir:ContactDetail.telecom [
+       fhir:index -1 ;
+       fhir:ContactPoint.system [ fhir:value "url" ] ;
+       fhir:ContactPoint.value [ fhir:value "https://www.hl7.ch/" ]
+     ]
+  ] ;
+  fhir:Questionnaire.jurisdiction [
+     fhir:index -1 ;
+     fhir:CodeableConcept.coding [
+       fhir:index -1 ;
+       fhir:Coding.system [ fhir:value "urn:iso:std:iso:3166" ] ;
+       fhir:Coding.code [ fhir:value "CH" ]
+     ]
+  ] ;
+  fhir:Questionnaire.copyright [ fhir:value "CC0-1.0"] ;
+  fhir:Questionnaire.item [
+     fhir:index -1 ;
+     fhir:Element.extension [
+       fhir:index -1 ;
+       fhir:Extension.url [ fhir:value "http://hl7.org/fhir/StructureDefinition/variable" ] ;
+       fhir:Extension.valueExpression [
+         fhir:Expression.name [ fhir:value "senderPractitionerRoles" ] ;
+         fhir:Expression.language [ fhir:value "application/x-fhir-query" ] ;
+         fhir:Expression.expression [ fhir:value "PractitionerRole?practitioner={{%user.id}}" ]
+       ]
+     ], [
+       fhir:index -1 ;
+       fhir:Extension.url [ fhir:value "http://hl7.org/fhir/StructureDefinition/variable" ] ;
+       fhir:Extension.valueExpression [
+         fhir:Expression.name [ fhir:value "senderPractitionerRole" ] ;
+         fhir:Expression.language [ fhir:value "text/fhirpath" ] ;
+         fhir:Expression.expression [ fhir:value "%senderPractitionerRoles.entry[0].resource" ]
+       ]
+     ], [
+       fhir:index -1 ;
+       fhir:Extension.url [ fhir:value "http://hl7.org/fhir/StructureDefinition/variable" ] ;
+       fhir:Extension.valueExpression [
+         fhir:Expression.name [ fhir:value "senderOrganizations" ] ;
+         fhir:Expression.language [ fhir:value "application/x-fhir-query" ] ;
+         fhir:Expression.expression [ fhir:value "Organization?_id={{%senderPractitionerRole.organization.reference}}" ]
+       ]
+     ], [
+       fhir:index -1 ;
+       fhir:Extension.url [ fhir:value "http://hl7.org/fhir/StructureDefinition/variable" ] ;
+       fhir:Extension.valueExpression [
+         fhir:Expression.name [ fhir:value "senderOrganization" ] ;
+         fhir:Expression.language [ fhir:value "text/fhirpath" ] ;
+         fhir:Expression.expression [ fhir:value "%senderOrganizations.entry[0].resource" ]
+       ]
+     ], [
+       fhir:index -1 ;
+       fhir:Extension.url [ fhir:value "http://hl7.org/fhir/StructureDefinition/variable" ] ;
+       fhir:Extension.valueExpression [
+         fhir:Expression.name [ fhir:value "address" ] ;
+         fhir:Expression.language [ fhir:value "text/fhirpath" ] ;
+         fhir:Expression.expression [ fhir:value "%senderOrganization.address" ]
+       ]
+     ] ;
+     fhir:Questionnaire.item.linkId [ fhir:value "sender.author" ] ;
+     fhir:Questionnaire.item.definition [ fhir:value "http://fhir.ch/ig/ch-orf/StructureDefinition/ch-orf-composition#Composition.author" ] ;
+     fhir:Questionnaire.item.text [ fhir:value "Verantwortlicher" ] ;
+     fhir:Questionnaire.item.type [ fhir:value "group" ] ;
+     fhir:Questionnaire.item.required [ fhir:value "true"^^xsd:boolean ] ;
+     fhir:Questionnaire.item.item [
+       fhir:index -1 ;
+       fhir:Questionnaire.item.linkId [ fhir:value "sender.author.practitioner" ] ;
+       fhir:Questionnaire.item.definition [ fhir:value "http://fhir.ch/ig/ch-core/StructureDefinition/ch-core-practitionerrole#PractitionerRole.practitioner" ] ;
+       fhir:Questionnaire.item.text [ fhir:value "Verantwortliche Person" ] ;
+       fhir:Questionnaire.item.type [ fhir:value "group" ] ;
+       fhir:Questionnaire.item.item [
+         fhir:index -1 ;
+         fhir:Questionnaire.item.linkId [ fhir:value "sender.author.practitioner.title" ] ;
+         fhir:Questionnaire.item.definition [ fhir:value "http://fhir.ch/ig/ch-core/StructureDefinition/ch-core-practitioner#Practitioner.name.prefix" ] ;
+         fhir:Questionnaire.item.text [ fhir:value "Titel" ] ;
+         fhir:Questionnaire.item.type [ fhir:value "string" ]
+       ], [
+         fhir:index -1 ;
+         fhir:Element.extension [
+           fhir:index -1 ;
+           fhir:Extension.url [ fhir:value "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-initialExpression" ] ;
+           fhir:Extension.valueExpression [
+             fhir:Expression.language [ fhir:value "text/fhirpath" ] ;
+             fhir:Expression.expression [ fhir:value "%user.name.family" ]
+           ]
+         ] ;
+         fhir:Questionnaire.item.linkId [ fhir:value "sender.author.practitioner.familyName" ] ;
+         fhir:Questionnaire.item.definition [ fhir:value "http://fhir.ch/ig/ch-core/StructureDefinition/ch-core-practitioner#Practitioner.name.family" ] ;
+         fhir:Questionnaire.item.text [ fhir:value "Name" ] ;
+         fhir:Questionnaire.item.type [ fhir:value "string" ]
+       ], [
+         fhir:index -1 ;
+         fhir:Element.extension [
+           fhir:index -1 ;
+           fhir:Extension.url [ fhir:value "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-initialExpression" ] ;
+           fhir:Extension.valueExpression [
+             fhir:Expression.language [ fhir:value "text/fhirpath" ] ;
+             fhir:Expression.expression [ fhir:value "%user.name.given" ]
+           ]
+         ] ;
+         fhir:Questionnaire.item.linkId [ fhir:value "sender.author.practitioner.givenName" ] ;
+         fhir:Questionnaire.item.definition [ fhir:value "http://fhir.ch/ig/ch-core/StructureDefinition/ch-core-practitioner#Practitioner.name.given" ] ;
+         fhir:Questionnaire.item.text [ fhir:value "Vorname" ] ;
+         fhir:Questionnaire.item.type [ fhir:value "string" ]
+       ], [
+         fhir:index -1 ;
+         fhir:Element.extension [
+           fhir:index -1 ;
+           fhir:Extension.url [ fhir:value "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-initialExpression" ] ;
+           fhir:Extension.valueExpression [
+             fhir:Expression.language [ fhir:value "text/fhirpath" ] ;
+             fhir:Expression.expression [ fhir:value "%user.identifier.where(system='urn:oid:2.51.1.3').value" ]
+           ]
+         ] ;
+         fhir:Questionnaire.item.linkId [ fhir:value "sender.author.practitioner.gln" ] ;
+         fhir:Questionnaire.item.definition [ fhir:value "http://fhir.ch/ig/ch-core/StructureDefinition/ch-core-practitioner#Practitioner.identifier:GLN.value" ] ;
+         fhir:Questionnaire.item.text [ fhir:value "GLN" ] ;
+         fhir:Questionnaire.item.type [ fhir:value "string" ]
+       ], [
+         fhir:index -1 ;
+         fhir:Element.extension [
+           fhir:index -1 ;
+           fhir:Extension.url [ fhir:value "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-initialExpression" ] ;
+           fhir:Extension.valueExpression [
+             fhir:Expression.language [ fhir:value "text/fhirpath" ] ;
+             fhir:Expression.expression [ fhir:value "%user.identifier.where(system='urn:oid:2.16.756.5.30.1.123.100.2.1.1').value" ]
+           ]
+         ] ;
+         fhir:Questionnaire.item.linkId [ fhir:value "sender.author.practitioner.zsr" ] ;
+         fhir:Questionnaire.item.definition [ fhir:value "http://fhir.ch/ig/ch-core/StructureDefinition/ch-core-practitioner#Practitioner.identifier:ZSR.value" ] ;
+         fhir:Questionnaire.item.text [ fhir:value "ZSR (fr/it: RCC)" ] ;
+         fhir:Questionnaire.item.type [ fhir:value "string" ]
+       ], [
+         fhir:index -1 ;
+         fhir:Element.extension [
+           fhir:index -1 ;
+           fhir:Extension.url [ fhir:value "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-initialExpression" ] ;
+           fhir:Extension.valueExpression [
+             fhir:Expression.language [ fhir:value "text/fhirpath" ] ;
+             fhir:Expression.expression [ fhir:value "%user.telecom.where(system='phone').value" ]
+           ]
+         ] ;
+         fhir:Questionnaire.item.linkId [ fhir:value "sender.author.practitioner.phone" ] ;
+         fhir:Questionnaire.item.definition [ fhir:value "http://fhir.ch/ig/ch-core/StructureDefinition/ch-core-practitioner#Practitioner.telecom.value" ] ;
+         fhir:Questionnaire.item.text [ fhir:value "Telefon" ] ;
+         fhir:Questionnaire.item.type [ fhir:value "string" ]
+       ], [
+         fhir:index -1 ;
+         fhir:Element.extension [
+           fhir:index -1 ;
+           fhir:Extension.url [ fhir:value "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-initialExpression" ] ;
+           fhir:Extension.valueExpression [
+             fhir:Expression.language [ fhir:value "text/fhirpath" ] ;
+             fhir:Expression.expression [ fhir:value "%user.telecom.where(system='email').value" ]
+           ]
+         ] ;
+         fhir:Questionnaire.item.linkId [ fhir:value "sender.author.practitioner.email" ] ;
+         fhir:Questionnaire.item.definition [ fhir:value "http://fhir.ch/ig/ch-core/StructureDefinition/ch-core-practitioner#Practitioner.telecom.value" ] ;
+         fhir:Questionnaire.item.text [ fhir:value "E-Mail" ] ;
+         fhir:Questionnaire.item.type [ fhir:value "string" ]
+       ]
+     ], [
+       fhir:index -1 ;
+       fhir:Element.extension [
+         fhir:index -1 ;
+         fhir:Extension.url [ fhir:value "http://hl7.org/fhir/StructureDefinition/variable" ] ;
+         fhir:Extension.valueExpression [
+           fhir:Expression.name [ fhir:value "linkIdPrefix" ] ;
+           fhir:Expression.language [ fhir:value "text/fhirpath" ] ;
+           fhir:Expression.expression [ fhir:value "'sender.author.organization.'" ]
+         ]
+       ] ;
+       fhir:Questionnaire.item.linkId [ fhir:value "sender.author.organization" ] ;
+       fhir:Questionnaire.item.definition [ fhir:value "http://fhir.ch/ig/ch-core/StructureDefinition/ch-core-practitionerrole#PractitionerRole.organization" ] ;
+       fhir:Questionnaire.item.text [ fhir:value "Verantwortliche Organisation" ] ;
+       fhir:Questionnaire.item.type [ fhir:value "group" ] ;
+       fhir:Questionnaire.item.item [
+         fhir:index -1 ;
+         fhir:Element.extension [
+           fhir:index -1 ;
+           fhir:Extension.url [ fhir:value "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-initialExpression" ] ;
+           fhir:Extension.valueExpression [
+             fhir:Expression.language [ fhir:value "text/fhirpath" ] ;
+             fhir:Expression.expression [ fhir:value "%senderOrganization.name" ]
+           ]
+         ] ;
+         fhir:Questionnaire.item.linkId [ fhir:value "sender.author.organization.name" ] ;
+         fhir:Questionnaire.item.definition [ fhir:value "http://fhir.ch/ig/ch-core/StructureDefinition/ch-core-organization#Organization.name" ] ;
+         fhir:Questionnaire.item.text [ fhir:value "Name der Organisation" ] ;
+         fhir:Questionnaire.item.type [ fhir:value "string" ]
+       ], [
+         fhir:index -1 ;
+         fhir:Element.extension [
+           fhir:index -1 ;
+           fhir:Extension.url [ fhir:value "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-initialExpression" ] ;
+           fhir:Extension.valueExpression [
+             fhir:Expression.language [ fhir:value "text/fhirpath" ] ;
+             fhir:Expression.expression [ fhir:value "%senderOrganization.identifier.where(system='urn:oid:2.51.1.3').value" ]
+           ]
+         ] ;
+         fhir:Questionnaire.item.linkId [ fhir:value "sender.author.organization.gln" ] ;
+         fhir:Questionnaire.item.definition [ fhir:value "http://fhir.ch/ig/ch-core/StructureDefinition/ch-core-organization#Organization.identifier:GLN" ] ;
+         fhir:Questionnaire.item.text [ fhir:value "GLN" ] ;
+         fhir:Questionnaire.item.type [ fhir:value "string" ]
+       ], [
+         fhir:index -1 ;
+         fhir:Element.extension [
+           fhir:index -1 ;
+           fhir:Extension.url [ fhir:value "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-subQuestionnaire" ] ;
+           fhir:Extension.valueCanonical [
+             fhir:value "http://fhir.ch/ig/ch-orf/Questionnaire/ch-orf-module-address|3.0.1" ;
+             fhir:link <http://fhir.ch/ig/ch-orf/Questionnaire/ch-orf-module-address|3.0.1>
+           ]
+         ] ;
+         fhir:Questionnaire.item.linkId [ fhir:value "sender.author.organization.1" ] ;
+         fhir:Questionnaire.item.text [ fhir:value "Unable to resolve 'address' sub-questionnaire" ] ;
+         fhir:Questionnaire.item.type [ fhir:value "display" ]
+       ]
+     ]
+  ], [
+     fhir:index -1 ;
+     fhir:Questionnaire.item.linkId [ fhir:value "sender.dataenterer" ] ;
+     fhir:Questionnaire.item.definition [ fhir:value "http://fhir.ch/ig/ch-orf/StructureDefinition/ch-orf-composition#Composition.extension" ] ;
+     fhir:Questionnaire.item.text [ fhir:value "Erfasser" ] ;
+     fhir:Questionnaire.item.type [ fhir:value "group" ] ;
+     fhir:Questionnaire.item.item [
+       fhir:index -1 ;
+       fhir:Element.extension [
+         fhir:index -1 ;
+         fhir:Extension.url [ fhir:value "http://hl7.org/fhir/StructureDefinition/variable" ] ;
+         fhir:Extension.valueExpression [
+           fhir:Expression.name [ fhir:value "linkIdPrefix" ] ;
+           fhir:Expression.language [ fhir:value "text/fhirpath" ] ;
+           fhir:Expression.expression [ fhir:value "'sender.dataenterer.practitioner.'" ]
+         ]
+       ] ;
+       fhir:Questionnaire.item.linkId [ fhir:value "sender.dataenterer.practitioner" ] ;
+       fhir:Questionnaire.item.definition [ fhir:value "http://fhir.ch/ig/ch-core/StructureDefinition/ch-core-practitionerrole#PractitionerRole.practitioner" ] ;
+       fhir:Questionnaire.item.text [ fhir:value "Erfassende Person" ] ;
+       fhir:Questionnaire.item.type [ fhir:value "group" ] ;
+       fhir:Questionnaire.item.item [
+         fhir:index -1 ;
+         fhir:Element.extension [
+           fhir:index -1 ;
+           fhir:Extension.url [ fhir:value "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-subQuestionnaire" ] ;
+           fhir:Extension.valueCanonical [
+             fhir:value "http://fhir.ch/ig/ch-orf/Questionnaire/ch-orf-module-practitioner-nametel|3.0.1" ;
+             fhir:link <http://fhir.ch/ig/ch-orf/Questionnaire/ch-orf-module-practitioner-nametel|3.0.1>
+           ]
+         ] ;
+         fhir:Questionnaire.item.linkId [ fhir:value "sender.dataenterer.practitioner.1" ] ;
+         fhir:Questionnaire.item.text [ fhir:value "Unable to resolve 'practitioner-nametel' sub-questionnaire" ] ;
+         fhir:Questionnaire.item.type [ fhir:value "display" ]
+       ]
+     ]
+  ] .
+
+# - ontology header ------------------------------------------------------------
+
+<http://fhir.ch/ig/ch-orf/Questionnaire/ch-orf-module-sender.ttl> a owl:Ontology ;
+  owl:imports fhir:fhir.ttl .
+
+# -------------------------------------------------------------------------------------
+

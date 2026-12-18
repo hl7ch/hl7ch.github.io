@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Questionnaire xmlns="http://hl7.org/fhir">
+  <id value="ch-orf-module-receivercopy"/>
+  <language value="en"/>
+  <text>
+    <status value="generated"/>
+  </text>
+  <extension url="http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-assemble-expectation">
+    <valueCode value="assemble-child"/>
+  </extension>
+  <url value="http://fhir.ch/ig/ch-orf/Questionnaire/ch-orf-module-receivercopy"/>
+  <version value="3.0.3"/>
+  <name value="ModuleQuestionnaireOrderReceiverCopy"/>
+  <title value="Module Questionnaire Order Receiver Copy"/>
+  <status value="active"/>
+  <date value="2022-05-04"/>
+  <publisher value="HL7 Switzerland"/>
+  <contact>
+    <name value="HL7 Switzerland"/>
+    <telecom>
+      <system value="url"/>
+      <value value="https://www.hl7.ch/"/>
+    </telecom>
+  </contact>
+  <jurisdiction>
+    <coding>
+      <system value="urn:iso:std:iso:3166"/>
+      <code value="CH"/>
+    </coding>
+  </jurisdiction>
+  <copyright value="CC0-1.0"/>
+  <item>
+    <linkId value="receiverCopy.practitionerRole"/>
+    <definition value="http://fhir.ch/ig/ch-core/StructureDefinition/ch-core-practitionerrole#PractitionerRole"/>
+    <text value="Gesundheitsfachperson oder -organisation"/>
+    <type value="group"/>
+    <repeats value="true"/>
+    <item>
+      <extension url="http://hl7.org/fhir/StructureDefinition/variable">
+        <valueExpression>
+          <name value="linkIdPrefix"/>
+          <language value="text/fhirpath"/>
+          <expression value="'receiverCopy.practitionerRole.practitioner.'"/>
+        </valueExpression>
+      </extension>
+      <linkId value="receiverCopy.practitionerRole.practitioner"/>
+      <definition value="http://fhir.ch/ig/ch-core/StructureDefinition/ch-core-practitionerrole#PractitionerRole.practitioner"/>
+      <text value="Gesundheitsfachperson"/>
+      <type value="group"/>
+      <item>
+        <extension url="http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-subQuestionnaire">
+          <valueCanonical value="http://fhir.ch/ig/ch-orf/Questionnaire/ch-orf-module-practitioner-nametel|3.0.1"/>
+        </extension>
+        <linkId value="receiverCopy.practitionerRole.practitioner.1"/>
+        <text value="Unable to resolve 'practitioner-nametel' sub-questionnaire"/>
+        <type value="display"/>
+      </item>
+    </item>
+    <item>
+      <extension url="http://hl7.org/fhir/StructureDefinition/variable">
+        <valueExpression>
+          <name value="linkIdPrefix"/>
+          <language value="text/fhirpath"/>
+          <expression value="'receiverCopy.practitionerRole.organization.'"/>
+        </valueExpression>
+      </extension>
+      <linkId value="receiverCopy.practitionerRole.organization"/>
+      <definition value="http://fhir.ch/ig/ch-core/StructureDefinition/ch-core-practitionerrole#PractitionerRole.organization"/>
+      <text value="Gesundheitsorganisatiton"/>
+      <type value="group"/>
+      <item>
+        <linkId value="receiverCopy.practitionerRole.organization.name"/>
+        <definition value="http://fhir.ch/ig/ch-core/StructureDefinition/ch-core-organization#Organization.name"/>
+        <text value="Name der Organisation"/>
+        <type value="string"/>
+      </item>
+      <item>
+        <extension url="http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-subQuestionnaire">
+          <valueCanonical value="http://fhir.ch/ig/ch-orf/Questionnaire/ch-orf-module-address|3.0.1"/>
+        </extension>
+        <linkId value="receiverCopy.practitionerRole.organization.1"/>
+        <text value="Unable to resolve 'address' sub-questionnaire"/>
+        <type value="display"/>
+      </item>
+    </item>
+  </item>
+  <item>
+    <linkId value="receiverCopy.patient"/>
+    <definition value="http://fhir.ch/ig/ch-core/StructureDefinition/ch-core-patient#Patient"/>
+    <text value="Patient selbst"/>
+    <type value="boolean"/>
+  </item>
+  <item>
+    <linkId value="receiverCopy.relatedPerson"/>
+    <definition value="http://hl7.org/fhir/StructureDefinition/RelatedPerson#RelatedPerson"/>
+    <text value="Andere Person"/>
+    <type value="group"/>
+    <repeats value="true"/>
+    <item>
+      <extension url="http://hl7.org/fhir/StructureDefinition/variable">
+        <valueExpression>
+          <name value="linkIdPrefix"/>
+          <language value="text/fhirpath"/>
+          <expression value="'receiverCopy.relatedPerson.'"/>
+        </valueExpression>
+      </extension>
+      <linkId value="receiverCopy.relatedPerson.familyName"/>
+      <definition value="http://hl7.org/fhir/StructureDefinition/RelatedPerson#RelatedPerson.name.family"/>
+      <text value="Name"/>
+      <type value="string"/>
+    </item>
+    <item>
+      <linkId value="receiverCopy.relatedPerson.givenName"/>
+      <definition value="http://hl7.org/fhir/StructureDefinition/RelatedPerson#RelatedPerson.name.given"/>
+      <text value="Vorname"/>
+      <type value="string"/>
+    </item>
+    <item>
+      <linkId value="receiverCopy.relatedPerson.phone"/>
+      <definition value="http://hl7.org/fhir/StructureDefinition/RelatedPerson#RelatedPerson.telecom.value"/>
+      <text value="Telefon"/>
+      <type value="string"/>
+      <repeats value="true"/>
+    </item>
+    <item>
+      <linkId value="receiverCopy.relatedPerson.email"/>
+      <definition value="http://hl7.org/fhir/StructureDefinition/RelatedPerson#RelatedPerson.telecom.value"/>
+      <text value="E-Mail"/>
+      <type value="string"/>
+    </item>
+    <item>
+      <extension url="http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-subQuestionnaire">
+        <valueCanonical value="http://fhir.ch/ig/ch-orf/Questionnaire/ch-orf-module-address|3.0.1"/>
+      </extension>
+      <linkId value="receiverCopy.relatedPerson.1"/>
+      <text value="Unable to resolve 'address' sub-questionnaire"/>
+      <type value="display"/>
+    </item>
+  </item>
+</Questionnaire>

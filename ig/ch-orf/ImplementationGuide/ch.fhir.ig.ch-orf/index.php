@@ -7,19 +7,19 @@ function Redirect($url)
 
 $accept = $_SERVER['HTTP_ACCEPT'];
 if (strpos($accept, 'application/json+fhir') !== false)
-  Redirect('http://fhir.ch/ig/ch-orf/3.0.2/ImplementationGuide-ch.fhir.ig.ch-orf.json2');
+  Redirect('https://fhir.ch/ig/ch-orf/3.0.3/ImplementationGuide-ch.fhir.ig.ch-orf.json2');
 elseif (strpos($accept, 'application/fhir+json') !== false)
-  Redirect('http://fhir.ch/ig/ch-orf/3.0.2/ImplementationGuide-ch.fhir.ig.ch-orf.json1');
+  Redirect('https://fhir.ch/ig/ch-orf/3.0.3/ImplementationGuide-ch.fhir.ig.ch-orf.json1');
 elseif (strpos($accept, 'json') !== false)
-  Redirect('http://fhir.ch/ig/ch-orf/3.0.2/ImplementationGuide-ch.fhir.ig.ch-orf.json');
+  Redirect('https://fhir.ch/ig/ch-orf/3.0.3/ImplementationGuide-ch.fhir.ig.ch-orf.json');
 elseif (strpos($accept, 'application/xml+fhir') !== false)
-  Redirect('http://fhir.ch/ig/ch-orf/3.0.2/ImplementationGuide-ch.fhir.ig.ch-orf.xml2');
+  Redirect('https://fhir.ch/ig/ch-orf/3.0.3/ImplementationGuide-ch.fhir.ig.ch-orf.xml2');
 elseif (strpos($accept, 'application/fhir+xml') !== false)
-  Redirect('http://fhir.ch/ig/ch-orf/3.0.2/ImplementationGuide-ch.fhir.ig.ch-orf.xml1');
+  Redirect('https://fhir.ch/ig/ch-orf/3.0.3/ImplementationGuide-ch.fhir.ig.ch-orf.xml1');
 elseif (strpos($accept, 'html') !== false)
-  Redirect('http://fhir.ch/ig/ch-orf/3.0.2/index.html');
+  Redirect('https://fhir.ch/ig/ch-orf/3.0.3/index.html');
 else 
-  Redirect('http://fhir.ch/ig/ch-orf/3.0.2/ImplementationGuide-ch.fhir.ig.ch-orf.xml');
+  Redirect('https://fhir.ch/ig/ch-orf/3.0.3/ImplementationGuide-ch.fhir.ig.ch-orf.xml');
 ?>
     
 You should not be seeing this page. If you do, PHP has failed badly.

@@ -7,19 +7,19 @@ function Redirect($url)
 
 $accept = $_SERVER['HTTP_ACCEPT'];
 if (strpos($accept, 'application/json+fhir') !== false)
-  Redirect('http://fhir.ch/ig/ch-orf/3.0.2/Location-LocationOfAppointment.json2');
+  Redirect('https://fhir.ch/ig/ch-orf/3.0.3/Location-LocationOfAppointment.json2');
 elseif (strpos($accept, 'application/fhir+json') !== false)
-  Redirect('http://fhir.ch/ig/ch-orf/3.0.2/Location-LocationOfAppointment.json1');
+  Redirect('https://fhir.ch/ig/ch-orf/3.0.3/Location-LocationOfAppointment.json1');
 elseif (strpos($accept, 'json') !== false)
-  Redirect('http://fhir.ch/ig/ch-orf/3.0.2/Location-LocationOfAppointment.json');
+  Redirect('https://fhir.ch/ig/ch-orf/3.0.3/Location-LocationOfAppointment.json');
 elseif (strpos($accept, 'application/xml+fhir') !== false)
-  Redirect('http://fhir.ch/ig/ch-orf/3.0.2/Location-LocationOfAppointment.xml2');
+  Redirect('https://fhir.ch/ig/ch-orf/3.0.3/Location-LocationOfAppointment.xml2');
 elseif (strpos($accept, 'application/fhir+xml') !== false)
-  Redirect('http://fhir.ch/ig/ch-orf/3.0.2/Location-LocationOfAppointment.xml1');
+  Redirect('https://fhir.ch/ig/ch-orf/3.0.3/Location-LocationOfAppointment.xml1');
 elseif (strpos($accept, 'html') !== false)
-  Redirect('http://fhir.ch/ig/ch-orf/3.0.2/Location-LocationOfAppointment.html');
+  Redirect('https://fhir.ch/ig/ch-orf/3.0.3/Location-LocationOfAppointment.html');
 else 
-  Redirect('http://fhir.ch/ig/ch-orf/3.0.2/Location-LocationOfAppointment.xml');
+  Redirect('https://fhir.ch/ig/ch-orf/3.0.3/Location-LocationOfAppointment.xml');
 ?>
     
 You should not be seeing this page. If you do, PHP has failed badly.
