@@ -1,7 +1,7 @@
 {
   "codeSystems" : [{
     "url" : "http://fhir.ch/ig/ch-core/ValueSet/ch-core-maritalstatus",
-    "version" : "3.4.0",
+    "version" : "3.5.0",
     "status" : "active",
     "name" : "ChCoreMaritalStatus",
     "title" : "ChCoreMaritalStatus",
@@ -15,7 +15,7 @@
   },
   {
     "url" : "http://fhir.ch/ig/ch-emr/ValueSet/ch-emr-advance-directive-type-vs",
-    "version" : "1.0.0-ballot",
+    "version" : "1.0.0",
     "status" : "active",
     "name" : "ChEmrAdvanceDirectiveTypeVS",
     "title" : "Advance Directive Type",
@@ -26,8 +26,20 @@
     "StructureDefinition-ch-emr-documentreference-advance-directive.html" : "CH Emergency Record Advance Directive DocumentReference"
   },
   {
+    "url" : "http://fhir.ch/ig/ch-emr/ValueSet/ch-emr-body-site-lateralised-vs",
+    "version" : "1.0.0",
+    "status" : "active",
+    "name" : "ChEmrBodySiteLateralisedVS",
+    "title" : "Body Site (lateralised)",
+    "description" : "SNOMED CT body structures usable as body site of an implant, where laterality is expressed by the code itself.\n\nThe value set contains all body structures (`<< 123037004 |Body structure|`) except those that have left and right sub-concepts. A body structure is excluded if it is a direct parent of a concept with the defining attribute `272741003 |Laterality|` = `7771000 |Left|` or `24028007 |Right|` and is not lateralised itself.\n\nThe value set therefore contains:\n\n* lateralised body structures, e.g. `287679003 |Left hip region structure|` and `287579007 |Right hip region structure|`, and\n* body structures without left and right sub-concepts, e.g. `80891009 |Heart structure|`.\n\nIt excludes the unlateralised parent of left and right sub-concepts, e.g. `29836001 |Hip region structure|`. Whether a body structure is excluded depends only on whether SNOMED CT has left and right sub-concepts for it, not on whether the structure itself is paired. Structures that are not paired but have a left and a right half in SNOMED CT are therefore excluded as well, e.g. `12921003 |Pelvic region|` (with `1204373005 |Structure of left half of pelvis|` and `1204374004 |Structure of right half of pelvis|`) and `661005 |Jaw region structure|` (with `1285408007 |Left jaw region structure|` and `1285409004 |Right jaw region structure|`).\n\nAs the binding in the CH EMR DeviceUseStatement is extensible, an excluded concept can still be used where the implant is not on one side or the side of the implant is not known.\n\nECL of the excluded concepts: `(>! (<< 123037004 : 272741003 = (7771000 OR 24028007))) MINUS (<< 123037004 : 272741003 = (7771000 OR 24028007))`.",
+    "systems" : ["http://snomed.info/sct"],
+    "uses" : {
+    },
+    "StructureDefinition-ch-emr-deviceusestatement.html" : "CH Emergency Record Device Use Statement"
+  },
+  {
     "url" : "http://fhir.ch/ig/ch-emr/ValueSet/ch-emr-clinical-document-types-vs",
-    "version" : "1.0.0-ballot",
+    "version" : "1.0.0",
     "status" : "active",
     "name" : "ChEmrClinicalDocumentTypesVS",
     "title" : "Clinical Document Types",
@@ -39,19 +51,16 @@
   },
   {
     "url" : "http://fhir.ch/ig/ch-emr/ValueSet/ch-emr-cognitive-disability-types-vs",
-    "version" : "1.0.0-ballot",
+    "version" : "1.0.0",
     "status" : "active",
     "name" : "ChEmrCognitiveDisabilityTypesVS",
     "title" : "Cognitive disability types",
-    "description" : "Value set for the types of cognitive disabilities based on SNOMED CT.",
-    "systems" : ["http://snomed.info/sct"],
-    "uses" : {
-    },
-    "StructureDefinition-ch-emr-observation-cognitive-disability.html" : "CH Emergency Record Observation Disability"
+    "description" : "Value set of SNOMED CT codes for cognitive disabilities, based on the eNotfallpass concept (eHealth Suisse, Konzept eNotfallpass, section 3.4.9 'Kognitive Beeinträchtigung'). It lists explicit codes, without descendants, for impaired cognition, intellectual functioning disability, intellectual disability, dementia, autism spectrum disorder, schizophrenia, anxiety disorder and senility. It is not bound to any profile element. It is provided as implementer help: when a Condition in the Functional Status section of the Emergency Record has a code in this value set, the disability can be classified as cognitive and rendered accordingly for users.",
+    "systems" : ["http://snomed.info/sct"]
   },
   {
     "url" : "http://fhir.ch/ig/ch-emr/ValueSet/ch-emr-implant-type-vs",
-    "version" : "1.0.0-ballot",
+    "version" : "1.0.0",
     "status" : "active",
     "name" : "ChEmrImplantTypeVS",
     "title" : "Implant Type",
@@ -63,47 +72,44 @@
   },
   {
     "url" : "http://fhir.ch/ig/ch-emr/ValueSet/ch-emr-mri-safety-status-vs",
-    "version" : "1.0.0-ballot",
+    "version" : "1.0.0",
     "status" : "active",
     "name" : "ChEmrMriSafetyStatusVS",
     "title" : "CH EMR MRI Safety Status",
-    "description" : "Permitted values for the MRI safety status property of a device, per ASTM F2503: MR Safe, MR Conditional, MR Unsafe.",
-    "systems" : ["http://fhir.ch/ig/ch-emr/CodeSystem/ch-emr-mri-safety-status-cs"],
+    "description" : "Permitted values for the MRI safety status of a device: the children of NCIt `C106044 |Magnetic Resonance Imaging Safety Labeling Information|`, i.e. the ASTM F2503 terms MR Safe, MR Conditional and MR Unsafe, and `C223361 |Safety in MRI Not Evaluated|` (FDA) for devices that have not been evaluated for safety in the MR environment. Codes from NCI Thesaurus (NCIt).",
+    "systems" : ["http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl"],
     "uses" : {
     },
     "StructureDefinition-ch-emr-device.html" : "CH Emergency Record Device"
   },
   {
     "url" : "http://fhir.ch/ig/ch-emr/ValueSet/ch-emr-physical-disability-types-vs",
-    "version" : "1.0.0-ballot",
+    "version" : "1.0.0",
     "status" : "active",
     "name" : "ChEmrPhysicalDisabilityTypesVS",
     "title" : "Physical disability types",
-    "description" : "Value sets for the types of disabilities",
-    "systems" : ["http://snomed.info/sct"],
-    "uses" : {
-    },
-    "StructureDefinition-ch-emr-observation-physical-disability.html" : "CH Emergency Record Physical Disability Observation"
+    "description" : "Value set of SNOMED CT codes for physical disabilities, as defined in the eNotfallpass concept (eHealth Suisse, Konzept eNotfallpass, section 3.4.14 'Physische Beeinträchtigung'): Sehbehinderung 397540003 |Visual impairment|, Hörbehinderung 15188001 |Hearing loss|, Gehbehinderung 228158008 |Walking disability|, Cerebralparese 128188000 |Cerebral palsy| and Neuromuskuläre Erkrankung 257277002 |Myoneural disorder|. The concept deliberately combines sensory impairments, a functional limitation and diagnoses; descendants are not included. It is not bound to any profile element. It is provided as implementer help: when a Condition in the Functional Status section of the Emergency Record has a code in this value set, the disability can be classified as physical and rendered accordingly for users.",
+    "systems" : ["http://snomed.info/sct"]
   },
   {
     "url" : "http://fhir.ch/ig/ch-emr/ValueSet/ch-emr-resuscitation-status-vs",
-    "version" : "1.0.0-ballot",
+    "version" : "1.0.0",
     "status" : "active",
     "name" : "ChEmrResuscitationStatusVS",
     "title" : "Resuscitation status",
-    "description" : "Coded resuscitation status values based on SNOMED CT, including all descendants of 304251008 (Resuscitation status).",
+    "description" : "Coded resuscitation status values based on SNOMED CT, including all descendants of 365870005 (Finding of resuscitation status).",
     "systems" : ["http://snomed.info/sct"],
     "uses" : {
     },
-    "StructureDefinition-ch-emr-observation-resuscitation-status.html" : "CH Emergency Record Observation Resuscitation Status"
+    "StructureDefinition-ch-emr-flag-resuscitation-decision.html" : "CH Emergency Record Flag Resuscitation Decision"
   },
   {
     "url" : "http://fhir.ch/ig/ch-emr/ValueSet/ch-emr-risk-to-healthcare-personnel-vs",
-    "version" : "1.0.0-ballot",
+    "version" : "1.0.0",
     "status" : "active",
     "name" : "ChEmrRiskToHealthcarePersonnelVS",
     "title" : "Risk to Healthcare Personnel",
-    "description" : "SNOMED CT concepts that may indicate a risk to healthcare personnel emanating from the patient.\nIncludes selected children of the Infectious disease hierarchy whose descendants are person-to-person transmissible — viral, bacterial, sexually transmitted, respiratory, healthcare-associated and parasitic disease — plus an aggressive behavior finding.\nBranches that do not pose a meaningful staff-transmission risk (anatomical-location infections, post-procedural / device-associated infections, sepsis variants, congenital and perinatal infections, plant / Microspora / Oomycota / fish infections, and the like) are excluded.",
+    "description" : "SNOMED CT concepts that indicate a risk to healthcare personnel emanating from the patient.\nThe value set contains the risks to healthcare personnel defined in the eNotfallpass concept (eHealth Suisse, Konzept eNotfallpass, section 3.4.15 'Risikofaktoren für Gesundheitsfachpersonen'), each with its descendants: Hepatitis B, Hepatitis C, HIV and multi-resistant bacteria.\nThe binding to Flag.code is extensible: other codes may be used where these concepts do not fit, for example a carrier state such as 432415000 |Carrier of methicillin resistant Staphylococcus aureus|.",
     "systems" : ["http://snomed.info/sct"],
     "uses" : {
     },
@@ -111,7 +117,7 @@
   },
   {
     "url" : "http://fhir.ch/ig/ch-term/ValueSet/DocumentEntry.classCode",
-    "version" : "3.4.0",
+    "version" : "3.5.0",
     "status" : "active",
     "name" : "DocumentEntryClassCode",
     "title" : "DocumentEntry.classCode",
@@ -126,7 +132,7 @@
   },
   {
     "url" : "http://fhir.ch/ig/ch-term/ValueSet/DocumentEntry.confidentialityCode",
-    "version" : "3.4.0",
+    "version" : "3.5.0",
     "status" : "active",
     "name" : "DocumentEntryConfidentialityCode",
     "title" : "DocumentEntry.confidentialityCode",
@@ -141,11 +147,11 @@
   },
   {
     "url" : "http://fhir.ch/ig/ch-term/ValueSet/DocumentEntry.formatCode",
-    "version" : "3.4.0",
+    "version" : "3.5.0",
     "status" : "active",
     "name" : "DocumentEntryFormatCode",
     "title" : "DocumentEntry.formatCode",
-    "description" : "Document format as per Annex; EPRO-FDHA.       \t\tThis unambiguous code defines the format of the XDS document. Together with the mimetype, this should provide the potential consumer with sufficient information as to whether they are in a position to process the document.",
+    "description" : "Document format as per Annex; EPRO-FDHA. This unambiguous code defines the format of the XDS document. Together with the mimetype, this should provide the potential consumer with sufficient information as to whether they are in a position to process the document.",
     "systems" : ["urn:oid:2.16.756.5.30.1.127.3.10.10",
     "urn:oid:1.2.840.10008.2.6.1",
     "http://ihe.net/fhir/ihe.formatcode.fhir/CodeSystem/formatcode"],
@@ -158,7 +164,7 @@
   },
   {
     "url" : "http://fhir.ch/ig/ch-term/ValueSet/DocumentEntry.healthcareFacilityTypeCode",
-    "version" : "3.4.0",
+    "version" : "3.5.0",
     "status" : "active",
     "name" : "DocumentEntryHealthcareFacilityTypeCode",
     "title" : "DocumentEntry.healthcareFacilityTypeCode",
@@ -173,7 +179,7 @@
   },
   {
     "url" : "http://fhir.ch/ig/ch-term/ValueSet/DocumentEntry.languageCode",
-    "version" : "3.4.0",
+    "version" : "3.5.0",
     "status" : "active",
     "name" : "DocumentEntryLanguageCode",
     "title" : "DocumentEntry.languageCode",
@@ -188,7 +194,7 @@
   },
   {
     "url" : "http://fhir.ch/ig/ch-term/ValueSet/DocumentEntry.practiceSettingCode",
-    "version" : "3.4.0",
+    "version" : "3.5.0",
     "status" : "active",
     "name" : "DocumentEntryPracticeSettingCode",
     "title" : "DocumentEntry.practiceSettingCode",
@@ -213,54 +219,8 @@
     "sources" : ["2.16.840.1.113883.4.642.3.1"],
     "uses" : {
     },
-    "StructureDefinition-ch-emr-bundle.html" : "CH Emergency Record Bundle",
-    "StructureDefinition-ch-emr-relatedperson.html" : "CH Emergency Record RelatedPerson"
-  },
-  {
-    "url" : "http://hl7.org/fhir/ValueSet/body-site",
-    "version" : "4.0.1",
-    "status" : "draft",
-    "name" : "SNOMEDCTBodyStructures",
-    "title" : "SNOMED CT Body Structures",
-    "description" : "This value set includes all codes from [SNOMED CT](http://snomed.info/sct) where concept is-a 442083009 (Anatomical or acquired body site (body structure)).",
-    "systems" : ["http://snomed.info/sct"],
-    "oids" : ["2.16.840.1.113883.4.642.3.141"],
-    "sources" : ["2.16.840.1.113883.4.642.3.141"],
-    "uses" : {
-    },
-    "StructureDefinition-ch-emr-observation-resuscitation-status.html" : "CH Emergency Record Observation Resuscitation Status",
-    "StructureDefinition-ch-emr-deviceusestatement.html" : "CH Emergency Record Device Use Statement",
-    "StructureDefinition-ch-emr-observation-cognitive-disability.html" : "CH Emergency Record Observation Disability",
-    "StructureDefinition-ch-emr-bodystructure.html" : "CH Emergency Record Body Structure",
-    "StructureDefinition-ch-emr-observation-physical-disability.html" : "CH Emergency Record Physical Disability Observation"
-  },
-  {
-    "url" : "http://hl7.org/fhir/ValueSet/bodystructure-code",
-    "version" : "4.0.1",
-    "status" : "draft",
-    "name" : "SNOMEDCTMorphologicAbnormalities",
-    "title" : "SNOMED CT Morphologic Abnormalities",
-    "description" : "This value set includes all codes from [SNOMED CT](http://snomed.info/sct) where concept is-a 442083009 (Anatomical or acquired body site (body structure)).",
-    "systems" : ["http://snomed.info/sct"],
-    "oids" : ["2.16.840.1.113883.4.642.3.142"],
-    "sources" : ["2.16.840.1.113883.4.642.3.142"],
-    "uses" : {
-    },
-    "StructureDefinition-ch-emr-bodystructure.html" : "CH Emergency Record Body Structure"
-  },
-  {
-    "url" : "http://hl7.org/fhir/ValueSet/bodystructure-relative-location",
-    "version" : "4.0.1",
-    "status" : "draft",
-    "name" : "BodystructureLocationQualifier",
-    "title" : "Bodystructure Location Qualifier",
-    "description" : "SNOMED-CT concepts modifying the anatomic location",
-    "systems" : ["http://snomed.info/sct"],
-    "oids" : ["2.16.840.1.113883.4.642.3.140"],
-    "sources" : ["2.16.840.1.113883.4.642.3.140"],
-    "uses" : {
-    },
-    "StructureDefinition-ch-emr-bodystructure.html" : "CH Emergency Record Body Structure"
+    "StructureDefinition-ch-emr-relatedperson.html" : "CH Emergency Record RelatedPerson",
+    "StructureDefinition-ch-emr-bundle.html" : "CH Emergency Record Bundle"
   },
   {
     "url" : "http://hl7.org/fhir/ValueSet/bundle-type",
@@ -332,8 +292,7 @@
     "sources" : ["2.16.840.1.113883.4.642.3.71"],
     "uses" : {
     },
-    "StructureDefinition-ch-emr-bundle.html" : "CH Emergency Record Bundle",
-    "StructureDefinition-ch-emr-relatedperson.html" : "CH Emergency Record RelatedPerson"
+    "StructureDefinition-ch-emr-bundle.html" : "CH Emergency Record Bundle"
   },
   {
     "url" : "http://hl7.org/fhir/ValueSet/contact-point-use",
@@ -347,24 +306,7 @@
     "sources" : ["2.16.840.1.113883.4.642.3.73"],
     "uses" : {
     },
-    "StructureDefinition-ch-emr-bundle.html" : "CH Emergency Record Bundle",
-    "StructureDefinition-ch-emr-relatedperson.html" : "CH Emergency Record RelatedPerson"
-  },
-  {
-    "url" : "http://hl7.org/fhir/ValueSet/data-absent-reason",
-    "version" : "4.0.1",
-    "status" : "active",
-    "name" : "DataAbsentReason",
-    "title" : "DataAbsentReason",
-    "description" : "Used to specify why the normally expected content of the data element is missing.",
-    "systems" : ["http://terminology.hl7.org/CodeSystem/data-absent-reason"],
-    "oids" : ["2.16.840.1.113883.4.642.3.5"],
-    "sources" : ["2.16.840.1.113883.4.642.3.5"],
-    "uses" : {
-    },
-    "StructureDefinition-ch-emr-observation-resuscitation-status.html" : "CH Emergency Record Observation Resuscitation Status",
-    "StructureDefinition-ch-emr-observation-cognitive-disability.html" : "CH Emergency Record Observation Disability",
-    "StructureDefinition-ch-emr-observation-physical-disability.html" : "CH Emergency Record Physical Disability Observation"
+    "StructureDefinition-ch-emr-bundle.html" : "CH Emergency Record Bundle"
   },
   {
     "url" : "http://hl7.org/fhir/ValueSet/device-nametype",
@@ -507,6 +449,7 @@
     "sources" : ["2.16.840.1.113883.4.642.3.122"],
     "uses" : {
     },
+    "StructureDefinition-ch-emr-flag-resuscitation-decision.html" : "CH Emergency Record Flag Resuscitation Decision",
     "StructureDefinition-ch-emr-flag-risk-to-healthcare-personnel.html" : "CH Emergency Record Risk to Healthcare Personnel"
   },
   {
@@ -521,6 +464,7 @@
     "sources" : ["2.16.840.1.113883.4.642.3.120"],
     "uses" : {
     },
+    "StructureDefinition-ch-emr-flag-resuscitation-decision.html" : "CH Emergency Record Flag Resuscitation Decision",
     "StructureDefinition-ch-emr-flag-risk-to-healthcare-personnel.html" : "CH Emergency Record Risk to Healthcare Personnel"
   },
   {
@@ -577,19 +521,16 @@
     "sources" : ["2.16.840.1.113883.4.642.3.20"],
     "uses" : {
     },
-    "StructureDefinition-ch-emr-flag-risk-to-healthcare-personnel.html" : "CH Emergency Record Risk to Healthcare Personnel",
     "StructureDefinition-ch-emr-composition.html" : "CH Emergency Record Composition",
-    "StructureDefinition-ch-emr-observation-cognitive-disability.html" : "CH Emergency Record Observation Disability",
-    "StructureDefinition-ch-emr-device.html" : "CH Emergency Record Device",
-    "StructureDefinition-ch-emr-bundle.html" : "CH Emergency Record Bundle",
+    "StructureDefinition-ch-emr-documentreference.html" : "CH Emergency Record DocumentReference",
     "StructureDefinition-ch-emr-relatedperson.html" : "CH Emergency Record RelatedPerson",
     "StructureDefinition-ch-emr-documentreference-advance-directive.html" : "CH Emergency Record Advance Directive DocumentReference",
-    "StructureDefinition-ch-emr-medicationstatement.html" : "CH Emergency Record Medication Statement",
-    "StructureDefinition-ch-emr-observation-resuscitation-status.html" : "CH Emergency Record Observation Resuscitation Status",
     "StructureDefinition-ch-emr-deviceusestatement.html" : "CH Emergency Record Device Use Statement",
-    "StructureDefinition-ch-emr-documentreference.html" : "CH Emergency Record DocumentReference",
-    "StructureDefinition-ch-emr-bodystructure.html" : "CH Emergency Record Body Structure",
-    "StructureDefinition-ch-emr-observation-physical-disability.html" : "CH Emergency Record Physical Disability Observation"
+    "StructureDefinition-ch-emr-flag-resuscitation-decision.html" : "CH Emergency Record Flag Resuscitation Decision",
+    "StructureDefinition-ch-emr-medicationstatement.html" : "CH Emergency Record Medication Statement",
+    "StructureDefinition-ch-emr-device.html" : "CH Emergency Record Device",
+    "StructureDefinition-ch-emr-flag-risk-to-healthcare-personnel.html" : "CH Emergency Record Risk to Healthcare Personnel",
+    "StructureDefinition-ch-emr-bundle.html" : "CH Emergency Record Bundle"
   },
   {
     "url" : "http://hl7.org/fhir/ValueSet/link-type",
@@ -705,86 +646,6 @@
     "StructureDefinition-ch-emr-documentreference-advance-directive.html" : "CH Emergency Record Advance Directive DocumentReference"
   },
   {
-    "url" : "http://hl7.org/fhir/ValueSet/observation-category",
-    "version" : "4.0.1",
-    "status" : "draft",
-    "name" : "ObservationCategoryCodes",
-    "title" : "Observation Category Codes",
-    "description" : "Observation Category codes.",
-    "systems" : ["http://terminology.hl7.org/CodeSystem/observation-category"],
-    "oids" : ["2.16.840.1.113883.4.642.3.403"],
-    "sources" : ["2.16.840.1.113883.4.642.3.403"],
-    "uses" : {
-    },
-    "StructureDefinition-ch-emr-observation-resuscitation-status.html" : "CH Emergency Record Observation Resuscitation Status",
-    "StructureDefinition-ch-emr-observation-cognitive-disability.html" : "CH Emergency Record Observation Disability",
-    "StructureDefinition-ch-emr-observation-physical-disability.html" : "CH Emergency Record Physical Disability Observation"
-  },
-  {
-    "url" : "http://hl7.org/fhir/ValueSet/observation-codes",
-    "version" : "4.0.1",
-    "status" : "draft",
-    "name" : "LOINCCodes",
-    "title" : "LOINC Codes",
-    "description" : "This value set includes all LOINC codes",
-    "systems" : ["http://loinc.org"],
-    "oids" : ["2.16.840.1.113883.4.642.3.396"],
-    "sources" : ["2.16.840.1.113883.4.642.3.396"],
-    "uses" : {
-    },
-    "StructureDefinition-ch-emr-observation-resuscitation-status.html" : "CH Emergency Record Observation Resuscitation Status",
-    "StructureDefinition-ch-emr-observation-cognitive-disability.html" : "CH Emergency Record Observation Disability",
-    "StructureDefinition-ch-emr-observation-physical-disability.html" : "CH Emergency Record Physical Disability Observation"
-  },
-  {
-    "url" : "http://hl7.org/fhir/ValueSet/observation-interpretation",
-    "version" : "4.0.1",
-    "status" : "active",
-    "name" : "ObservationInterpretationCodes",
-    "title" : "Observation Interpretation Codes",
-    "description" : "A categorical assessment, providing a rough qualitative interpretation of the observation value,    such as “normal”/ “abnormal”,”low” / “high”, “better” / “worse”, “susceptible” / “resistant”, “expected”/ “not expected”.    The value set is intended to be for ANY use where coded representation of an interpretation is needed.   \r\n   \r\n   Notes:\r\n   \r\n   This is being communicated in v2.x in OBX-8 (Observation Interpretation), in v3 in ObservationInterpretation (CWE) in R1 (Representative Realm) and in FHIR in    Observation.interpretation. Historically these values come from the laboratory domain, and these codes are extensively    used. The value set binding is extensible, so codes outside the value set that are needed for interpretation concepts    (i.e. particular meanings) that are not included in the value set can be used, and these new codes may also be added to    the value set and published in a future version.",
-    "systems" : ["http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation"],
-    "oids" : ["2.16.840.1.113883.4.642.3.399"],
-    "sources" : ["2.16.840.1.113883.4.642.3.399"],
-    "uses" : {
-    },
-    "StructureDefinition-ch-emr-observation-resuscitation-status.html" : "CH Emergency Record Observation Resuscitation Status",
-    "StructureDefinition-ch-emr-observation-cognitive-disability.html" : "CH Emergency Record Observation Disability",
-    "StructureDefinition-ch-emr-observation-physical-disability.html" : "CH Emergency Record Physical Disability Observation"
-  },
-  {
-    "url" : "http://hl7.org/fhir/ValueSet/observation-methods",
-    "version" : "4.0.1",
-    "status" : "draft",
-    "name" : "ObservationMethods",
-    "title" : "Observation Methods",
-    "description" : "Observation Method codes from [SNOMED CT](http://snomed.info/sct) where concept is-a 272394005 (Technique (qualifier value)) or is-a 129264002 (Action (qualifier value)) or is-a 386053000 (Evaluation procedure(procedure))",
-    "systems" : ["http://snomed.info/sct"],
-    "oids" : ["2.16.840.1.113883.4.642.3.395"],
-    "sources" : ["2.16.840.1.113883.4.642.3.395"],
-    "uses" : {
-    },
-    "StructureDefinition-ch-emr-observation-resuscitation-status.html" : "CH Emergency Record Observation Resuscitation Status",
-    "StructureDefinition-ch-emr-observation-cognitive-disability.html" : "CH Emergency Record Observation Disability",
-    "StructureDefinition-ch-emr-observation-physical-disability.html" : "CH Emergency Record Physical Disability Observation"
-  },
-  {
-    "url" : "http://hl7.org/fhir/ValueSet/observation-status",
-    "version" : "4.0.1",
-    "status" : "active",
-    "name" : "ObservationStatus",
-    "title" : "ObservationStatus",
-    "description" : "Codes providing the status of an observation.",
-    "systems" : ["http://hl7.org/fhir/observation-status"],
-    "oids" : ["2.16.840.1.113883.4.642.3.400"],
-    "sources" : ["2.16.840.1.113883.4.642.3.400"],
-    "uses" : {
-    },
-    "StructureDefinition-ch-emr-observation-resuscitation-status.html" : "CH Emergency Record Observation Resuscitation Status",
-    "StructureDefinition-ch-emr-observation-cognitive-disability.html" : "CH Emergency Record Observation Disability",
-    "StructureDefinition-ch-emr-observation-physical-disability.html" : "CH Emergency Record Physical Disability Observation"
-  },
-  {
     "url" : "http://hl7.org/fhir/ValueSet/patient-contactrelationship",
     "version" : "4.0.1",
     "status" : "active",
@@ -813,39 +674,6 @@
     "StructureDefinition-ch-emr-medicationstatement.html" : "CH Emergency Record Medication Statement"
   },
   {
-    "url" : "http://hl7.org/fhir/ValueSet/referencerange-appliesto",
-    "version" : "4.0.1",
-    "status" : "draft",
-    "name" : "ObservationReferenceRangeAppliesToCodes",
-    "title" : "Observation Reference Range Applies To Codes",
-    "description" : "This value set defines a set of codes that can be used to indicate the particular target population the reference range applies to.",
-    "systems" : ["http://terminology.hl7.org/CodeSystem/v3-Race",
-    "http://snomed.info/sct"],
-    "oids" : ["2.16.840.1.113883.4.642.3.407"],
-    "sources" : ["2.16.840.1.113883.4.642.3.407"],
-    "uses" : {
-    },
-    "StructureDefinition-ch-emr-observation-resuscitation-status.html" : "CH Emergency Record Observation Resuscitation Status",
-    "StructureDefinition-ch-emr-observation-cognitive-disability.html" : "CH Emergency Record Observation Disability",
-    "StructureDefinition-ch-emr-observation-physical-disability.html" : "CH Emergency Record Physical Disability Observation"
-  },
-  {
-    "url" : "http://hl7.org/fhir/ValueSet/referencerange-meaning",
-    "version" : "4.0.1",
-    "status" : "draft",
-    "name" : "ObservationReferenceRangeMeaningCodes",
-    "title" : "Observation Reference Range Meaning Codes",
-    "description" : "This value set defines a set of codes that can be used to indicate the meaning/use of a reference range for a particular target population.",
-    "systems" : ["http://terminology.hl7.org/CodeSystem/referencerange-meaning"],
-    "oids" : ["2.16.840.1.113883.4.642.3.397"],
-    "sources" : ["2.16.840.1.113883.4.642.3.397"],
-    "uses" : {
-    },
-    "StructureDefinition-ch-emr-observation-resuscitation-status.html" : "CH Emergency Record Observation Resuscitation Status",
-    "StructureDefinition-ch-emr-observation-cognitive-disability.html" : "CH Emergency Record Observation Disability",
-    "StructureDefinition-ch-emr-observation-physical-disability.html" : "CH Emergency Record Physical Disability Observation"
-  },
-  {
     "url" : "http://hl7.org/fhir/ValueSet/resource-types",
     "version" : "4.0.1",
     "status" : "active",
@@ -857,9 +685,10 @@
     "sources" : ["2.16.840.1.113883.4.642.3.27"],
     "uses" : {
     },
-    "StructureDefinition-ch-emr-flag-risk-to-healthcare-personnel.html" : "CH Emergency Record Risk to Healthcare Personnel",
     "StructureDefinition-ch-emr-composition.html" : "CH Emergency Record Composition",
-    "StructureDefinition-ch-emr-deviceusestatement.html" : "CH Emergency Record Device Use Statement"
+    "StructureDefinition-ch-emr-deviceusestatement.html" : "CH Emergency Record Device Use Statement",
+    "StructureDefinition-ch-emr-flag-resuscitation-decision.html" : "CH Emergency Record Flag Resuscitation Decision",
+    "StructureDefinition-ch-emr-flag-risk-to-healthcare-personnel.html" : "CH Emergency Record Risk to Healthcare Personnel"
   },
   {
     "url" : "http://hl7.org/fhir/ValueSet/search-entry-mode",
@@ -891,11 +720,11 @@
   },
   {
     "url" : "http://terminology.hl7.org/ValueSet/v3-ActCode",
-    "version" : "2018-08-12",
+    "version" : "3.0.0",
     "status" : "active",
-    "name" : "v3.ActCode",
+    "name" : "ActCode",
     "title" : "v3 Code System ActCode",
-    "description" : " A code specifying the particular kind of Act that the Act-instance represents within its class.  Constraints:\r\nThe kind of Act (e.g. physical examination, serum potassium, inpatient encounter, charge financial transaction, etc.) is specified with a code from one of several, typically external, coding systems.  The coding system will depend on the class of Act, such as LOINC for observations, etc. Conceptually, the Act.code must be a specialization of the Act.classCode. This is why the structure of ActClass domain should be reflected in the superstructure of the ActCode domain and then individual codes or externally referenced vocabularies subordinated under these domains that reflect the ActClass structure. Act.classCode and Act.code are not modifiers of each other but the Act.code concept should really imply the Act.classCode concept. For a negative example, it is not appropriate to use an Act.code \"potassium\" together with and Act.classCode for \"laboratory observation\" to somehow mean \"potassium laboratory observation\" and then use the same Act.code for \"potassium\" together with Act.classCode for \"medication\" to mean \"substitution of potassium\". This mutually modifying use of Act.code and Act.classCode is not permitted.",
+    "description" : "A code specifying the particular kind of Act that the Act-instance represents within its class.  Constraints:\r\nThe kind of Act (e.g. physical examination, serum potassium, inpatient encounter, charge financial transaction, etc.) is specified with a code from one of several, typically external, coding systems.  The coding system will depend on the class of Act, such as LOINC for observations, etc. Conceptually, the Act.code must be a specialization of the Act.classCode. This is why the structure of ActClass domain should be reflected in the superstructure of the ActCode domain and then individual codes or externally referenced vocabularies subordinated under these domains that reflect the ActClass structure. Act.classCode and Act.code are not modifiers of each other but the Act.code concept should really imply the Act.classCode concept. For a negative example, it is not appropriate to use an Act.code \"potassium\" together with and Act.classCode for \"laboratory observation\" to somehow mean \"potassium laboratory observation\" and then use the same Act.code for \"potassium\" together with Act.classCode for \"medication\" to mean \"substitution of potassium\". This mutually modifying use of Act.code and Act.classCode is not permitted.",
     "systems" : ["http://terminology.hl7.org/CodeSystem/v3-ActCode"],
     "uses" : {
     },
@@ -919,11 +748,11 @@
   },
   {
     "url" : "http://terminology.hl7.org/ValueSet/v3-PersonalRelationshipRoleType",
-    "version" : "2014-03-26",
+    "version" : "3.0.0",
     "status" : "active",
-    "name" : "v3.PersonalRelationshipRoleType",
-    "title" : "V3 Value SetPersonalRelationshipRoleType",
-    "description" : " Types of personal relationships between two living subjects.  Example:\r\nParent, sibling, unrelated friend, neighbor",
+    "name" : "PersonalRelationshipRoleType",
+    "title" : "PersonalRelationshipRoleType",
+    "description" : "Types of personal relationships between two living subjects.\r\n\r\n*Example:*Parent, sibling, unrelated friend, neighbor",
     "systems" : ["http://terminology.hl7.org/CodeSystem/v3-RoleCode"],
     "oids" : ["2.16.840.1.113883.1.11.19563"],
     "sources" : ["2.16.840.1.113883.1.11.19563"],

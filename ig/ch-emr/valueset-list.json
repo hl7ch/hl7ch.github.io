@@ -1,7 +1,7 @@
 {
   "codeSystems" : [{
     "url" : "http://fhir.ch/ig/ch-emr/ValueSet/ch-emr-advance-directive-type-vs",
-    "version" : "1.0.0-ballot",
+    "version" : "1.0.0",
     "status" : "active",
     "name" : "ChEmrAdvanceDirectiveTypeVS",
     "title" : "Advance Directive Type",
@@ -9,8 +9,17 @@
     "systems" : ["http://loinc.org"]
   },
   {
+    "url" : "http://fhir.ch/ig/ch-emr/ValueSet/ch-emr-body-site-lateralised-vs",
+    "version" : "1.0.0",
+    "status" : "active",
+    "name" : "ChEmrBodySiteLateralisedVS",
+    "title" : "Body Site (lateralised)",
+    "description" : "SNOMED CT body structures usable as body site of an implant, where laterality is expressed by the code itself.\n\nThe value set contains all body structures (`<< 123037004 |Body structure|`) except those that have left and right sub-concepts. A body structure is excluded if it is a direct parent of a concept with the defining attribute `272741003 |Laterality|` = `7771000 |Left|` or `24028007 |Right|` and is not lateralised itself.\n\nThe value set therefore contains:\n\n* lateralised body structures, e.g. `287679003 |Left hip region structure|` and `287579007 |Right hip region structure|`, and\n* body structures without left and right sub-concepts, e.g. `80891009 |Heart structure|`.\n\nIt excludes the unlateralised parent of left and right sub-concepts, e.g. `29836001 |Hip region structure|`. Whether a body structure is excluded depends only on whether SNOMED CT has left and right sub-concepts for it, not on whether the structure itself is paired. Structures that are not paired but have a left and a right half in SNOMED CT are therefore excluded as well, e.g. `12921003 |Pelvic region|` (with `1204373005 |Structure of left half of pelvis|` and `1204374004 |Structure of right half of pelvis|`) and `661005 |Jaw region structure|` (with `1285408007 |Left jaw region structure|` and `1285409004 |Right jaw region structure|`).\n\nAs the binding in the CH EMR DeviceUseStatement is extensible, an excluded concept can still be used where the implant is not on one side or the side of the implant is not known.\n\nECL of the excluded concepts: `(>! (<< 123037004 : 272741003 = (7771000 OR 24028007))) MINUS (<< 123037004 : 272741003 = (7771000 OR 24028007))`.",
+    "systems" : ["http://snomed.info/sct"]
+  },
+  {
     "url" : "http://fhir.ch/ig/ch-emr/ValueSet/ch-emr-clinical-document-types-vs",
-    "version" : "1.0.0-ballot",
+    "version" : "1.0.0",
     "status" : "active",
     "name" : "ChEmrClinicalDocumentTypesVS",
     "title" : "Clinical Document Types",
@@ -19,16 +28,16 @@
   },
   {
     "url" : "http://fhir.ch/ig/ch-emr/ValueSet/ch-emr-cognitive-disability-types-vs",
-    "version" : "1.0.0-ballot",
+    "version" : "1.0.0",
     "status" : "active",
     "name" : "ChEmrCognitiveDisabilityTypesVS",
     "title" : "Cognitive disability types",
-    "description" : "Value set for the types of cognitive disabilities based on SNOMED CT.",
+    "description" : "Value set of SNOMED CT codes for cognitive disabilities, based on the eNotfallpass concept (eHealth Suisse, Konzept eNotfallpass, section 3.4.9 'Kognitive Beeinträchtigung'). It lists explicit codes, without descendants, for impaired cognition, intellectual functioning disability, intellectual disability, dementia, autism spectrum disorder, schizophrenia, anxiety disorder and senility. It is not bound to any profile element. It is provided as implementer help: when a Condition in the Functional Status section of the Emergency Record has a code in this value set, the disability can be classified as cognitive and rendered accordingly for users.",
     "systems" : ["http://snomed.info/sct"]
   },
   {
     "url" : "http://fhir.ch/ig/ch-emr/ValueSet/ch-emr-implant-type-vs",
-    "version" : "1.0.0-ballot",
+    "version" : "1.0.0",
     "status" : "active",
     "name" : "ChEmrImplantTypeVS",
     "title" : "Implant Type",
@@ -37,38 +46,38 @@
   },
   {
     "url" : "http://fhir.ch/ig/ch-emr/ValueSet/ch-emr-mri-safety-status-vs",
-    "version" : "1.0.0-ballot",
+    "version" : "1.0.0",
     "status" : "active",
     "name" : "ChEmrMriSafetyStatusVS",
     "title" : "CH EMR MRI Safety Status",
-    "description" : "Permitted values for the MRI safety status property of a device, per ASTM F2503: MR Safe, MR Conditional, MR Unsafe.",
-    "systems" : ["http://fhir.ch/ig/ch-emr/CodeSystem/ch-emr-mri-safety-status-cs"]
+    "description" : "Permitted values for the MRI safety status of a device: the children of NCIt `C106044 |Magnetic Resonance Imaging Safety Labeling Information|`, i.e. the ASTM F2503 terms MR Safe, MR Conditional and MR Unsafe, and `C223361 |Safety in MRI Not Evaluated|` (FDA) for devices that have not been evaluated for safety in the MR environment. Codes from NCI Thesaurus (NCIt).",
+    "systems" : ["http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl"]
   },
   {
     "url" : "http://fhir.ch/ig/ch-emr/ValueSet/ch-emr-physical-disability-types-vs",
-    "version" : "1.0.0-ballot",
+    "version" : "1.0.0",
     "status" : "active",
     "name" : "ChEmrPhysicalDisabilityTypesVS",
     "title" : "Physical disability types",
-    "description" : "Value sets for the types of disabilities",
+    "description" : "Value set of SNOMED CT codes for physical disabilities, as defined in the eNotfallpass concept (eHealth Suisse, Konzept eNotfallpass, section 3.4.14 'Physische Beeinträchtigung'): Sehbehinderung 397540003 |Visual impairment|, Hörbehinderung 15188001 |Hearing loss|, Gehbehinderung 228158008 |Walking disability|, Cerebralparese 128188000 |Cerebral palsy| and Neuromuskuläre Erkrankung 257277002 |Myoneural disorder|. The concept deliberately combines sensory impairments, a functional limitation and diagnoses; descendants are not included. It is not bound to any profile element. It is provided as implementer help: when a Condition in the Functional Status section of the Emergency Record has a code in this value set, the disability can be classified as physical and rendered accordingly for users.",
     "systems" : ["http://snomed.info/sct"]
   },
   {
     "url" : "http://fhir.ch/ig/ch-emr/ValueSet/ch-emr-resuscitation-status-vs",
-    "version" : "1.0.0-ballot",
+    "version" : "1.0.0",
     "status" : "active",
     "name" : "ChEmrResuscitationStatusVS",
     "title" : "Resuscitation status",
-    "description" : "Coded resuscitation status values based on SNOMED CT, including all descendants of 304251008 (Resuscitation status).",
+    "description" : "Coded resuscitation status values based on SNOMED CT, including all descendants of 365870005 (Finding of resuscitation status).",
     "systems" : ["http://snomed.info/sct"]
   },
   {
     "url" : "http://fhir.ch/ig/ch-emr/ValueSet/ch-emr-risk-to-healthcare-personnel-vs",
-    "version" : "1.0.0-ballot",
+    "version" : "1.0.0",
     "status" : "active",
     "name" : "ChEmrRiskToHealthcarePersonnelVS",
     "title" : "Risk to Healthcare Personnel",
-    "description" : "SNOMED CT concepts that may indicate a risk to healthcare personnel emanating from the patient.\nIncludes selected children of the Infectious disease hierarchy whose descendants are person-to-person transmissible — viral, bacterial, sexually transmitted, respiratory, healthcare-associated and parasitic disease — plus an aggressive behavior finding.\nBranches that do not pose a meaningful staff-transmission risk (anatomical-location infections, post-procedural / device-associated infections, sepsis variants, congenital and perinatal infections, plant / Microspora / Oomycota / fish infections, and the like) are excluded.",
+    "description" : "SNOMED CT concepts that indicate a risk to healthcare personnel emanating from the patient.\nThe value set contains the risks to healthcare personnel defined in the eNotfallpass concept (eHealth Suisse, Konzept eNotfallpass, section 3.4.15 'Risikofaktoren für Gesundheitsfachpersonen'), each with its descendants: Hepatitis B, Hepatitis C, HIV and multi-resistant bacteria.\nThe binding to Flag.code is extensible: other codes may be used where these concepts do not fit, for example a carrier state such as 432415000 |Carrier of methicillin resistant Staphylococcus aureus|.",
     "systems" : ["http://snomed.info/sct"]
   }]
 }

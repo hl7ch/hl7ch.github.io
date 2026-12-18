@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<ValueSet xmlns="http://hl7.org/fhir">
+  <id value="ch-emr-body-site-lateralised-vs"/>
+  <language value="en"/>
+  <text>
+    <status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml"><p class="res-header-id"><b>Generated Narrative: ValueSet ch-emr-body-site-lateralised-vs</b></p><a name="ch-emr-body-site-lateralised-vs"> </a><a name="hcch-emr-body-site-lateralised-vs"> </a><p>This value set includes codes based on the following rules:</p><ul><li>Include codes from<a href="http://www.snomed.org/"><code>http://snomed.info/sct</code></a><span title="Version is not explicitly stated. No matching Code System found"> version Not Stated (use latest from terminology server)</span> where concept  is-a 123037004 (Body structure)</li></ul><p>This value set excludes codes based on the following rules:</p><ul><li>Exclude codes from<a href="http://www.snomed.org/"><code>http://snomed.info/sct</code></a><span title="Version is not explicitly stated. No matching Code System found"> version Not Stated (use latest from terminology server)</span> where constraint  = (&gt;! (&lt;&lt; 123037004 |Body structure| : 272741003 |Laterality| = (7771000 |Left| OR 24028007 |Right|))) MINUS (&lt;&lt; 123037004 |Body structure| : 272741003 |Laterality| = (7771000 |Left| OR 24028007 |Right|))</li></ul></div>
+  </text>
+  <url value="http://fhir.ch/ig/ch-emr/ValueSet/ch-emr-body-site-lateralised-vs"/>
+  <version value="1.0.0"/>
+  <name value="ChEmrBodySiteLateralisedVS"/>
+  <title value="Body Site (lateralised)"/>
+  <status value="active"/>
+  <experimental value="false"/>
+  <date value="2026-10-12"/>
+  <publisher value="HL7 Switzerland"/>
+  <contact>
+    <name value="HL7 Switzerland"/>
+    <telecom>
+      <system value="url"/>
+      <value value="https://www.hl7.ch/"/>
+    </telecom>
+  </contact>
+  <description value="SNOMED CT body structures usable as body site of an implant, where laterality is expressed by the code itself.&#xA;&#xA;The value set contains all body structures (`&lt;&lt; 123037004 |Body structure|`) except those that have left and right sub-concepts. A body structure is excluded if it is a direct parent of a concept with the defining attribute `272741003 |Laterality|` = `7771000 |Left|` or `24028007 |Right|` and is not lateralised itself.&#xA;&#xA;The value set therefore contains:&#xA;&#xA;* lateralised body structures, e.g. `287679003 |Left hip region structure|` and `287579007 |Right hip region structure|`, and&#xA;* body structures without left and right sub-concepts, e.g. `80891009 |Heart structure|`.&#xA;&#xA;It excludes the unlateralised parent of left and right sub-concepts, e.g. `29836001 |Hip region structure|`. Whether a body structure is excluded depends only on whether SNOMED CT has left and right sub-concepts for it, not on whether the structure itself is paired. Structures that are not paired but have a left and a right half in SNOMED CT are therefore excluded as well, e.g. `12921003 |Pelvic region|` (with `1204373005 |Structure of left half of pelvis|` and `1204374004 |Structure of right half of pelvis|`) and `661005 |Jaw region structure|` (with `1285408007 |Left jaw region structure|` and `1285409004 |Right jaw region structure|`).&#xA;&#xA;As the binding in the CH EMR DeviceUseStatement is extensible, an excluded concept can still be used where the implant is not on one side or the side of the implant is not known.&#xA;&#xA;ECL of the excluded concepts: `(&gt;! (&lt;&lt; 123037004 : 272741003 = (7771000 OR 24028007))) MINUS (&lt;&lt; 123037004 : 272741003 = (7771000 OR 24028007))`."/>
+  <jurisdiction>
+    <coding>
+      <system value="urn:iso:std:iso:3166"/>
+      <code value="CHE"/>
+    </coding>
+  </jurisdiction>
+  <copyright value="CC0-1.0"/>
+  <compose>
+    <include>
+      <system value="http://snomed.info/sct"/>
+      <filter>
+        <property value="concept"/>
+        <op value="is-a"/>
+        <value value="123037004"/>
+      </filter>
+    </include>
+    <exclude>
+      <system value="http://snomed.info/sct"/>
+      <filter>
+        <property value="constraint"/>
+        <op value="="/>
+        <value value="(&gt;! (&lt;&lt; 123037004 |Body structure| : 272741003 |Laterality| = (7771000 |Left| OR 24028007 |Right|))) MINUS (&lt;&lt; 123037004 |Body structure| : 272741003 |Laterality| = (7771000 |Left| OR 24028007 |Right|))"/>
+      </filter>
+    </exclude>
+  </compose>
+</ValueSet>

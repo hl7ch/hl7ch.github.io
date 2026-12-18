@@ -7,19 +7,19 @@ function Redirect($url)
 
 $accept = $_SERVER['HTTP_ACCEPT'];
 if (strpos($accept, 'application/json+fhir') !== false)
-  Redirect('http://fhir.ch/ig/ch-emr/1.0.0-ballot/Bundle-UC3-Bundle-emr-LaraKeller.json2');
+  Redirect('https://fhir.ch/ig/ch-emr/1.0.0/Bundle-UC3-Bundle-emr-LaraKeller.json2');
 elseif (strpos($accept, 'application/fhir+json') !== false)
-  Redirect('http://fhir.ch/ig/ch-emr/1.0.0-ballot/Bundle-UC3-Bundle-emr-LaraKeller.json1');
+  Redirect('https://fhir.ch/ig/ch-emr/1.0.0/Bundle-UC3-Bundle-emr-LaraKeller.json1');
 elseif (strpos($accept, 'json') !== false)
-  Redirect('http://fhir.ch/ig/ch-emr/1.0.0-ballot/Bundle-UC3-Bundle-emr-LaraKeller.json');
+  Redirect('https://fhir.ch/ig/ch-emr/1.0.0/Bundle-UC3-Bundle-emr-LaraKeller.json');
 elseif (strpos($accept, 'application/xml+fhir') !== false)
-  Redirect('http://fhir.ch/ig/ch-emr/1.0.0-ballot/Bundle-UC3-Bundle-emr-LaraKeller.xml2');
+  Redirect('https://fhir.ch/ig/ch-emr/1.0.0/Bundle-UC3-Bundle-emr-LaraKeller.xml2');
 elseif (strpos($accept, 'application/fhir+xml') !== false)
-  Redirect('http://fhir.ch/ig/ch-emr/1.0.0-ballot/Bundle-UC3-Bundle-emr-LaraKeller.xml1');
+  Redirect('https://fhir.ch/ig/ch-emr/1.0.0/Bundle-UC3-Bundle-emr-LaraKeller.xml1');
 elseif (strpos($accept, 'html') !== false)
-  Redirect('http://fhir.ch/ig/ch-emr/1.0.0-ballot/Bundle-UC3-Bundle-emr-LaraKeller.html');
+  Redirect('https://fhir.ch/ig/ch-emr/1.0.0/Bundle-UC3-Bundle-emr-LaraKeller.html');
 else 
-  Redirect('http://fhir.ch/ig/ch-emr/1.0.0-ballot/Bundle-UC3-Bundle-emr-LaraKeller.xml');
+  Redirect('https://fhir.ch/ig/ch-emr/1.0.0/Bundle-UC3-Bundle-emr-LaraKeller.xml');
 ?>
     
 You should not be seeing this page. If you do, PHP has failed badly.

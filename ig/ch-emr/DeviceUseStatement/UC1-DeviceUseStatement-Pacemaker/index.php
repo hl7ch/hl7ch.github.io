@@ -7,19 +7,19 @@ function Redirect($url)
 
 $accept = $_SERVER['HTTP_ACCEPT'];
 if (strpos($accept, 'application/json+fhir') !== false)
-  Redirect('http://fhir.ch/ig/ch-emr/1.0.0-ballot/DeviceUseStatement-UC1-DeviceUseStatement-Pacemaker.json2');
+  Redirect('https://fhir.ch/ig/ch-emr/1.0.0/DeviceUseStatement-UC1-DeviceUseStatement-Pacemaker.json2');
 elseif (strpos($accept, 'application/fhir+json') !== false)
-  Redirect('http://fhir.ch/ig/ch-emr/1.0.0-ballot/DeviceUseStatement-UC1-DeviceUseStatement-Pacemaker.json1');
+  Redirect('https://fhir.ch/ig/ch-emr/1.0.0/DeviceUseStatement-UC1-DeviceUseStatement-Pacemaker.json1');
 elseif (strpos($accept, 'json') !== false)
-  Redirect('http://fhir.ch/ig/ch-emr/1.0.0-ballot/DeviceUseStatement-UC1-DeviceUseStatement-Pacemaker.json');
+  Redirect('https://fhir.ch/ig/ch-emr/1.0.0/DeviceUseStatement-UC1-DeviceUseStatement-Pacemaker.json');
 elseif (strpos($accept, 'application/xml+fhir') !== false)
-  Redirect('http://fhir.ch/ig/ch-emr/1.0.0-ballot/DeviceUseStatement-UC1-DeviceUseStatement-Pacemaker.xml2');
+  Redirect('https://fhir.ch/ig/ch-emr/1.0.0/DeviceUseStatement-UC1-DeviceUseStatement-Pacemaker.xml2');
 elseif (strpos($accept, 'application/fhir+xml') !== false)
-  Redirect('http://fhir.ch/ig/ch-emr/1.0.0-ballot/DeviceUseStatement-UC1-DeviceUseStatement-Pacemaker.xml1');
+  Redirect('https://fhir.ch/ig/ch-emr/1.0.0/DeviceUseStatement-UC1-DeviceUseStatement-Pacemaker.xml1');
 elseif (strpos($accept, 'html') !== false)
-  Redirect('http://fhir.ch/ig/ch-emr/1.0.0-ballot/DeviceUseStatement-UC1-DeviceUseStatement-Pacemaker.html');
+  Redirect('https://fhir.ch/ig/ch-emr/1.0.0/DeviceUseStatement-UC1-DeviceUseStatement-Pacemaker.html');
 else 
-  Redirect('http://fhir.ch/ig/ch-emr/1.0.0-ballot/DeviceUseStatement-UC1-DeviceUseStatement-Pacemaker.xml');
+  Redirect('https://fhir.ch/ig/ch-emr/1.0.0/DeviceUseStatement-UC1-DeviceUseStatement-Pacemaker.xml');
 ?>
     
 You should not be seeing this page. If you do, PHP has failed badly.

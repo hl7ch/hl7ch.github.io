@@ -7,19 +7,19 @@ function Redirect($url)
 
 $accept = $_SERVER['HTTP_ACCEPT'];
 if (strpos($accept, 'application/json+fhir') !== false)
-  Redirect('http://fhir.ch/ig/ch-emr/1.0.0-ballot/Organization-EX-Organization-GynPraxis.json2');
+  Redirect('https://fhir.ch/ig/ch-emr/1.0.0/Organization-EX-Organization-GynPraxis.json2');
 elseif (strpos($accept, 'application/fhir+json') !== false)
-  Redirect('http://fhir.ch/ig/ch-emr/1.0.0-ballot/Organization-EX-Organization-GynPraxis.json1');
+  Redirect('https://fhir.ch/ig/ch-emr/1.0.0/Organization-EX-Organization-GynPraxis.json1');
 elseif (strpos($accept, 'json') !== false)
-  Redirect('http://fhir.ch/ig/ch-emr/1.0.0-ballot/Organization-EX-Organization-GynPraxis.json');
+  Redirect('https://fhir.ch/ig/ch-emr/1.0.0/Organization-EX-Organization-GynPraxis.json');
 elseif (strpos($accept, 'application/xml+fhir') !== false)
-  Redirect('http://fhir.ch/ig/ch-emr/1.0.0-ballot/Organization-EX-Organization-GynPraxis.xml2');
+  Redirect('https://fhir.ch/ig/ch-emr/1.0.0/Organization-EX-Organization-GynPraxis.xml2');
 elseif (strpos($accept, 'application/fhir+xml') !== false)
-  Redirect('http://fhir.ch/ig/ch-emr/1.0.0-ballot/Organization-EX-Organization-GynPraxis.xml1');
+  Redirect('https://fhir.ch/ig/ch-emr/1.0.0/Organization-EX-Organization-GynPraxis.xml1');
 elseif (strpos($accept, 'html') !== false)
-  Redirect('http://fhir.ch/ig/ch-emr/1.0.0-ballot/Organization-EX-Organization-GynPraxis.html');
+  Redirect('https://fhir.ch/ig/ch-emr/1.0.0/Organization-EX-Organization-GynPraxis.html');
 else 
-  Redirect('http://fhir.ch/ig/ch-emr/1.0.0-ballot/Organization-EX-Organization-GynPraxis.xml');
+  Redirect('https://fhir.ch/ig/ch-emr/1.0.0/Organization-EX-Organization-GynPraxis.xml');
 ?>
     
 You should not be seeing this page. If you do, PHP has failed badly.

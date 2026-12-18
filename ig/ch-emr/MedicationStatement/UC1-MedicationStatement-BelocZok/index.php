@@ -7,19 +7,19 @@ function Redirect($url)
 
 $accept = $_SERVER['HTTP_ACCEPT'];
 if (strpos($accept, 'application/json+fhir') !== false)
-  Redirect('http://fhir.ch/ig/ch-emr/1.0.0-ballot/MedicationStatement-UC1-MedicationStatement-BelocZok.json2');
+  Redirect('https://fhir.ch/ig/ch-emr/1.0.0/MedicationStatement-UC1-MedicationStatement-BelocZok.json2');
 elseif (strpos($accept, 'application/fhir+json') !== false)
-  Redirect('http://fhir.ch/ig/ch-emr/1.0.0-ballot/MedicationStatement-UC1-MedicationStatement-BelocZok.json1');
+  Redirect('https://fhir.ch/ig/ch-emr/1.0.0/MedicationStatement-UC1-MedicationStatement-BelocZok.json1');
 elseif (strpos($accept, 'json') !== false)
-  Redirect('http://fhir.ch/ig/ch-emr/1.0.0-ballot/MedicationStatement-UC1-MedicationStatement-BelocZok.json');
+  Redirect('https://fhir.ch/ig/ch-emr/1.0.0/MedicationStatement-UC1-MedicationStatement-BelocZok.json');
 elseif (strpos($accept, 'application/xml+fhir') !== false)
-  Redirect('http://fhir.ch/ig/ch-emr/1.0.0-ballot/MedicationStatement-UC1-MedicationStatement-BelocZok.xml2');
+  Redirect('https://fhir.ch/ig/ch-emr/1.0.0/MedicationStatement-UC1-MedicationStatement-BelocZok.xml2');
 elseif (strpos($accept, 'application/fhir+xml') !== false)
-  Redirect('http://fhir.ch/ig/ch-emr/1.0.0-ballot/MedicationStatement-UC1-MedicationStatement-BelocZok.xml1');
+  Redirect('https://fhir.ch/ig/ch-emr/1.0.0/MedicationStatement-UC1-MedicationStatement-BelocZok.xml1');
 elseif (strpos($accept, 'html') !== false)
-  Redirect('http://fhir.ch/ig/ch-emr/1.0.0-ballot/MedicationStatement-UC1-MedicationStatement-BelocZok.html');
+  Redirect('https://fhir.ch/ig/ch-emr/1.0.0/MedicationStatement-UC1-MedicationStatement-BelocZok.html');
 else 
-  Redirect('http://fhir.ch/ig/ch-emr/1.0.0-ballot/MedicationStatement-UC1-MedicationStatement-BelocZok.xml');
+  Redirect('https://fhir.ch/ig/ch-emr/1.0.0/MedicationStatement-UC1-MedicationStatement-BelocZok.xml');
 ?>
     
 You should not be seeing this page. If you do, PHP has failed badly.
