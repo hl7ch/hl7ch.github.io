@@ -12,7 +12,7 @@
 //
 // Loaded as a module (<script type="module">): strict mode, deferred, and its own scope.
 
-const RELATIVE_PAGE = /^[A-Za-z0-9._~-]+(?:\/[A-Za-z0-9._~-]+)*(?:#[A-Za-z0-9._~-]*)?$/;
+const RELATIVE_PAGE = /^[A-Za-z0-9._~-]+(?:\/[A-Za-z0-9._~-]+)*\/?(?:#[A-Za-z0-9._~-]*)?$/;
 const FHIR_CH_URL = /^https:\/\/(www\.)?fhir\.ch\/[^\s<>()]*$/;
 const VERSION = /^[0-9A-Za-z][0-9A-Za-z.+-]{0,39}$/;
 const GITHUB_SOURCE = /^https:\/\/github\.com\/([A-Za-z0-9-]+\/[A-Za-z0-9._-]+?)(?:\.git)?\/?$/;
