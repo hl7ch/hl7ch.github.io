@@ -1,0 +1,56 @@
+@prefix fhir: <http://hl7.org/fhir/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sct: <http://snomed.info/id/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# - resource -------------------------------------------------------------------
+
+<http://fhir.ch/ig/ch-lab-report/Specimen/Urin> a fhir:Specimen ;
+  fhir:nodeRole fhir:treeRoot ;
+  fhir:Resource.id [ fhir:value "Urin"] ;
+  fhir:Resource.meta [
+     fhir:Meta.profile [
+       fhir:value "http://hl7.eu/fhir/laboratory/StructureDefinition/Specimen-eu-lab" ;
+       fhir:index -1 ;
+       fhir:link <http://hl7.eu/fhir/laboratory/StructureDefinition/Specimen-eu-lab>
+     ]
+  ] ;
+  fhir:Resource.language [ fhir:value "en"] ;
+  fhir:DomainResource.text [
+     fhir:Narrative.status [ fhir:value "generated" ] ;
+     fhir:Narrative.div "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>Generated Narrative: Specimen Urin</b></p><a name=\"Urin\"> </a><a name=\"hcUrin\"> </a><div style=\"display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%\"><p style=\"margin-bottom: 0px\"/><p style=\"margin-bottom: 0px\">Profile: <a href=\"http://hl7.eu/fhir/laboratory/0.1.1/StructureDefinition-Specimen-eu-lab.html\">Specimen: Laboratory</a></p></div><p><b>type</b>: <span title=\"Codes:{http://snomed.info/sct 122575003}\">Urine specimen (specimen)</span></p><p><b>subject</b>: <a href=\"Bundle-LabResultReport-4-sepsis.html#urn-uuid-14fbf29b-5dac-483e-b543-15031f12344b\">Katarina Keller</a></p><h3>Containers</h3><table class=\"grid\"><tr><td style=\"display: none\">-</td><td><b>Type</b></td></tr><tr><td style=\"display: none\">*</td><td><span title=\"Codes:{http://snomed.info/sct 706054001}\">Urine specimen container (physical object)</span></td></tr></table></div>"
+  ] ;
+  fhir:Specimen.type [
+     fhir:CodeableConcept.coding [
+       fhir:index -1 ;
+       a sct:122575003 ;
+       fhir:Coding.system [ fhir:value "http://snomed.info/sct" ] ;
+       fhir:Coding.code [ fhir:value "122575003" ] ;
+       fhir:Coding.display [ fhir:value "Urine specimen (specimen)" ]
+     ]
+  ] ;
+  fhir:Specimen.subject [
+     fhir:Reference.reference [ fhir:value "urn:uuid:14fbf29b-5dac-483e-b543-15031f12344b" ] ;
+     fhir:Reference.display [ fhir:value "Katarina Keller" ]
+  ] ;
+  fhir:Specimen.container [
+     fhir:index -1 ;
+     fhir:Specimen.container.type [
+       fhir:CodeableConcept.coding [
+         fhir:index -1 ;
+         a sct:706054001 ;
+         fhir:Coding.system [ fhir:value "http://snomed.info/sct" ] ;
+         fhir:Coding.code [ fhir:value "706054001" ] ;
+         fhir:Coding.display [ fhir:value "Urine specimen container (physical object)" ]
+       ]
+     ]
+  ] .
+
+# - ontology header ------------------------------------------------------------
+
+<http://fhir.ch/ig/ch-lab-report/Specimen/Urin.ttl> a owl:Ontology ;
+  owl:imports fhir:fhir.ttl .
+
+# -------------------------------------------------------------------------------------
+

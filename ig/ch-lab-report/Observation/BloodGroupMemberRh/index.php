@@ -7,19 +7,19 @@ function Redirect($url)
 
 $accept = $_SERVER['HTTP_ACCEPT'];
 if (strpos($accept, 'application/json+fhir') !== false)
-  Redirect('http://fhir.ch/ig/ch-lab-report/2.0.0/Observation-BloodGroupMemberRh.json2');
+  Redirect('https://fhir.ch/ig/ch-lab-report/2.0.1/Observation-BloodGroupMemberRh.json2');
 elseif (strpos($accept, 'application/fhir+json') !== false)
-  Redirect('http://fhir.ch/ig/ch-lab-report/2.0.0/Observation-BloodGroupMemberRh.json1');
+  Redirect('https://fhir.ch/ig/ch-lab-report/2.0.1/Observation-BloodGroupMemberRh.json1');
 elseif (strpos($accept, 'json') !== false)
-  Redirect('http://fhir.ch/ig/ch-lab-report/2.0.0/Observation-BloodGroupMemberRh.json');
+  Redirect('https://fhir.ch/ig/ch-lab-report/2.0.1/Observation-BloodGroupMemberRh.json');
 elseif (strpos($accept, 'application/xml+fhir') !== false)
-  Redirect('http://fhir.ch/ig/ch-lab-report/2.0.0/Observation-BloodGroupMemberRh.xml2');
+  Redirect('https://fhir.ch/ig/ch-lab-report/2.0.1/Observation-BloodGroupMemberRh.xml2');
 elseif (strpos($accept, 'application/fhir+xml') !== false)
-  Redirect('http://fhir.ch/ig/ch-lab-report/2.0.0/Observation-BloodGroupMemberRh.xml1');
+  Redirect('https://fhir.ch/ig/ch-lab-report/2.0.1/Observation-BloodGroupMemberRh.xml1');
 elseif (strpos($accept, 'html') !== false)
-  Redirect('http://fhir.ch/ig/ch-lab-report/2.0.0/Observation-BloodGroupMemberRh.html');
+  Redirect('https://fhir.ch/ig/ch-lab-report/2.0.1/Observation-BloodGroupMemberRh.html');
 else 
-  Redirect('http://fhir.ch/ig/ch-lab-report/2.0.0/Observation-BloodGroupMemberRh.xml');
+  Redirect('https://fhir.ch/ig/ch-lab-report/2.0.1/Observation-BloodGroupMemberRh.xml');
 ?>
     
 You should not be seeing this page. If you do, PHP has failed badly.

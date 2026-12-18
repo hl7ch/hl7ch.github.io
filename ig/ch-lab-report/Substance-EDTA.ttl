@@ -1,6 +1,5 @@
 @prefix fhir: <http://hl7.org/fhir/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
-@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix sct: <http://snomed.info/id/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
@@ -9,44 +8,45 @@
 
 <http://fhir.ch/ig/ch-lab-report/Substance/EDTA> a fhir:Substance ;
   fhir:nodeRole fhir:treeRoot ;
-  fhir:id [ fhir:v "EDTA"] ; # 
-  fhir:meta [
-     fhir:profile ( [
-       fhir:v "http://fhir.ch/ig/ch-lab-report/StructureDefinition/ch-lab-specimen-additive-substance"^^xsd:anyURI ;
-       fhir:l <http://fhir.ch/ig/ch-lab-report/StructureDefinition/ch-lab-specimen-additive-substance>
-     ] )
-  ] ; # 
-  fhir:text [
-     fhir:status [ fhir:v "generated" ] ;
-     fhir:div [ fhir:v "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>Generated Narrative: Substance EDTA</b></p><a name=\"EDTA\"> </a><a name=\"hcEDTA\"> </a><div style=\"display: inline-block; background-color: #d9e0e7; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%\"><p style=\"margin-bottom: 0px\"/><p style=\"margin-bottom: 0px\">Profile: <a href=\"StructureDefinition-ch-lab-specimen-additive-substance.html\">CH LAB-Report Additive Substance</a></p></div><p><b>identifier</b>: <code>http://example.org/pipette/identifiers/substances</code>/1234333</p><p><b>category</b>: <span title=\"Codes:{http://terminology.hl7.org/CodeSystem/substance-category chemical}\">Chemical</span></p><p><b>code</b>: <span title=\"Codes:{http://snomed.info/sct 1256100007}\">Edetate dipotassium</span></p></div>"^^rdf:XMLLiteral ]
-  ] ; # 
-  fhir:identifier ( [
-     fhir:system [
-       fhir:v "http://example.org/pipette/identifiers/substances"^^xsd:anyURI ;
-       fhir:l <http://example.org/pipette/identifiers/substances>
-     ] ;
-     fhir:value [ fhir:v "1234333" ]
-  ] ) ; # 
-  fhir:category ( [
-     fhir:coding ( [
-       fhir:system [
-         fhir:v "http://terminology.hl7.org/CodeSystem/substance-category"^^xsd:anyURI ;
-         fhir:l <http://terminology.hl7.org/CodeSystem/substance-category>
-       ] ;
-       fhir:code [ fhir:v "chemical" ] ;
-       fhir:display [ fhir:v "Chemical" ]
-     ] )
-  ] ) ; # 
-  fhir:code [
-     fhir:coding ( [
+  fhir:Resource.id [ fhir:value "EDTA"] ;
+  fhir:Resource.meta [
+     fhir:Meta.profile [
+       fhir:value "http://fhir.ch/ig/ch-lab-report/StructureDefinition/ch-lab-specimen-additive-substance" ;
+       fhir:index 0 ;
+       fhir:link <http://fhir.ch/ig/ch-lab-report/StructureDefinition/ch-lab-specimen-additive-substance>
+     ]
+  ] ;
+  fhir:DomainResource.text [
+     fhir:Narrative.status [ fhir:value "generated" ] ;
+     fhir:Narrative.div "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>Generated Narrative: Substance EDTA</b></p><a name=\"EDTA\"> </a><a name=\"hcEDTA\"> </a><div style=\"display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%\"><p style=\"margin-bottom: 0px\"/><p style=\"margin-bottom: 0px\">Profile: <a href=\"StructureDefinition-ch-lab-specimen-additive-substance.html\">CH LAB-Report Additive Substance</a></p></div><p><b>identifier</b>: <code>http://example.org/pipette/identifiers/substances</code>/1234333</p><p><b>category</b>: <span title=\"Codes:{http://terminology.hl7.org/CodeSystem/substance-category chemical}\">Chemical</span></p><p><b>code</b>: <span title=\"Codes:{http://snomed.info/sct 1256100007}\">Edetate dipotassium</span></p></div>"
+  ] ;
+  fhir:Substance.identifier [
+     fhir:index 0 ;
+     fhir:Identifier.system [ fhir:value "http://example.org/pipette/identifiers/substances" ] ;
+     fhir:Identifier.value [ fhir:value "1234333" ]
+  ] ;
+  fhir:Substance.category [
+     fhir:index 0 ;
+     fhir:CodeableConcept.coding [
+       fhir:index 0 ;
+       fhir:Coding.system [ fhir:value "http://terminology.hl7.org/CodeSystem/substance-category" ] ;
+       fhir:Coding.code [ fhir:value "chemical" ] ;
+       fhir:Coding.display [ fhir:value "Chemical" ]
+     ]
+  ] ;
+  fhir:Substance.code [
+     fhir:CodeableConcept.coding [
+       fhir:index 0 ;
        a sct:1256100007 ;
-       fhir:system [
-         fhir:v "http://snomed.info/sct"^^xsd:anyURI ;
-         fhir:l <http://snomed.info/sct>
-       ] ;
-       fhir:code [ fhir:v "1256100007" ]
-     ] )
-  ] . # 
+       fhir:Coding.system [ fhir:value "http://snomed.info/sct" ] ;
+       fhir:Coding.code [ fhir:value "1256100007" ]
+     ]
+  ] .
+
+# - ontology header ------------------------------------------------------------
+
+<http://fhir.ch/ig/ch-lab-report/Substance/EDTA.ttl> a owl:Ontology ;
+  owl:imports fhir:fhir.ttl .
 
 # -------------------------------------------------------------------------------------
 
