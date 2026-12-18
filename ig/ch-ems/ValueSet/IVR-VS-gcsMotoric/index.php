@@ -7,19 +7,19 @@ function Redirect($url)
 
 $accept = $_SERVER['HTTP_ACCEPT'];
 if (strpos($accept, 'application/json+fhir') !== false)
-  Redirect('https://fhir.ch/ig/ch-ems/2.0.0/ValueSet-IVR-VS-gcsMotoric.json2');
+  Redirect('http://fhir.ch/ig/ch-ems/2.0.0-ballot/ValueSet-IVR-VS-gcsMotoric.json2');
 elseif (strpos($accept, 'application/fhir+json') !== false)
-  Redirect('https://fhir.ch/ig/ch-ems/2.0.0/ValueSet-IVR-VS-gcsMotoric.json1');
+  Redirect('http://fhir.ch/ig/ch-ems/2.0.0-ballot/ValueSet-IVR-VS-gcsMotoric.json1');
 elseif (strpos($accept, 'json') !== false)
-  Redirect('https://fhir.ch/ig/ch-ems/2.0.0/ValueSet-IVR-VS-gcsMotoric.json');
+  Redirect('http://fhir.ch/ig/ch-ems/2.0.0-ballot/ValueSet-IVR-VS-gcsMotoric.json');
 elseif (strpos($accept, 'application/xml+fhir') !== false)
-  Redirect('https://fhir.ch/ig/ch-ems/2.0.0/ValueSet-IVR-VS-gcsMotoric.xml2');
+  Redirect('http://fhir.ch/ig/ch-ems/2.0.0-ballot/ValueSet-IVR-VS-gcsMotoric.xml2');
 elseif (strpos($accept, 'application/fhir+xml') !== false)
-  Redirect('https://fhir.ch/ig/ch-ems/2.0.0/ValueSet-IVR-VS-gcsMotoric.xml1');
+  Redirect('http://fhir.ch/ig/ch-ems/2.0.0-ballot/ValueSet-IVR-VS-gcsMotoric.xml1');
 elseif (strpos($accept, 'html') !== false)
-  Redirect('https://fhir.ch/ig/ch-ems/2.0.0/ValueSet-IVR-VS-gcsMotoric.html');
+  Redirect('http://fhir.ch/ig/ch-ems/2.0.0-ballot/ValueSet-IVR-VS-gcsMotoric.html');
 else 
-  Redirect('https://fhir.ch/ig/ch-ems/2.0.0/ValueSet-IVR-VS-gcsMotoric.xml');
+  Redirect('http://fhir.ch/ig/ch-ems/2.0.0-ballot/ValueSet-IVR-VS-gcsMotoric.xml');
 ?>
     
 You should not be seeing this page. If you do, PHP has failed badly.

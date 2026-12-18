@@ -7,19 +7,19 @@ function Redirect($url)
 
 $accept = $_SERVER['HTTP_ACCEPT'];
 if (strpos($accept, 'application/json+fhir') !== false)
-  Redirect('https://fhir.ch/ig/ch-ems/2.0.0/ConceptMap-EmsEventOfDeath2Fhir.json2');
+  Redirect('http://fhir.ch/ig/ch-ems/2.0.0-ballot/ConceptMap-EmsEventOfDeath2Fhir.json2');
 elseif (strpos($accept, 'application/fhir+json') !== false)
-  Redirect('https://fhir.ch/ig/ch-ems/2.0.0/ConceptMap-EmsEventOfDeath2Fhir.json1');
+  Redirect('http://fhir.ch/ig/ch-ems/2.0.0-ballot/ConceptMap-EmsEventOfDeath2Fhir.json1');
 elseif (strpos($accept, 'json') !== false)
-  Redirect('https://fhir.ch/ig/ch-ems/2.0.0/ConceptMap-EmsEventOfDeath2Fhir.json');
+  Redirect('http://fhir.ch/ig/ch-ems/2.0.0-ballot/ConceptMap-EmsEventOfDeath2Fhir.json');
 elseif (strpos($accept, 'application/xml+fhir') !== false)
-  Redirect('https://fhir.ch/ig/ch-ems/2.0.0/ConceptMap-EmsEventOfDeath2Fhir.xml2');
+  Redirect('http://fhir.ch/ig/ch-ems/2.0.0-ballot/ConceptMap-EmsEventOfDeath2Fhir.xml2');
 elseif (strpos($accept, 'application/fhir+xml') !== false)
-  Redirect('https://fhir.ch/ig/ch-ems/2.0.0/ConceptMap-EmsEventOfDeath2Fhir.xml1');
+  Redirect('http://fhir.ch/ig/ch-ems/2.0.0-ballot/ConceptMap-EmsEventOfDeath2Fhir.xml1');
 elseif (strpos($accept, 'html') !== false)
-  Redirect('https://fhir.ch/ig/ch-ems/2.0.0/ConceptMap-EmsEventOfDeath2Fhir.html');
+  Redirect('http://fhir.ch/ig/ch-ems/2.0.0-ballot/ConceptMap-EmsEventOfDeath2Fhir.html');
 else 
-  Redirect('https://fhir.ch/ig/ch-ems/2.0.0/ConceptMap-EmsEventOfDeath2Fhir.xml');
+  Redirect('http://fhir.ch/ig/ch-ems/2.0.0-ballot/ConceptMap-EmsEventOfDeath2Fhir.xml');
 ?>
     
 You should not be seeing this page. If you do, PHP has failed badly.
