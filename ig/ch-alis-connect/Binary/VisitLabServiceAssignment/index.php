@@ -7,19 +7,19 @@ function Redirect($url)
 
 $accept = $_SERVER['HTTP_ACCEPT'];
 if (strpos($accept, 'application/json+fhir') !== false)
-  Redirect('http://fhir.ch/ig/ch-alis-connect/1.0.0-ballot/Binary-VisitLabServiceAssignment.json2');
+  Redirect('https://fhir.ch/ig/ch-alis-connect/1.0.0/Binary-VisitLabServiceAssignment.json2');
 elseif (strpos($accept, 'application/fhir+json') !== false)
-  Redirect('http://fhir.ch/ig/ch-alis-connect/1.0.0-ballot/Binary-VisitLabServiceAssignment.json1');
+  Redirect('https://fhir.ch/ig/ch-alis-connect/1.0.0/Binary-VisitLabServiceAssignment.json1');
 elseif (strpos($accept, 'json') !== false)
-  Redirect('http://fhir.ch/ig/ch-alis-connect/1.0.0-ballot/Binary-VisitLabServiceAssignment.json');
+  Redirect('https://fhir.ch/ig/ch-alis-connect/1.0.0/Binary-VisitLabServiceAssignment.json');
 elseif (strpos($accept, 'application/xml+fhir') !== false)
-  Redirect('http://fhir.ch/ig/ch-alis-connect/1.0.0-ballot/Binary-VisitLabServiceAssignment.xml2');
+  Redirect('https://fhir.ch/ig/ch-alis-connect/1.0.0/Binary-VisitLabServiceAssignment.xml2');
 elseif (strpos($accept, 'application/fhir+xml') !== false)
-  Redirect('http://fhir.ch/ig/ch-alis-connect/1.0.0-ballot/Binary-VisitLabServiceAssignment.xml1');
+  Redirect('https://fhir.ch/ig/ch-alis-connect/1.0.0/Binary-VisitLabServiceAssignment.xml1');
 elseif (strpos($accept, 'html') !== false)
-  Redirect('http://fhir.ch/ig/ch-alis-connect/1.0.0-ballot/Binary-VisitLabServiceAssignment.html');
+  Redirect('https://fhir.ch/ig/ch-alis-connect/1.0.0/Binary-VisitLabServiceAssignment.html');
 else 
-  Redirect('http://fhir.ch/ig/ch-alis-connect/1.0.0-ballot/Binary-VisitLabServiceAssignment.xml');
+  Redirect('https://fhir.ch/ig/ch-alis-connect/1.0.0/Binary-VisitLabServiceAssignment.xml');
 ?>
     
 You should not be seeing this page. If you do, PHP has failed badly.

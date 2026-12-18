@@ -7,19 +7,19 @@ function Redirect($url)
 
 $accept = $_SERVER['HTTP_ACCEPT'];
 if (strpos($accept, 'application/json+fhir') !== false)
-  Redirect('http://fhir.ch/ig/ch-alis-connect/1.0.0-ballot/StructureDefinition-ch-alis-connect-ext-serviceitemerrorcode.json2');
+  Redirect('https://fhir.ch/ig/ch-alis-connect/1.0.0/StructureDefinition-ch-alis-connect-ext-serviceitemerrorcode.json2');
 elseif (strpos($accept, 'application/fhir+json') !== false)
-  Redirect('http://fhir.ch/ig/ch-alis-connect/1.0.0-ballot/StructureDefinition-ch-alis-connect-ext-serviceitemerrorcode.json1');
+  Redirect('https://fhir.ch/ig/ch-alis-connect/1.0.0/StructureDefinition-ch-alis-connect-ext-serviceitemerrorcode.json1');
 elseif (strpos($accept, 'json') !== false)
-  Redirect('http://fhir.ch/ig/ch-alis-connect/1.0.0-ballot/StructureDefinition-ch-alis-connect-ext-serviceitemerrorcode.json');
+  Redirect('https://fhir.ch/ig/ch-alis-connect/1.0.0/StructureDefinition-ch-alis-connect-ext-serviceitemerrorcode.json');
 elseif (strpos($accept, 'application/xml+fhir') !== false)
-  Redirect('http://fhir.ch/ig/ch-alis-connect/1.0.0-ballot/StructureDefinition-ch-alis-connect-ext-serviceitemerrorcode.xml2');
+  Redirect('https://fhir.ch/ig/ch-alis-connect/1.0.0/StructureDefinition-ch-alis-connect-ext-serviceitemerrorcode.xml2');
 elseif (strpos($accept, 'application/fhir+xml') !== false)
-  Redirect('http://fhir.ch/ig/ch-alis-connect/1.0.0-ballot/StructureDefinition-ch-alis-connect-ext-serviceitemerrorcode.xml1');
+  Redirect('https://fhir.ch/ig/ch-alis-connect/1.0.0/StructureDefinition-ch-alis-connect-ext-serviceitemerrorcode.xml1');
 elseif (strpos($accept, 'html') !== false)
-  Redirect('http://fhir.ch/ig/ch-alis-connect/1.0.0-ballot/StructureDefinition-ch-alis-connect-ext-serviceitemerrorcode.html');
+  Redirect('https://fhir.ch/ig/ch-alis-connect/1.0.0/StructureDefinition-ch-alis-connect-ext-serviceitemerrorcode.html');
 else 
-  Redirect('http://fhir.ch/ig/ch-alis-connect/1.0.0-ballot/StructureDefinition-ch-alis-connect-ext-serviceitemerrorcode.xml');
+  Redirect('https://fhir.ch/ig/ch-alis-connect/1.0.0/StructureDefinition-ch-alis-connect-ext-serviceitemerrorcode.xml');
 ?>
     
 You should not be seeing this page. If you do, PHP has failed badly.

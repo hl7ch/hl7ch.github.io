@@ -7,19 +7,19 @@ function Redirect($url)
 
 $accept = $_SERVER['HTTP_ACCEPT'];
 if (strpos($accept, 'application/json+fhir') !== false)
-  Redirect('http://fhir.ch/ig/ch-alis-connect/1.0.0-ballot/ConceptMap-Alis2FhirVisit.json2');
+  Redirect('https://fhir.ch/ig/ch-alis-connect/1.0.0/ConceptMap-Alis2FhirVisit.json2');
 elseif (strpos($accept, 'application/fhir+json') !== false)
-  Redirect('http://fhir.ch/ig/ch-alis-connect/1.0.0-ballot/ConceptMap-Alis2FhirVisit.json1');
+  Redirect('https://fhir.ch/ig/ch-alis-connect/1.0.0/ConceptMap-Alis2FhirVisit.json1');
 elseif (strpos($accept, 'json') !== false)
-  Redirect('http://fhir.ch/ig/ch-alis-connect/1.0.0-ballot/ConceptMap-Alis2FhirVisit.json');
+  Redirect('https://fhir.ch/ig/ch-alis-connect/1.0.0/ConceptMap-Alis2FhirVisit.json');
 elseif (strpos($accept, 'application/xml+fhir') !== false)
-  Redirect('http://fhir.ch/ig/ch-alis-connect/1.0.0-ballot/ConceptMap-Alis2FhirVisit.xml2');
+  Redirect('https://fhir.ch/ig/ch-alis-connect/1.0.0/ConceptMap-Alis2FhirVisit.xml2');
 elseif (strpos($accept, 'application/fhir+xml') !== false)
-  Redirect('http://fhir.ch/ig/ch-alis-connect/1.0.0-ballot/ConceptMap-Alis2FhirVisit.xml1');
+  Redirect('https://fhir.ch/ig/ch-alis-connect/1.0.0/ConceptMap-Alis2FhirVisit.xml1');
 elseif (strpos($accept, 'html') !== false)
-  Redirect('http://fhir.ch/ig/ch-alis-connect/1.0.0-ballot/ConceptMap-Alis2FhirVisit.html');
+  Redirect('https://fhir.ch/ig/ch-alis-connect/1.0.0/ConceptMap-Alis2FhirVisit.html');
 else 
-  Redirect('http://fhir.ch/ig/ch-alis-connect/1.0.0-ballot/ConceptMap-Alis2FhirVisit.xml');
+  Redirect('https://fhir.ch/ig/ch-alis-connect/1.0.0/ConceptMap-Alis2FhirVisit.xml');
 ?>
     
 You should not be seeing this page. If you do, PHP has failed badly.

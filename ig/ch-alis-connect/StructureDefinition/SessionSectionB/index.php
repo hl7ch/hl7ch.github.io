@@ -7,19 +7,19 @@ function Redirect($url)
 
 $accept = $_SERVER['HTTP_ACCEPT'];
 if (strpos($accept, 'application/json+fhir') !== false)
-  Redirect('http://fhir.ch/ig/ch-alis-connect/1.0.0-ballot/StructureDefinition-SessionSectionB.json2');
+  Redirect('https://fhir.ch/ig/ch-alis-connect/1.0.0/StructureDefinition-SessionSectionB.json2');
 elseif (strpos($accept, 'application/fhir+json') !== false)
-  Redirect('http://fhir.ch/ig/ch-alis-connect/1.0.0-ballot/StructureDefinition-SessionSectionB.json1');
+  Redirect('https://fhir.ch/ig/ch-alis-connect/1.0.0/StructureDefinition-SessionSectionB.json1');
 elseif (strpos($accept, 'json') !== false)
-  Redirect('http://fhir.ch/ig/ch-alis-connect/1.0.0-ballot/StructureDefinition-SessionSectionB.json');
+  Redirect('https://fhir.ch/ig/ch-alis-connect/1.0.0/StructureDefinition-SessionSectionB.json');
 elseif (strpos($accept, 'application/xml+fhir') !== false)
-  Redirect('http://fhir.ch/ig/ch-alis-connect/1.0.0-ballot/StructureDefinition-SessionSectionB.xml2');
+  Redirect('https://fhir.ch/ig/ch-alis-connect/1.0.0/StructureDefinition-SessionSectionB.xml2');
 elseif (strpos($accept, 'application/fhir+xml') !== false)
-  Redirect('http://fhir.ch/ig/ch-alis-connect/1.0.0-ballot/StructureDefinition-SessionSectionB.xml1');
+  Redirect('https://fhir.ch/ig/ch-alis-connect/1.0.0/StructureDefinition-SessionSectionB.xml1');
 elseif (strpos($accept, 'html') !== false)
-  Redirect('http://fhir.ch/ig/ch-alis-connect/1.0.0-ballot/StructureDefinition-SessionSectionB.html');
+  Redirect('https://fhir.ch/ig/ch-alis-connect/1.0.0/StructureDefinition-SessionSectionB.html');
 else 
-  Redirect('http://fhir.ch/ig/ch-alis-connect/1.0.0-ballot/StructureDefinition-SessionSectionB.xml');
+  Redirect('https://fhir.ch/ig/ch-alis-connect/1.0.0/StructureDefinition-SessionSectionB.xml');
 ?>
     
 You should not be seeing this page. If you do, PHP has failed badly.
