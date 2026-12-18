@@ -1,0 +1,567 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE HTML>
+
+
+
+<html xml:lang="en" xmlns="http://www.w3.org/1999/xhtml" lang="en" dir="ltr">
+  <head><meta http-equiv="Content-Security-Policy" content="script-src &#39;self&#39; https://*.googletagmanager.com https://hl7.org/fhir/history-cm.js https://hl7.org/fhir/assets-hist/js/jquery.js https://hl7.org/fhir/plain-lang.js; object-src &#39;none&#39;; base-uri &#39;none&#39;"/>
+    <meta content="text/html;charset=utf-8" http-equiv="Content-Type"/>
+    <title>Referral - Orthopedic Surgery - CH UMZH Connect IG (R4) v1.0.0</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta name="author" content="http://hl7.org/fhir"/>
+
+    <link href="fhir.css" rel="stylesheet"/>
+
+    <!-- Bootstrap core CSS -->
+    <link href="assets/css/bootstrap-fhir.css" rel="stylesheet"/>
+
+    <!-- Project extras -->
+    <link href="assets/css/pygments-manni.css" rel="stylesheet"/>
+    <link href="assets/css/jquery-ui.css" rel="stylesheet"/>
+  	<link href="assets/css/prism.css" rel="stylesheet" />
+    <link href="assets/css/liquid.css" rel="stylesheet" />
+    <link href="assets/css/project.css" rel="stylesheet"/>
+  	<!-- Placeholder for child template CSS declarations -->
+    <link href="assets/css/hl7.css" rel="stylesheet"/>
+    <link href="assets/css/fhir.css" rel="stylesheet"/>
+
+    <style>
+    
+
+    
+
+    
+
+    /* UMZH corporate style */
+
+    /* Header: light gray background (#f5f5f5) with near-black text — matches umzh.uzh.ch */
+    #segment-header {
+        background-color: #f5f5f5;
+    }
+    #segment-header > .container {
+        background-color: #f5f5f5;
+    }
+    #ig-status {
+        color: #111111;
+    }
+
+    /* Hide top stripe */
+    #stripe {
+	background: #111111;
+    }
+
+    /* Navbar: UMZH blue */
+    .navbar-inverse {
+        background-color: #0000ff;
+    }
+    .navbar-inverse .navbar-nav > li > a:hover,
+    .navbar-inverse .navbar-nav > li > a:focus {
+        background-color: #111111;
+    }
+    .navbar-inverse .navbar-nav > .open > a,
+    .navbar-inverse .navbar-nav > .open > a:hover,
+    .navbar-inverse .navbar-nav > .open > a:focus {
+        background-color: #111111;
+    }
+    #segment-footer > .container {
+        background-color: #0000ff;
+    }
+
+    /* Informative Implementation Note callout — calm, non-warning */
+    .impl-note {
+        margin: 1em 0;
+        padding: 12px 16px;
+        background-color: #f5f7fa;          /* light neutral */
+        border-left: 4px solid #0000ff;     /* UMZH blue accent */
+        border-radius: 3px;
+    }
+    .impl-note::before {
+        content: "Implementation Note";
+        display: block;
+        font-weight: bold;
+        color: #0000ff;
+        margin-bottom: 4px;
+    }
+
+    /* PlantUML diagrams: the fixed text widths break the link underline into pieces; the links stay blue */
+    svg a text {
+        text-decoration: none;
+    }
+
+    </style>
+
+
+    <script type="text/javascript" src="fhir-table-scripts.js"> </script>
+    <script type="text/javascript" src="fhir-publisher-scripts.js"> </script>
+    <script type="text/javascript" src="assets/js/direction-management.js"> </script>
+
+    <!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
+    <!--[if lt IE 9]>
+    <script src="assets/js/html5shiv.js"></script>
+    <script src="assets/js/respond.min.js"></script>
+    <![endif]-->
+
+    <!-- Favicons -->
+    <link rel="fhir-logo" sizes="144x144" href="assets/ico/icon-fhir-144.png"/>
+    <link rel="fhir-logo" sizes="114x114" href="assets/ico/icon-fhir-114.png"/>
+    <link rel="fhir-logo" sizes="72x72" href="assets/ico/icon-fhir-72.png"/>
+    <link rel="fhir-logo" href="assets/ico/icon-fhir-57.png"/>
+    <link rel="shortcut icon" href="assets/ico/favicon.png"/>
+  </head>
+  <body>
+
+	  <script type="text/javascript" src="assets/js/prism.js"></script>
+	  <script type="text/javascript" src="assets/js/prism-fhirpath.js"></script>
+	  <script type="text/javascript" src="assets/js/prism-cql.js"></script>
+    <script type="text/javascript" src="assets/js/mermaid-init.js"></script>
+    <style type="text/css">h2{--heading-prefix:"5"}
+    h3,h4,h5,h6{--heading-prefix:"5"}</style>
+    <div id="segment-header" class="segment">  <!-- segment-header -->
+      <div class="container">  <!-- container -->
+
+        <!-- Placeholder for child template header declarations -->
+
+            <!--
+<div id="family-nav">
+	<a id="logo" no-external="true" href="http://hl7.org/fhir"> <img
+		alt="logo fhir" src="assets/images/fhir-logo-www.png" />
+	</a>
+</div>
+-->
+
+
+            <div id="hl7-search">
+                <a id="hl7-search-lnk" no-external="true" href="searchform.html">
+                    <img src="assets/images/search.png" alt="Search FHIR" />
+                </a>
+            </div>
+            <div id="hl7-nav">
+    <a id="logo" no-external="true" href="https://umzh.uzh.ch/">
+        <img alt="visit the website" height="60" src="https://umzh.uzh.ch/favicon.ico" />
+    </a>            
+</div>
+
+
+        <div id="ig-status" data-fhir="generated">
+          <p><span style="font-size:12pt;font-weight:bold">CH UMZH Connect IG (R4)</span>
+            <br/>
+            <span style="display:inline-block;">1.0.0 - trial-use
+
+
+
+  <img alt="Switzerland flag" src="../assets/images/che.svg" height="16" title="Switzerland"/>
+
+
+            </span>
+          </p>
+        </div>
+      </div> <!-- /container -->
+    </div>  <!-- /segment-header -->
+
+    <div id="segment-navbar" class="segment" data-fhir="generated">  <!-- segment-navbar -->
+      <div id="stripe"> </div>
+      <div class="container">  <!-- container -->
+        <!-- HEADER CONTENT -->
+
+        <nav class="navbar navbar-inverse">
+          <!--status-bar-->
+          <div class="container">
+
+            <button data-target=".navbar-inverse-collapse" class="navbar-toggle" data-toggle="collapse" type="button">
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+            </button>
+            <a class="navbar-brand hidden" href="http://hl7.org/fhir/R4/index.html">FHIR</a>
+            <div class="nav-collapse collapse navbar-inverse-collapse">
+              <!-- menu.xml  -->
+
+<ul xmlns="http://www.w3.org/1999/xhtml" class="nav navbar-nav">
+  <li>
+    <a href="index.html">Home</a>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="index.html" class="dropdown-toggle">Core Concept
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="core-concept-workflow-api.html">Workflow oriented API design</a>
+      </li>
+      <li>
+        <a href="core-concept-registry.html">Registry</a>
+      </li>
+      <li>
+        <a href="workflow-states.html">Workflow States</a>
+      </li>
+      <li>
+        <a href="guidance-interactions.html">Interactions</a>
+      </li>
+    </ul>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="index.html" class="dropdown-toggle">Use Cases
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="usecase-referral-orthopedic.html">Referral - Orthopedic Surgery</a>
+      </li>
+      <li>
+        <a href="usecase-referral-sarcoma-tumorboard.html">Referral - Sarcoma Tumor Board</a>
+      </li>
+    </ul>
+  </li>
+  <li>
+    <a href="security.html">Security</a>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="index.html" class="dropdown-toggle">Implementation Notes
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="guidance-reference-architecture.html">Reference Architecture</a>
+      </li>
+      <li>
+        <a href="security-implementation.html">Security Implementation</a>
+      </li>
+    </ul>
+  </li>
+  <li>
+    <a href="profiles.html">Profiles</a>
+  </li>
+  <li>
+    <a href="terminology.html">Terminology</a>
+  </li>
+  <li>
+    <a href="artifacts.html">Artifacts</a>
+  </li>
+</ul>
+            </div>  <!-- /.nav-collapse -->
+
+              
+
+          </div>  <!-- /.container -->
+        </nav>  <!-- /.navbar -->
+      <!-- /HEADER CONTENT -->
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-navbar -->
+    <!--status-bar-->
+
+    <div id="segment-breadcrumb" class="segment" data-fhir="generated">  <!-- segment-breadcrumb -->
+      <div class="container">  <!-- container -->
+        <ul class="breadcrumb">
+          <li><a href='toc.html'><b>Table of Contents</b></a></li><li><b>Referral - Orthopedic Surgery</b></li>
+
+        </ul>
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-breadcrumb -->
+
+    <a name="top"> </a>
+    <div id="segment-content" class="segment">  <!-- segment-content -->
+      <div class="container">  <!-- container -->
+        <div class="row">
+          <div class="inner-wrapper">
+
+<style type="text/css">
+h2:before{color:silver;counter-increment:section;content:var(--heading-prefix) " ";}
+h3:before{color:silver;counter-increment:sub-section;content:var(--heading-prefix) "." counter(sub-section) " ";}
+h4:before{color:silver;counter-increment:composite;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) " ";}
+h5:before{color:silver;counter-increment:detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) " ";}
+h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) "." counter(more-detail)" ";}
+</style>
+<div class="col-12">
+  <!--ReleaseHeader--><p id="publish-box">This page is part of the CH UMZH Connect (v1.0.0: <a data-no-external="true" href="https://confluence.hl7.org/display/HL7/HL7+Balloting" title="Draft Standard for Trial-Use">DSTU</a> 1) based on <a data-no-external="true" href="http://hl7.org/fhir/R4">FHIR (HL7® FHIR® Standard) R4</a>. This is the current published version.  For a full list of available versions, see the <a data-no-external="true" href="http://fhir.ch/ig/ch-umzh-connect/history.html">Directory of published versions</a></p><!--EndReleaseHeader-->
+  <h2>Referral - Orthopedic Surgery</h2>
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <p><!-- white space is critical inside of capture --></p>
+<div>
+<!-- do not remove - needed to prevent Jekyll from adding a p tag to any non block level element in the markdown.-->
+</div>
+<h3 id="referral---orthopedic-surgery">Referral - Orthopedic Surgery</h3>
+
+<p>The patient <a href="Patient-PetraMeier.html">PetraMeier</a> visits the emergency department of Placer with knee pain after falling on icy street. The <a href="PractitionerRole-HansMusterRole.html">treating practitioner</a> suspects a rupture of the left ACL and suggests treatment at Fulfiller.
+Comorbidities: The patient is already being treated for heart problems in cardiology at Placer.</p>
+
+<p><a href="ServiceRequest-ReferralOrthopedicSurgery.html">Example ServiceRequest</a></p>
+
+<p><a href="Task-TaskReferralOrthopedicSurgery.html">Example Task (Initial - Referral Orthopedic Surgery)</a></p>
+
+<p><a href="Task-TaskReferralOrthopedicSurgeryUpdated.html">Example Task (Updated - with Questionnaire)</a></p>
+
+<p><a href="Task-TaskReferralOrthopedicSurgeryCompleted.html">Example Task (Completed - with Results)</a></p>
+
+<p><a href="Task-TaskReferralOrthopedicSurgeryCancelled.html">Example Task (Cancelled - by Placer before work started)</a></p>
+
+<p><a href="Questionnaire-QuestionnaireSmokingStatus.html">Example Questionnaire (Smoking Status)</a></p>
+
+<p><a href="QuestionnaireResponse-QuestionnaireResponseSmokingStatus.html">Example QuestionnaireResponse (Smoking Status)</a></p>
+
+<h4 id="overview">Overview</h4>
+
+<p>The resource names in the diagram link to the profiles and examples of this implementation guide.</p>
+
+<div><?plantuml 1.2026.1?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" data-diagram-type="SEQUENCE" preserveAspectRatio="none" version="1.1" viewBox="0 0 743 975" zoomAndPan="magnify"><title xmlns="">Referral - Orthopedic Surgery</title><defs xmlns="" /><g xmlns=""><text fill="#000000" font-family="sans-serif" font-size="14" font-weight="bold" lengthAdjust="spacing" textLength="234.5684" x="253.9641" y="27.9951">Referral - Orthopedic Surgery</text><g><title>Placer</title><rect fill="#FFFFFF" height="107.5313" style="stroke:#181818;stroke-width:1;" width="10" x="28.4888" y="83.5938" /></g><g><title>Placer</title><rect fill="#FFFFFF" height="29.1328" style="stroke:#181818;stroke-width:1;" width="10" x="28.4888" y="220.2578" /></g><g><title>Placer</title><rect fill="#FFFFFF" height="347.5938" style="stroke:#181818;stroke-width:1;" width="10" x="28.4888" y="458.4531" /></g><g><title>Placer</title><rect fill="#FFFFFF" height="58.2656" style="stroke:#181818;stroke-width:1;" width="10" x="28.4888" y="892.4453" /></g><g><title>Fulfiller</title><rect fill="#FFFFFF" height="29.1328" style="stroke:#181818;stroke-width:1;" width="10" x="468.3706" y="161.9922" /></g><g><title>Fulfiller</title><rect fill="#FFFFFF" height="29.1328" style="stroke:#181818;stroke-width:1;" width="10" x="468.3706" y="220.2578" /></g><g><title>Fulfiller</title><rect fill="#FFFFFF" height="381.7266" style="stroke:#181818;stroke-width:1;" width="10" x="468.3706" y="424.3203" /></g><g><title>Fulfiller</title><rect fill="#FFFFFF" height="92.3984" style="stroke:#181818;stroke-width:1;" width="10" x="468.3706" y="858.3125" /></g><g class="participant-lifeline" data-entity-uid="part1" data-qualified-name="Placer" id="part1-lifeline"><g><title>Placer</title><rect fill="#000000" fill-opacity="0.00000" height="895.1172" width="8" x="29.4888" y="73.5938" /><line style="stroke:#181818;stroke-width:0.5;stroke-dasharray:5,5;" x1="33" x2="33" y1="73.5938" y2="968.7109" /></g></g><g class="participant-lifeline" data-entity-uid="part2" data-qualified-name="Fulfiller" id="part2-lifeline"><g><title>Fulfiller</title><rect fill="#000000" fill-opacity="0.00000" height="895.1172" width="8" x="469.3706" y="73.5938" /><line style="stroke:#181818;stroke-width:0.5;stroke-dasharray:5,5;" x1="472.4795" x2="472.4795" y1="73.5938" y2="968.7109" /></g></g><g class="participant participant-head" data-entity-uid="part1" data-qualified-name="Placer" id="part1-head"><rect fill="#E2E2F0" height="30.2969" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="56.9775" x="5" y="42.2969" /><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="42.9775" x="12" y="62.292">Placer</text></g><g class="participant participant-head" data-entity-uid="part2" data-qualified-name="Fulfiller" id="part2-head"><rect fill="#E2E2F0" height="30.2969" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="65.7822" x="440.4795" y="42.2969" /><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="51.7822" x="447.4795" y="62.292">Fulfiller</text></g><g><title>Placer</title><rect fill="#FFFFFF" height="107.5313" style="stroke:#181818;stroke-width:1;" width="10" x="28.4888" y="83.5938" /></g><g><title>Placer</title><rect fill="#FFFFFF" height="29.1328" style="stroke:#181818;stroke-width:1;" width="10" x="28.4888" y="220.2578" /></g><g><title>Placer</title><rect fill="#FFFFFF" height="347.5938" style="stroke:#181818;stroke-width:1;" width="10" x="28.4888" y="458.4531" /></g><g><title>Placer</title><rect fill="#FFFFFF" height="58.2656" style="stroke:#181818;stroke-width:1;" width="10" x="28.4888" y="892.4453" /></g><g><title>Fulfiller</title><rect fill="#FFFFFF" height="29.1328" style="stroke:#181818;stroke-width:1;" width="10" x="468.3706" y="161.9922" /></g><g><title>Fulfiller</title><rect fill="#FFFFFF" height="29.1328" style="stroke:#181818;stroke-width:1;" width="10" x="468.3706" y="220.2578" /></g><g><title>Fulfiller</title><rect fill="#FFFFFF" height="381.7266" style="stroke:#181818;stroke-width:1;" width="10" x="468.3706" y="424.3203" /></g><g><title>Fulfiller</title><rect fill="#FFFFFF" height="92.3984" style="stroke:#181818;stroke-width:1;" width="10" x="468.3706" y="858.3125" /></g><g class="message" data-entity-1="part1" data-entity-2="part1" id="msg1"><line style="stroke:#181818;stroke-width:1;" x1="38.4888" x2="80.4888" y1="119.8594" y2="119.8594" /><line style="stroke:#181818;stroke-width:1;" x1="80.4888" x2="80.4888" y1="119.8594" y2="132.8594" /><line style="stroke:#181818;stroke-width:1;" x1="39.4888" x2="80.4888" y1="132.8594" y2="132.8594" /><polygon fill="#181818" points="49.4888,128.8594,39.4888,132.8594,49.4888,136.8594,45.4888,132.8594" style="stroke:#181818;stroke-width:1;" /><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="34.2646" x="45.4888" y="99.6606">POST</text><a href="StructureDefinition-ch-umzh-connect-servicerequest.html" target="_top" title="StructureDefinition-ch-umzh-connect-servicerequest.html" xlink:actuate="onRequest" xlink:href="StructureDefinition-ch-umzh-connect-servicerequest.html" xlink:show="new" xlink:title="StructureDefinition-ch-umzh-connect-servicerequest.html" xlink:type="simple"><text fill="#0000FF" font-family="sans-serif" font-size="13" lengthAdjust="spacing" text-decoration="underline" textLength="101.4355" x="83.8857" y="99.6606">ServiceRequest</text></a><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="5.0718" x="45.4888" y="114.7935">(</text><a href="ServiceRequest-ReferralOrthopedicSurgery.html" target="_top" title="ServiceRequest-ReferralOrthopedicSurgery.html" xlink:actuate="onRequest" xlink:href="ServiceRequest-ReferralOrthopedicSurgery.html" xlink:show="new" xlink:title="ServiceRequest-ReferralOrthopedicSurgery.html" xlink:type="simple"><text fill="#0000FF" font-family="sans-serif" font-size="13" lengthAdjust="spacing" text-decoration="underline" textLength="175.1255" x="50.5605" y="114.7935">ReferralOrthopedicSurgery</text></a><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="5.0718" x="225.686" y="114.7935">)</text></g><g class="message" data-entity-1="part1" data-entity-2="part2" id="msg2"><polygon fill="#181818" points="456.3706,157.9922,466.3706,161.9922,456.3706,165.9922,460.3706,161.9922" style="stroke:#181818;stroke-width:1;" /><line style="stroke:#181818;stroke-width:1;" x1="38.4888" x2="462.3706" y1="161.9922" y2="161.9922" /><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="34.2646" x="45.4888" y="156.9263">POST</text><a href="StructureDefinition-ch-umzh-connect-coordinationtask.html" target="_top" title="StructureDefinition-ch-umzh-connect-coordinationtask.html" xlink:actuate="onRequest" xlink:href="StructureDefinition-ch-umzh-connect-coordinationtask.html" xlink:show="new" xlink:title="StructureDefinition-ch-umzh-connect-coordinationtask.html" xlink:type="simple"><text fill="#0000FF" font-family="sans-serif" font-size="13" lengthAdjust="spacing" text-decoration="underline" textLength="30.2085" x="83.8857" y="156.9263">Task</text></a><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="106.2344" x="118.2266" y="156.9263">(basedOn/focus:</text><a href="ServiceRequest-ReferralOrthopedicSurgery.html" target="_top" title="ServiceRequest-ReferralOrthopedicSurgery.html" xlink:actuate="onRequest" xlink:href="ServiceRequest-ReferralOrthopedicSurgery.html" xlink:show="new" xlink:title="ServiceRequest-ReferralOrthopedicSurgery.html" xlink:type="simple"><text fill="#0000FF" font-family="sans-serif" font-size="13" lengthAdjust="spacing" text-decoration="underline" textLength="101.4355" x="228.5933" y="156.9263">ServiceRequest</text></a><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="5.0718" x="330.0288" y="156.9263">)</text></g><g class="message" data-entity-1="part2" data-entity-2="part1" id="msg3"><polygon fill="#181818" points="44.4888,187.125,34.4888,191.125,44.4888,195.125,40.4888,191.125" style="stroke:#181818;stroke-width:1;" /><line style="stroke:#181818;stroke-width:1;stroke-dasharray:2,2;" x1="38.4888" x2="472.3706" y1="191.125" y2="191.125" /><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="49.8037" x="50.4888" y="186.0591">created</text></g><g class="message" data-entity-1="part2" data-entity-2="part1" id="msg4"><polygon fill="#181818" points="49.4888,216.2578,39.4888,220.2578,49.4888,224.2578,45.4888,220.2578" style="stroke:#181818;stroke-width:1;" /><line style="stroke:#181818;stroke-width:1;" x1="43.4888" x2="467.3706" y1="220.2578" y2="220.2578" /><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="106.8247" x="55.4888" y="215.1919">GET Resources (</text><a href="Condition-SuspectedACLRupture.html" target="_top" title="Condition-SuspectedACLRupture.html" xlink:actuate="onRequest" xlink:href="Condition-SuspectedACLRupture.html" xlink:show="new" xlink:title="Condition-SuspectedACLRupture.html" xlink:type="simple"><text fill="#0000FF" font-family="sans-serif" font-size="13" lengthAdjust="spacing" text-decoration="underline" textLength="67.5771" x="162.3135" y="215.1919">Diagnoses</text></a><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="4.1323" x="229.8906" y="215.1919">,</text><a href="MedicationStatement-MedicationEntresto.html" target="_top" title="MedicationStatement-MedicationEntresto.html" xlink:actuate="onRequest" xlink:href="MedicationStatement-MedicationEntresto.html" xlink:show="new" xlink:title="MedicationStatement-MedicationEntresto.html" xlink:type="simple"><text fill="#0000FF" font-family="sans-serif" font-size="13" lengthAdjust="spacing" text-decoration="underline" textLength="77.8667" x="238.1553" y="215.1919">Medications</text></a><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="4.1323" x="316.022" y="215.1919">,</text><a href="DocumentReference-DocCardiologyAttachment.html" target="_top" title="DocumentReference-DocCardiologyAttachment.html" xlink:actuate="onRequest" xlink:href="DocumentReference-DocCardiologyAttachment.html" xlink:show="new" xlink:title="DocumentReference-DocCardiologyAttachment.html" xlink:type="simple"><text fill="#0000FF" font-family="sans-serif" font-size="13" lengthAdjust="spacing" text-decoration="underline" textLength="50.4512" x="324.2866" y="215.1919">Reports</text></a><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="5.0718" x="374.7378" y="215.1919">)</text></g><g class="message" data-entity-1="part1" data-entity-2="part2" id="msg5"><polygon fill="#181818" points="461.3706,245.3906,471.3706,249.3906,461.3706,253.3906,465.3706,249.3906" style="stroke:#181818;stroke-width:1;" /><line style="stroke:#181818;stroke-width:1;stroke-dasharray:2,2;" x1="33.4888" x2="467.3706" y1="249.3906" y2="249.3906" /><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="195.3682" x="40.4888" y="244.3247">return search results (Bundle)</text></g><g class="message" data-entity-1="part2" data-entity-2="part2" id="msg6"><line style="stroke:#181818;stroke-width:1;" x1="473.3706" x2="515.3706" y1="293.6563" y2="293.6563" /><line style="stroke:#181818;stroke-width:1;" x1="515.3706" x2="515.3706" y1="293.6563" y2="306.6563" /><line style="stroke:#181818;stroke-width:1;" x1="474.3706" x2="515.3706" y1="306.6563" y2="306.6563" /><polygon fill="#181818" points="484.3706,302.6563,474.3706,306.6563,484.3706,310.6563,480.3706,306.6563" style="stroke:#181818;stroke-width:1;" /><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="47.0806" x="480.3706" y="273.4575">Update</text><a href="StructureDefinition-ch-umzh-connect-coordinationtask.html" target="_top" title="StructureDefinition-ch-umzh-connect-coordinationtask.html" xlink:actuate="onRequest" xlink:href="StructureDefinition-ch-umzh-connect-coordinationtask.html" xlink:show="new" xlink:title="StructureDefinition-ch-umzh-connect-coordinationtask.html" xlink:type="simple"><text fill="#0000FF" font-family="sans-serif" font-size="13" lengthAdjust="spacing" text-decoration="underline" textLength="30.2085" x="531.5835" y="273.4575">Task</text></a><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="131.8345" x="480.3706" y="288.5903">(status: in-progress)</text></g><path d="M348,319.6563 L348,359.6563 L597,359.6563 L597,329.6563 L587,319.6563 L348,319.6563" fill="#FEFFDD" style="stroke:#181818;stroke-width:0.5;" /><path d="M587,319.6563 L587,329.6563 L597,329.6563 L587,319.6563" fill="#FEFFDD" style="stroke:#181818;stroke-width:0.5;" /><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="201.4746" x="354" y="336.7231">Request additional information</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="228.084" x="354" y="351.856">(smoking status) via Questionnaire</text><g class="message" data-entity-1="part2" data-entity-2="part2" id="msg7"><line style="stroke:#181818;stroke-width:1;" x1="473.3706" x2="520.3706" y1="411.3203" y2="411.3203" /><line style="stroke:#181818;stroke-width:1;" x1="520.3706" x2="520.3706" y1="411.3203" y2="424.3203" /><line style="stroke:#181818;stroke-width:1;" x1="479.3706" x2="520.3706" y1="424.3203" y2="424.3203" /><polygon fill="#181818" points="489.3706,420.3203,479.3706,424.3203,489.3706,428.3203,485.3706,424.3203" style="stroke:#181818;stroke-width:1;" /><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="47.0806" x="485.3706" y="375.9888">Update</text><a href="Task-TaskReferralOrthopedicSurgeryUpdated.html" target="_top" title="Task-TaskReferralOrthopedicSurgeryUpdated.html" xlink:actuate="onRequest" xlink:href="Task-TaskReferralOrthopedicSurgeryUpdated.html" xlink:show="new" xlink:title="Task-TaskReferralOrthopedicSurgeryUpdated.html" xlink:type="simple"><text fill="#0000FF" font-family="sans-serif" font-size="13" lengthAdjust="spacing" text-decoration="underline" textLength="30.2085" x="536.5835" y="375.9888">Task</text></a><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="251.126" x="485.3706" y="391.1216">(businessStatus: awaiting-information,</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="47.2583" x="485.3706" y="406.2544">output:</text><a href="Questionnaire-QuestionnaireSmokingStatus.html" target="_top" title="Questionnaire-QuestionnaireSmokingStatus.html" xlink:actuate="onRequest" xlink:href="Questionnaire-QuestionnaireSmokingStatus.html" xlink:show="new" xlink:title="Questionnaire-QuestionnaireSmokingStatus.html" xlink:type="simple"><text fill="#0000FF" font-family="sans-serif" font-size="13" lengthAdjust="spacing" text-decoration="underline" textLength="189.23" x="536.7612" y="406.2544">QuestionnaireSmokingStatus</text></a><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="5.0718" x="725.9912" y="406.2544">)</text></g><g class="message" data-entity-1="part2" data-entity-2="part1" id="msg8"><polygon fill="#181818" points="49.4888,454.4531,39.4888,458.4531,49.4888,462.4531,45.4888,458.4531" style="stroke:#181818;stroke-width:1;" /><line style="stroke:#181818;stroke-width:1;stroke-dasharray:2,2;" x1="43.4888" x2="467.3706" y1="458.4531" y2="458.4531" /><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="131.187" x="55.4888" y="453.3872">Notify Task updated</text></g><g class="message" data-entity-1="part1" data-entity-2="part2" id="msg9"><polygon fill="#181818" points="456.3706,483.5859,466.3706,487.5859,456.3706,491.5859,460.3706,487.5859" style="stroke:#181818;stroke-width:1;" /><line style="stroke:#181818;stroke-width:1;" x1="38.4888" x2="462.3706" y1="487.5859" y2="487.5859" /><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="26.2285" x="45.4888" y="482.52">GET</text><a href="Task-TaskReferralOrthopedicSurgeryUpdated.html" target="_top" title="Task-TaskReferralOrthopedicSurgeryUpdated.html" xlink:actuate="onRequest" xlink:href="Task-TaskReferralOrthopedicSurgeryUpdated.html" xlink:show="new" xlink:title="Task-TaskReferralOrthopedicSurgeryUpdated.html" xlink:type="simple"><text fill="#0000FF" font-family="sans-serif" font-size="13" lengthAdjust="spacing" text-decoration="underline" textLength="30.2085" x="75.8496" y="482.52">Task</text></a></g><g class="message" data-entity-1="part2" data-entity-2="part1" id="msg10"><polygon fill="#181818" points="49.4888,512.7188,39.4888,516.7188,49.4888,520.7188,45.4888,516.7188" style="stroke:#181818;stroke-width:1;" /><line style="stroke:#181818;stroke-width:1;stroke-dasharray:2,2;" x1="43.4888" x2="467.3706" y1="516.7188" y2="516.7188" /><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="78.292" x="55.4888" y="511.6528">Return Task</text></g><g class="message" data-entity-1="part1" data-entity-2="part2" id="msg11"><polygon fill="#181818" points="456.3706,541.8516,466.3706,545.8516,456.3706,549.8516,460.3706,545.8516" style="stroke:#181818;stroke-width:1;" /><line style="stroke:#181818;stroke-width:1;" x1="38.4888" x2="462.3706" y1="545.8516" y2="545.8516" /><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="207.7588" x="45.4888" y="540.7856">GET Questionnaire by canonical</text></g><g class="message" data-entity-1="part2" data-entity-2="part1" id="msg12"><polygon fill="#181818" points="49.4888,570.9844,39.4888,574.9844,49.4888,578.9844,45.4888,574.9844" style="stroke:#181818;stroke-width:1;" /><line style="stroke:#181818;stroke-width:1;stroke-dasharray:2,2;" x1="43.4888" x2="467.3706" y1="574.9844" y2="574.9844" /><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="43.9512" x="55.4888" y="569.9185">Return</text><a href="Questionnaire-QuestionnaireSmokingStatus.html" target="_top" title="Questionnaire-QuestionnaireSmokingStatus.html" xlink:actuate="onRequest" xlink:href="Questionnaire-QuestionnaireSmokingStatus.html" xlink:show="new" xlink:title="Questionnaire-QuestionnaireSmokingStatus.html" xlink:type="simple"><text fill="#0000FF" font-family="sans-serif" font-size="13" lengthAdjust="spacing" text-decoration="underline" textLength="189.23" x="103.5723" y="569.9185">QuestionnaireSmokingStatus</text></a></g><g class="message" data-entity-1="part1" data-entity-2="part1" id="msg13"><line style="stroke:#181818;stroke-width:1;stroke-dasharray:2,2;" x1="38.4888" x2="80.4888" y1="604.1172" y2="604.1172" /><line style="stroke:#181818;stroke-width:1;stroke-dasharray:2,2;" x1="80.4888" x2="80.4888" y1="604.1172" y2="617.1172" /><line style="stroke:#181818;stroke-width:1;stroke-dasharray:2,2;" x1="39.4888" x2="80.4888" y1="617.1172" y2="617.1172" /><polygon fill="#181818" points="49.4888,613.1172,39.4888,617.1172,49.4888,621.1172,45.4888,617.1172" style="stroke:#181818;stroke-width:1;" /><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="222.4282" x="45.4888" y="599.0513">Practitioner fills out Questionnaire</text></g><g class="message" data-entity-1="part1" data-entity-2="part1" id="msg14"><line style="stroke:#181818;stroke-width:1;" x1="38.4888" x2="80.4888" y1="661.3828" y2="661.3828" /><line style="stroke:#181818;stroke-width:1;" x1="80.4888" x2="80.4888" y1="661.3828" y2="674.3828" /><line style="stroke:#181818;stroke-width:1;" x1="39.4888" x2="80.4888" y1="674.3828" y2="674.3828" /><polygon fill="#181818" points="49.4888,670.3828,39.4888,674.3828,49.4888,678.3828,45.4888,674.3828" style="stroke:#181818;stroke-width:1;" /><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="34.2646" x="45.4888" y="641.1841">POST</text><a href="StructureDefinition-ch-umzh-connect-questionnaireresponse.html" target="_top" title="StructureDefinition-ch-umzh-connect-questionnaireresponse.html" xlink:actuate="onRequest" xlink:href="StructureDefinition-ch-umzh-connect-questionnaireresponse.html" xlink:show="new" xlink:title="StructureDefinition-ch-umzh-connect-questionnaireresponse.html" xlink:type="simple"><text fill="#0000FF" font-family="sans-serif" font-size="13" lengthAdjust="spacing" text-decoration="underline" textLength="154.3242" x="83.8857" y="641.1841">QuestionnaireResponse</text></a><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="357.6206" x="45.4888" y="656.3169">(basedOn: ServiceRequest-ReferralOrthopedicSurgery)</text></g><g class="message" data-entity-1="part1" data-entity-2="part2" id="msg15"><polygon fill="#181818" points="456.3706,714.6484,466.3706,718.6484,456.3706,722.6484,460.3706,718.6484" style="stroke:#181818;stroke-width:1;" /><line style="stroke:#181818;stroke-width:1;" x1="38.4888" x2="462.3706" y1="718.6484" y2="718.6484" /><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="25.2954" x="45.4888" y="698.4497">PUT</text><a href="StructureDefinition-ch-umzh-connect-coordinationtask.html" target="_top" title="StructureDefinition-ch-umzh-connect-coordinationtask.html" xlink:actuate="onRequest" xlink:href="StructureDefinition-ch-umzh-connect-coordinationtask.html" xlink:show="new" xlink:title="StructureDefinition-ch-umzh-connect-coordinationtask.html" xlink:type="simple"><text fill="#0000FF" font-family="sans-serif" font-size="13" lengthAdjust="spacing" text-decoration="underline" textLength="30.2085" x="74.9165" y="698.4497">Task</text></a><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="173.7036" x="109.2573" y="698.4497">(businessStatus: removed,</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="405.8818" x="45.4888" y="713.5825">input: absolute URL of QuestionnaireResponseSmokingStatus)</text></g><g class="message" data-entity-1="part2" data-entity-2="part1" id="msg16"><polygon fill="#181818" points="49.4888,743.7813,39.4888,747.7813,49.4888,751.7813,45.4888,747.7813" style="stroke:#181818;stroke-width:1;" /><line style="stroke:#181818;stroke-width:1;stroke-dasharray:2,2;" x1="43.4888" x2="467.3706" y1="747.7813" y2="747.7813" /><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="54.0566" x="55.4888" y="742.7153">updated</text></g><g class="message" data-entity-1="part2" data-entity-2="part1" id="msg17"><polygon fill="#181818" points="49.4888,772.9141,39.4888,776.9141,49.4888,780.9141,45.4888,776.9141" style="stroke:#181818;stroke-width:1;" /><line style="stroke:#181818;stroke-width:1;" x1="43.4888" x2="467.3706" y1="776.9141" y2="776.9141" /><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="391.3584" x="55.4888" y="771.8481">GET QuestionnaireResponse (absolute URL from Task.input)</text></g><g class="message" data-entity-1="part1" data-entity-2="part2" id="msg18"><polygon fill="#181818" points="461.3706,802.0469,471.3706,806.0469,461.3706,810.0469,465.3706,806.0469" style="stroke:#181818;stroke-width:1;" /><line style="stroke:#181818;stroke-width:1;stroke-dasharray:2,2;" x1="33.4888" x2="467.3706" y1="806.0469" y2="806.0469" /><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="43.9512" x="40.4888" y="800.981">Return</text><a href="QuestionnaireResponse-QuestionnaireResponseSmokingStatus.html" target="_top" title="QuestionnaireResponse-QuestionnaireResponseSmokingStatus.html" xlink:actuate="onRequest" xlink:href="QuestionnaireResponse-QuestionnaireResponseSmokingStatus.html" xlink:show="new" xlink:title="QuestionnaireResponse-QuestionnaireResponseSmokingStatus.html" xlink:type="simple"><text fill="#0000FF" font-family="sans-serif" font-size="13" lengthAdjust="spacing" text-decoration="underline" textLength="252.2495" x="88.5723" y="800.981">QuestionnaireResponseSmokingStatus</text></a></g><g class="message" data-entity-1="part2" data-entity-2="part2" id="msg19"><line style="stroke:#181818;stroke-width:1;" x1="473.3706" x2="520.3706" y1="845.3125" y2="845.3125" /><line style="stroke:#181818;stroke-width:1;" x1="520.3706" x2="520.3706" y1="845.3125" y2="858.3125" /><line style="stroke:#181818;stroke-width:1;" x1="479.3706" x2="520.3706" y1="858.3125" y2="858.3125" /><polygon fill="#181818" points="489.3706,854.3125,479.3706,858.3125,489.3706,862.3125,485.3706,858.3125" style="stroke:#181818;stroke-width:1;" /><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="47.0806" x="485.3706" y="825.1138">Update</text><a href="Task-TaskReferralOrthopedicSurgeryCompleted.html" target="_top" title="Task-TaskReferralOrthopedicSurgeryCompleted.html" xlink:actuate="onRequest" xlink:href="Task-TaskReferralOrthopedicSurgeryCompleted.html" xlink:show="new" xlink:title="Task-TaskReferralOrthopedicSurgeryCompleted.html" xlink:type="simple"><text fill="#0000FF" font-family="sans-serif" font-size="13" lengthAdjust="spacing" text-decoration="underline" textLength="30.2085" x="536.5835" y="825.1138">Task</text></a><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="178.0264" x="485.3706" y="840.2466">(status: completed, output:</text><a href="DocumentReference-DocDischargeReportOrthopedics.html" target="_top" title="DocumentReference-DocDischargeReportOrthopedics.html" xlink:actuate="onRequest" xlink:href="DocumentReference-DocDischargeReportOrthopedics.html" xlink:show="new" xlink:title="DocumentReference-DocDischargeReportOrthopedics.html" xlink:type="simple"><text fill="#0000FF" font-family="sans-serif" font-size="13" lengthAdjust="spacing" text-decoration="underline" textLength="43.6782" x="667.5293" y="840.2466">Report</text></a><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="5.0718" x="711.2075" y="840.2466">)</text></g><g class="message" data-entity-1="part2" data-entity-2="part1" id="msg20"><polygon fill="#181818" points="49.4888,888.4453,39.4888,892.4453,49.4888,896.4453,45.4888,892.4453" style="stroke:#181818;stroke-width:1;" /><line style="stroke:#181818;stroke-width:1;stroke-dasharray:2,2;" x1="43.4888" x2="467.3706" y1="892.4453" y2="892.4453" /><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="131.187" x="55.4888" y="887.3794">Notify Task updated</text></g><g class="message" data-entity-1="part1" data-entity-2="part2" id="msg21"><polygon fill="#181818" points="456.3706,917.5781,466.3706,921.5781,456.3706,925.5781,460.3706,921.5781" style="stroke:#181818;stroke-width:1;" /><line style="stroke:#181818;stroke-width:1;" x1="38.4888" x2="462.3706" y1="921.5781" y2="921.5781" /><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="183.752" x="45.4888" y="916.5122">GET Task?_id=...&amp;_include=</text><a href="SearchParameter-ch-umzhconnectig-task-outputreference.html" target="_top" title="SearchParameter-ch-umzhconnectig-task-outputreference.html" xlink:actuate="onRequest" xlink:href="SearchParameter-ch-umzhconnectig-task-outputreference.html" xlink:show="new" xlink:title="SearchParameter-ch-umzhconnectig-task-outputreference.html" xlink:type="simple"><text fill="#0000FF" font-family="sans-serif" font-size="13" lengthAdjust="spacing" text-decoration="underline" textLength="185.0024" x="229.2407" y="916.5122">Task:output-value-reference</text></a></g><g class="message" data-entity-1="part2" data-entity-2="part1" id="msg22"><polygon fill="#181818" points="44.4888,946.7109,34.4888,950.7109,44.4888,954.7109,40.4888,950.7109" style="stroke:#181818;stroke-width:1;" /><line style="stroke:#181818;stroke-width:1;stroke-dasharray:2,2;" x1="38.4888" x2="472.3706" y1="950.7109" y2="950.7109" /><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="140.9941" x="50.4888" y="945.645">return result (Bundle)</text></g></g></svg></div>
+
+<h4 id="field-sources">Field Sources</h4>
+
+<p>The following table indicates the source of each field in the ServiceRequest:</p>
+
+<table class="table table-bordered">
+  <thead>
+    <tr>
+      <th>Field</th>
+      <th>Source</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">identifier[placerOrderIdentifier].system</code></td>
+      <td>Configured</td>
+      <td>A stable URI for the Placer's own order-number namespace — e.g. a registered OID (Swiss OID registry) or a URL under its domain. Set once per Placer; with a <code class="language-plaintext highlighter-rouge">value</code> unique in that namespace it forms a globally unique identifier.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">identifier[placerOrderIdentifier].value</code></td>
+      <td>Generated</td>
+      <td>Unique referral order number (e.g., REF-2025-001)</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">status</code></td>
+      <td>Hard-coded</td>
+      <td>Fixed value <code class="language-plaintext highlighter-rouge">active</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">intent</code></td>
+      <td>Hard-coded</td>
+      <td>Fixed value <code class="language-plaintext highlighter-rouge">order</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">category</code></td>
+      <td><a href="ValueSet-ch-umzh-connect-servicerequest-category.html">VS CH UMZH Connect ServiceRequest Category</a></td>
+      <td>SNOMED CT code 183545006 "Referral to orthopedic service (procedure)". This code matches <a href="HealthcareService-HealthcareServiceOrthopedicsFulfiller.html"><code class="language-plaintext highlighter-rouge">HealthcareService.type</code></a> in the registry.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">subject</code></td>
+      <td>Referenced</td>
+      <td>the patient being referred</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">requester</code></td>
+      <td>Referenced</td>
+      <td>the referring physician with their organizational context</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">authoredOn</code></td>
+      <td>Current date</td>
+      <td>Date when the referral was created</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">reasonReference</code></td>
+      <td>Referenced</td>
+      <td>Primary diagnosis: <a href="Condition-SuspectedACLRupture.html">Suspected ACL Rupture</a>. If the primary diagnosis is unknown, all diagnoses go to supportingInfo as Condition. The title of the diagnosis is captured in <code class="language-plaintext highlighter-rouge">Condition.code.text</code> whereas any additional description in <code class="language-plaintext highlighter-rouge">Condition.note.text</code>.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">supportingInfo</code></td>
+      <td>Referenced</td>
+      <td>Secondary diagnosis: <a href="Condition-HeartFailureHFrEF.html">Heart Failure HFrEF</a>; Medications: <a href="MedicationStatement-MedicationEntresto.html">Entresto</a>, <a href="MedicationStatement-MedicationConcor.html">Concor</a>; Documents: <a href="DocumentReference-DocCardiologyAttachment.html">Report Cardiology</a>. Note: these MedicationStatements carry a <em>contained</em> Medication (the drug detail is embedded inline in the resource). Later in the workflow the Placer MAY additionally add the <a href="QuestionnaireResponse-QuestionnaireResponseSmokingStatus.html">QuestionnaireResponse</a> here for forward-only authorization; the authoritative link is <code class="language-plaintext highlighter-rouge">QuestionnaireResponse.basedOn</code>.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">note.text</code></td>
+      <td>Manual entry</td>
+      <td>Free-text clinical note entered ad-hoc for the referral</td>
+    </tr>
+  </tbody>
+</table>
+
+<h4 id="task-field-sources">Task Field Sources</h4>
+
+<p>The following table indicates the source of each field in the Task:</p>
+
+<table class="table table-bordered">
+  <thead>
+    <tr>
+      <th>Field</th>
+      <th>Source</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">status</code></td>
+      <td>Dynamic</td>
+      <td>Initial Task: <code class="language-plaintext highlighter-rouge">requested</code> (created by Placer). Updated Task: <code class="language-plaintext highlighter-rouge">in-progress</code> (after Fulfiller accepts and starts work). Completed Task: <code class="language-plaintext highlighter-rouge">completed</code> (after Fulfiller delivers the results)</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">intent</code></td>
+      <td>Hard-coded</td>
+      <td>Fixed value <code class="language-plaintext highlighter-rouge">order</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">priority</code></td>
+      <td>Hard-coded</td>
+      <td>Fixed value <code class="language-plaintext highlighter-rouge">routine</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">basedOn</code></td>
+      <td>Referenced</td>
+      <td>The <a href="ServiceRequest-ReferralOrthopedicSurgery.html">ServiceRequest</a> this Task is based on</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">code</code></td>
+      <td>Hard-coded</td>
+      <td>Fixed value <code class="language-plaintext highlighter-rouge">fulfill</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">requester</code></td>
+      <td>Referenced</td>
+      <td>The requesting organization (Placer) as an absolute URL to the registry <a href="Organization-Placer.html">Organization</a>, e.g. <code class="language-plaintext highlighter-rouge">http://registry.example.org/fhir/Organization/Placer</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">owner</code></td>
+      <td>Referenced</td>
+      <td>The performing organization (Fulfiller) as an absolute URL to the registry <a href="Organization-Fulfiller.html">Organization</a>, e.g. <code class="language-plaintext highlighter-rouge">http://registry.example.org/fhir/Organization/Fulfiller</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">businessStatus</code></td>
+      <td>Dynamic</td>
+      <td>Initial Task: absent. When Fulfiller creates Questionnaire: set to <code class="language-plaintext highlighter-rouge">awaiting-information</code>. When QuestionnaireResponse is created: cleared (absent)</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">authoredOn</code></td>
+      <td>Current date</td>
+      <td>Date when the Task was created by the Placer</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">lastModified</code></td>
+      <td>Current date</td>
+      <td>Date when the Task was last updated (only in updated Task). Set by the Fulfiller's server; the Placer leaves it unchanged in its update</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">focus</code></td>
+      <td>Referenced</td>
+      <td>The <a href="ServiceRequest-ReferralOrthopedicSurgery.html">ServiceRequest</a> this Task focuses on</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">output[0].type</code></td>
+      <td>Hard-coded</td>
+      <td><code class="language-plaintext highlighter-rouge">273510007</code> (only when Fulfiller creates Questionnaire)</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">output[0].valueCanonical</code></td>
+      <td>Referenced</td>
+      <td>Reference to the canonical <a href="Questionnaire-QuestionnaireSmokingStatus.html">Questionnaire</a> to be completed (only when Fulfiller creates Questionnaire)</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">input[0].type</code></td>
+      <td>Hard-coded</td>
+      <td><code class="language-plaintext highlighter-rouge">273510007</code> (only when QuestionnaireResponse is created)</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">input[0].valueReference</code></td>
+      <td>Referenced</td>
+      <td>Absolute URL of the Placer-hosted <a href="QuestionnaireResponse-QuestionnaireResponseSmokingStatus.html">QuestionnaireResponse</a>, e.g. <code class="language-plaintext highlighter-rouge">http://placer.example.org/fhir/QuestionnaireResponse/QuestionnaireResponseSmokingStatus</code> (only when QuestionnaireResponse is created)</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">output[1]</code></td>
+      <td>Referenced</td>
+      <td>Completed Task: intermediary result — the pre-surgery <a href="Appointment-AppointmentOrthopedicConsultation.html">Appointment</a> (orthopedic consultation timed before the surgery)</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">output[2]</code></td>
+      <td>Referenced</td>
+      <td>Completed Task: final result — the <a href="DocumentReference-DocDischargeReportOrthopedics.html">discharge report</a> (DocumentReference)</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">output[3]</code></td>
+      <td>Referenced</td>
+      <td>Completed Task: final result — the <a href="MedicationStatement-MedicationAspirin.html">discharge medication</a> (blood thinner after surgery). Note: in contrast to the contained medications above, this MedicationStatement references a <em>standalone (non-contained)</em> <a href="Medication-MedAspirin.html">Medication</a> resource.</td>
+    </tr>
+  </tbody>
+</table>
+
+
+
+
+</div>
+        </div>  <!-- /inner-wrapper -->
+      </div>  <!-- /row -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-content -->
+
+  <script type="text/javascript" src="assets/js/jquery.js"> </script>     <!-- note keep space here, otherwise it will be transformed to empty tag -> fails -->
+  <script type="text/javascript" src="assets/js/jquery-ui.min.js"> </script>
+  <script type="text/javascript" src="assets/js/flags.js"> </script>
+
+  <script type="text/javascript" src="assets/js/window-hash.js"> </script>
+  <script type="text/javascript" src="assets/js/togglechanges.js"> </script>
+  <script type="text/javascript" src="assets/js/requirements-table.js"> </script>
+  <a name="bottom"> </a>
+  <div id="segment-footer" igtool="footer" class="segment">  <!-- segment-footer -->
+    <div class="container" data-fhir="generated">  <!-- container -->
+
+      <div class="inner-wrapper">
+        <p>
+
+
+
+          IG © 2024+ <a style="color:var(--footer-hyperlink-text-color)" href="https://umzhconnect.ch/">UMZH Connect Team</a>.  
+          Package ch.fhir.ig.ch-umzh-connect#1.0.0 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
+          Generated 
+  <span title="2026-12-18 09:32:00 +0000">
+    2026-12-18
+  </span>
+
+          <br/>
+          <span style="color: var(--footer-highlight-text-color)">
+                      Links: <a style="color: var(--footer-hyperlink-text-color)" href="toc.html">Table of Contents</a> |
+                 <a style="color: var(--footer-hyperlink-text-color)" href="../qa.html">QA Report</a>
+                 
+                
+
+| <a style="color: #81BEF7" target="_blank" href="https://fhir.ch/feedback/?ig=ch.fhir.ig.ch-umzh-connect%231.0.0&amp;page=/en/usecase-referral-orthopedic.html">Propose a change</a>
+
+
+
+
+          </span>
+        </p>
+      </div>  <!-- /inner-wrapper -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-footer -->
+  
+  <div id="segment-post-footer" class="segment hidden">  <!-- segment-post-footer -->
+    <div class="container">  <!-- container -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-post-footer -->
+
+  <!-- JS and analytics only. -->
+  <!-- Bootstrap core JavaScript
+  ================================================== -->
+  <!-- Placed at the end of the document so the pages load faster -->
+  <script type="text/javascript" src="assets/js/bootstrap.min.js"> </script>
+  <script type="text/javascript" src="assets/js/respond.min.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard-btn.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor-hover.js"> </script>
+  <!-- Analytics Below
+  ================================================== -->
+  </body>
+</html>
+

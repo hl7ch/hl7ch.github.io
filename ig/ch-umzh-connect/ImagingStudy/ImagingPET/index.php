@@ -7,19 +7,19 @@ function Redirect($url)
 
 $accept = $_SERVER['HTTP_ACCEPT'];
 if (strpos($accept, 'application/json+fhir') !== false)
-  Redirect('http://fhir.ch/ig/ch-umzh-connect/1.0.0-ballot/ImagingStudy-ImagingPET.json2');
+  Redirect('https://fhir.ch/ig/ch-umzh-connect/1.0.0/ImagingStudy-ImagingPET.json2');
 elseif (strpos($accept, 'application/fhir+json') !== false)
-  Redirect('http://fhir.ch/ig/ch-umzh-connect/1.0.0-ballot/ImagingStudy-ImagingPET.json1');
+  Redirect('https://fhir.ch/ig/ch-umzh-connect/1.0.0/ImagingStudy-ImagingPET.json1');
 elseif (strpos($accept, 'json') !== false)
-  Redirect('http://fhir.ch/ig/ch-umzh-connect/1.0.0-ballot/ImagingStudy-ImagingPET.json');
+  Redirect('https://fhir.ch/ig/ch-umzh-connect/1.0.0/ImagingStudy-ImagingPET.json');
 elseif (strpos($accept, 'application/xml+fhir') !== false)
-  Redirect('http://fhir.ch/ig/ch-umzh-connect/1.0.0-ballot/ImagingStudy-ImagingPET.xml2');
+  Redirect('https://fhir.ch/ig/ch-umzh-connect/1.0.0/ImagingStudy-ImagingPET.xml2');
 elseif (strpos($accept, 'application/fhir+xml') !== false)
-  Redirect('http://fhir.ch/ig/ch-umzh-connect/1.0.0-ballot/ImagingStudy-ImagingPET.xml1');
+  Redirect('https://fhir.ch/ig/ch-umzh-connect/1.0.0/ImagingStudy-ImagingPET.xml1');
 elseif (strpos($accept, 'html') !== false)
-  Redirect('http://fhir.ch/ig/ch-umzh-connect/1.0.0-ballot/ImagingStudy-ImagingPET.html');
+  Redirect('https://fhir.ch/ig/ch-umzh-connect/1.0.0/ImagingStudy-ImagingPET.html');
 else 
-  Redirect('http://fhir.ch/ig/ch-umzh-connect/1.0.0-ballot/ImagingStudy-ImagingPET.xml');
+  Redirect('https://fhir.ch/ig/ch-umzh-connect/1.0.0/ImagingStudy-ImagingPET.xml');
 ?>
     
 You should not be seeing this page. If you do, PHP has failed badly.

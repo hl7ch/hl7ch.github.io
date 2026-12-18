@@ -7,19 +7,19 @@ function Redirect($url)
 
 $accept = $_SERVER['HTTP_ACCEPT'];
 if (strpos($accept, 'application/json+fhir') !== false)
-  Redirect('http://fhir.ch/ig/ch-umzh-connect/1.0.0-ballot/QuestionnaireResponse-QuestionnaireResponseSmokingStatus.json2');
+  Redirect('https://fhir.ch/ig/ch-umzh-connect/1.0.0/QuestionnaireResponse-QuestionnaireResponseSmokingStatus.json2');
 elseif (strpos($accept, 'application/fhir+json') !== false)
-  Redirect('http://fhir.ch/ig/ch-umzh-connect/1.0.0-ballot/QuestionnaireResponse-QuestionnaireResponseSmokingStatus.json1');
+  Redirect('https://fhir.ch/ig/ch-umzh-connect/1.0.0/QuestionnaireResponse-QuestionnaireResponseSmokingStatus.json1');
 elseif (strpos($accept, 'json') !== false)
-  Redirect('http://fhir.ch/ig/ch-umzh-connect/1.0.0-ballot/QuestionnaireResponse-QuestionnaireResponseSmokingStatus.json');
+  Redirect('https://fhir.ch/ig/ch-umzh-connect/1.0.0/QuestionnaireResponse-QuestionnaireResponseSmokingStatus.json');
 elseif (strpos($accept, 'application/xml+fhir') !== false)
-  Redirect('http://fhir.ch/ig/ch-umzh-connect/1.0.0-ballot/QuestionnaireResponse-QuestionnaireResponseSmokingStatus.xml2');
+  Redirect('https://fhir.ch/ig/ch-umzh-connect/1.0.0/QuestionnaireResponse-QuestionnaireResponseSmokingStatus.xml2');
 elseif (strpos($accept, 'application/fhir+xml') !== false)
-  Redirect('http://fhir.ch/ig/ch-umzh-connect/1.0.0-ballot/QuestionnaireResponse-QuestionnaireResponseSmokingStatus.xml1');
+  Redirect('https://fhir.ch/ig/ch-umzh-connect/1.0.0/QuestionnaireResponse-QuestionnaireResponseSmokingStatus.xml1');
 elseif (strpos($accept, 'html') !== false)
-  Redirect('http://fhir.ch/ig/ch-umzh-connect/1.0.0-ballot/QuestionnaireResponse-QuestionnaireResponseSmokingStatus.html');
+  Redirect('https://fhir.ch/ig/ch-umzh-connect/1.0.0/QuestionnaireResponse-QuestionnaireResponseSmokingStatus.html');
 else 
-  Redirect('http://fhir.ch/ig/ch-umzh-connect/1.0.0-ballot/QuestionnaireResponse-QuestionnaireResponseSmokingStatus.xml');
+  Redirect('https://fhir.ch/ig/ch-umzh-connect/1.0.0/QuestionnaireResponse-QuestionnaireResponseSmokingStatus.xml');
 ?>
     
 You should not be seeing this page. If you do, PHP has failed badly.

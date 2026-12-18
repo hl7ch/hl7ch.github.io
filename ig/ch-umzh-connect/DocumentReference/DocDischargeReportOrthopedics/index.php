@@ -7,19 +7,19 @@ function Redirect($url)
 
 $accept = $_SERVER['HTTP_ACCEPT'];
 if (strpos($accept, 'application/json+fhir') !== false)
-  Redirect('http://fhir.ch/ig/ch-umzh-connect/1.0.0-ballot/DocumentReference-DocDischargeReportOrthopedics.json2');
+  Redirect('https://fhir.ch/ig/ch-umzh-connect/1.0.0/DocumentReference-DocDischargeReportOrthopedics.json2');
 elseif (strpos($accept, 'application/fhir+json') !== false)
-  Redirect('http://fhir.ch/ig/ch-umzh-connect/1.0.0-ballot/DocumentReference-DocDischargeReportOrthopedics.json1');
+  Redirect('https://fhir.ch/ig/ch-umzh-connect/1.0.0/DocumentReference-DocDischargeReportOrthopedics.json1');
 elseif (strpos($accept, 'json') !== false)
-  Redirect('http://fhir.ch/ig/ch-umzh-connect/1.0.0-ballot/DocumentReference-DocDischargeReportOrthopedics.json');
+  Redirect('https://fhir.ch/ig/ch-umzh-connect/1.0.0/DocumentReference-DocDischargeReportOrthopedics.json');
 elseif (strpos($accept, 'application/xml+fhir') !== false)
-  Redirect('http://fhir.ch/ig/ch-umzh-connect/1.0.0-ballot/DocumentReference-DocDischargeReportOrthopedics.xml2');
+  Redirect('https://fhir.ch/ig/ch-umzh-connect/1.0.0/DocumentReference-DocDischargeReportOrthopedics.xml2');
 elseif (strpos($accept, 'application/fhir+xml') !== false)
-  Redirect('http://fhir.ch/ig/ch-umzh-connect/1.0.0-ballot/DocumentReference-DocDischargeReportOrthopedics.xml1');
+  Redirect('https://fhir.ch/ig/ch-umzh-connect/1.0.0/DocumentReference-DocDischargeReportOrthopedics.xml1');
 elseif (strpos($accept, 'html') !== false)
-  Redirect('http://fhir.ch/ig/ch-umzh-connect/1.0.0-ballot/DocumentReference-DocDischargeReportOrthopedics.html');
+  Redirect('https://fhir.ch/ig/ch-umzh-connect/1.0.0/DocumentReference-DocDischargeReportOrthopedics.html');
 else 
-  Redirect('http://fhir.ch/ig/ch-umzh-connect/1.0.0-ballot/DocumentReference-DocDischargeReportOrthopedics.xml');
+  Redirect('https://fhir.ch/ig/ch-umzh-connect/1.0.0/DocumentReference-DocDischargeReportOrthopedics.xml');
 ?>
     
 You should not be seeing this page. If you do, PHP has failed badly.

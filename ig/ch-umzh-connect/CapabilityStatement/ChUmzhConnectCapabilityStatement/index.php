@@ -7,19 +7,19 @@ function Redirect($url)
 
 $accept = $_SERVER['HTTP_ACCEPT'];
 if (strpos($accept, 'application/json+fhir') !== false)
-  Redirect('http://fhir.ch/ig/ch-umzh-connect/1.0.0-ballot/CapabilityStatement-ChUmzhConnectCapabilityStatement.json2');
+  Redirect('https://fhir.ch/ig/ch-umzh-connect/1.0.0/CapabilityStatement-ChUmzhConnectCapabilityStatement.json2');
 elseif (strpos($accept, 'application/fhir+json') !== false)
-  Redirect('http://fhir.ch/ig/ch-umzh-connect/1.0.0-ballot/CapabilityStatement-ChUmzhConnectCapabilityStatement.json1');
+  Redirect('https://fhir.ch/ig/ch-umzh-connect/1.0.0/CapabilityStatement-ChUmzhConnectCapabilityStatement.json1');
 elseif (strpos($accept, 'json') !== false)
-  Redirect('http://fhir.ch/ig/ch-umzh-connect/1.0.0-ballot/CapabilityStatement-ChUmzhConnectCapabilityStatement.json');
+  Redirect('https://fhir.ch/ig/ch-umzh-connect/1.0.0/CapabilityStatement-ChUmzhConnectCapabilityStatement.json');
 elseif (strpos($accept, 'application/xml+fhir') !== false)
-  Redirect('http://fhir.ch/ig/ch-umzh-connect/1.0.0-ballot/CapabilityStatement-ChUmzhConnectCapabilityStatement.xml2');
+  Redirect('https://fhir.ch/ig/ch-umzh-connect/1.0.0/CapabilityStatement-ChUmzhConnectCapabilityStatement.xml2');
 elseif (strpos($accept, 'application/fhir+xml') !== false)
-  Redirect('http://fhir.ch/ig/ch-umzh-connect/1.0.0-ballot/CapabilityStatement-ChUmzhConnectCapabilityStatement.xml1');
+  Redirect('https://fhir.ch/ig/ch-umzh-connect/1.0.0/CapabilityStatement-ChUmzhConnectCapabilityStatement.xml1');
 elseif (strpos($accept, 'html') !== false)
-  Redirect('http://fhir.ch/ig/ch-umzh-connect/1.0.0-ballot/CapabilityStatement-ChUmzhConnectCapabilityStatement.html');
+  Redirect('https://fhir.ch/ig/ch-umzh-connect/1.0.0/CapabilityStatement-ChUmzhConnectCapabilityStatement.html');
 else 
-  Redirect('http://fhir.ch/ig/ch-umzh-connect/1.0.0-ballot/CapabilityStatement-ChUmzhConnectCapabilityStatement.xml');
+  Redirect('https://fhir.ch/ig/ch-umzh-connect/1.0.0/CapabilityStatement-ChUmzhConnectCapabilityStatement.xml');
 ?>
     
 You should not be seeing this page. If you do, PHP has failed badly.
