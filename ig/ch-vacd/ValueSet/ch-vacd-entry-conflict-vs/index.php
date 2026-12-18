@@ -7,19 +7,19 @@ function Redirect($url)
 
 $accept = $_SERVER['HTTP_ACCEPT'];
 if (strpos($accept, 'application/json+fhir') !== false)
-  Redirect('http://fhir.ch/ig/ch-vacd/7.0.0-ballot/ValueSet-ch-vacd-entry-conflict-vs.json2');
+  Redirect('https://fhir.ch/ig/ch-vacd/7.0.0/ValueSet-ch-vacd-entry-conflict-vs.json2');
 elseif (strpos($accept, 'application/fhir+json') !== false)
-  Redirect('http://fhir.ch/ig/ch-vacd/7.0.0-ballot/ValueSet-ch-vacd-entry-conflict-vs.json1');
+  Redirect('https://fhir.ch/ig/ch-vacd/7.0.0/ValueSet-ch-vacd-entry-conflict-vs.json1');
 elseif (strpos($accept, 'json') !== false)
-  Redirect('http://fhir.ch/ig/ch-vacd/7.0.0-ballot/ValueSet-ch-vacd-entry-conflict-vs.json');
+  Redirect('https://fhir.ch/ig/ch-vacd/7.0.0/ValueSet-ch-vacd-entry-conflict-vs.json');
 elseif (strpos($accept, 'application/xml+fhir') !== false)
-  Redirect('http://fhir.ch/ig/ch-vacd/7.0.0-ballot/ValueSet-ch-vacd-entry-conflict-vs.xml2');
+  Redirect('https://fhir.ch/ig/ch-vacd/7.0.0/ValueSet-ch-vacd-entry-conflict-vs.xml2');
 elseif (strpos($accept, 'application/fhir+xml') !== false)
-  Redirect('http://fhir.ch/ig/ch-vacd/7.0.0-ballot/ValueSet-ch-vacd-entry-conflict-vs.xml1');
+  Redirect('https://fhir.ch/ig/ch-vacd/7.0.0/ValueSet-ch-vacd-entry-conflict-vs.xml1');
 elseif (strpos($accept, 'html') !== false)
-  Redirect('http://fhir.ch/ig/ch-vacd/7.0.0-ballot/ValueSet-ch-vacd-entry-conflict-vs.html');
+  Redirect('https://fhir.ch/ig/ch-vacd/7.0.0/ValueSet-ch-vacd-entry-conflict-vs.html');
 else 
-  Redirect('http://fhir.ch/ig/ch-vacd/7.0.0-ballot/ValueSet-ch-vacd-entry-conflict-vs.xml');
+  Redirect('https://fhir.ch/ig/ch-vacd/7.0.0/ValueSet-ch-vacd-entry-conflict-vs.xml');
 ?>
     
 You should not be seeing this page. If you do, PHP has failed badly.

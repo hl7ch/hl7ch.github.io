@@ -7,19 +7,19 @@ function Redirect($url)
 
 $accept = $_SERVER['HTTP_ACCEPT'];
 if (strpos($accept, 'application/json+fhir') !== false)
-  Redirect('http://fhir.ch/ig/ch-vacd/7.0.0-ballot/Bundle-1-5-ImmunizationRecommendationResponse.json2');
+  Redirect('https://fhir.ch/ig/ch-vacd/7.0.0/Bundle-1-5-ImmunizationRecommendationResponse.json2');
 elseif (strpos($accept, 'application/fhir+json') !== false)
-  Redirect('http://fhir.ch/ig/ch-vacd/7.0.0-ballot/Bundle-1-5-ImmunizationRecommendationResponse.json1');
+  Redirect('https://fhir.ch/ig/ch-vacd/7.0.0/Bundle-1-5-ImmunizationRecommendationResponse.json1');
 elseif (strpos($accept, 'json') !== false)
-  Redirect('http://fhir.ch/ig/ch-vacd/7.0.0-ballot/Bundle-1-5-ImmunizationRecommendationResponse.json');
+  Redirect('https://fhir.ch/ig/ch-vacd/7.0.0/Bundle-1-5-ImmunizationRecommendationResponse.json');
 elseif (strpos($accept, 'application/xml+fhir') !== false)
-  Redirect('http://fhir.ch/ig/ch-vacd/7.0.0-ballot/Bundle-1-5-ImmunizationRecommendationResponse.xml2');
+  Redirect('https://fhir.ch/ig/ch-vacd/7.0.0/Bundle-1-5-ImmunizationRecommendationResponse.xml2');
 elseif (strpos($accept, 'application/fhir+xml') !== false)
-  Redirect('http://fhir.ch/ig/ch-vacd/7.0.0-ballot/Bundle-1-5-ImmunizationRecommendationResponse.xml1');
+  Redirect('https://fhir.ch/ig/ch-vacd/7.0.0/Bundle-1-5-ImmunizationRecommendationResponse.xml1');
 elseif (strpos($accept, 'html') !== false)
-  Redirect('http://fhir.ch/ig/ch-vacd/7.0.0-ballot/Bundle-1-5-ImmunizationRecommendationResponse.html');
+  Redirect('https://fhir.ch/ig/ch-vacd/7.0.0/Bundle-1-5-ImmunizationRecommendationResponse.html');
 else 
-  Redirect('http://fhir.ch/ig/ch-vacd/7.0.0-ballot/Bundle-1-5-ImmunizationRecommendationResponse.xml');
+  Redirect('https://fhir.ch/ig/ch-vacd/7.0.0/Bundle-1-5-ImmunizationRecommendationResponse.xml');
 ?>
     
 You should not be seeing this page. If you do, PHP has failed badly.

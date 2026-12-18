@@ -1,0 +1,73 @@
+# TC Device Aggregator - CH VACD (R4) v7.0.0
+
+## Example Device: TC Device Aggregator
+
+**identifier**: [GLN](http://fhir.ch/ig/ch-term/3.5.0/NamingSystem-gln.html)/7601999999981
+
+**status**: Active
+
+**manufacturer**: The Aggregator Company
+
+**manufactureDate**: 2023-01-01
+
+### DeviceNames
+
+| | | |
+| :--- | :--- | :--- |
+| - | **Name** | **Type** |
+| * | Vaccination Aggregator | Manufacturer name |
+
+### Versions
+
+| | |
+| :--- | :--- |
+| - | **Value** |
+| * | v1.0.0 |
+
+**contact**: ph: tel:+41.56.299.55.22(Work), [mailto:resultate@aggregator.ch](mailto:mailto:resultate@aggregator.ch), [http://www.aggregator.ch](http://www.aggregator.ch)
+
+**location**: [Unnamed Location](Location-TC-Device-Aggregator-Location.md)
+
+
+
+## Resource Content
+
+```json
+{
+  "resourceType" : "Device",
+  "id" : "TC-Device-Aggregator",
+  "identifier" : [{
+    "system" : "urn:oid:2.51.1.3",
+    "value" : "7601999999981"
+  }],
+  "status" : "active",
+  "manufacturer" : "The Aggregator Company",
+  "manufactureDate" : "2023-01-01",
+  "deviceName" : [{
+    "name" : "Vaccination Aggregator",
+    "type" : "manufacturer-name"
+  }],
+  "version" : [{
+    "value" : "v1.0.0"
+  }],
+  "contact" : [{
+    "system" : "phone",
+    "value" : "tel:+41.56.299.55.22",
+    "use" : "work"
+  },
+  {
+    "system" : "email",
+    "value" : "mailto:resultate@aggregator.ch",
+    "use" : "work"
+  },
+  {
+    "system" : "url",
+    "value" : "http://www.aggregator.ch",
+    "use" : "work"
+  }],
+  "location" : {
+    "reference" : "Location/TC-Device-Aggregator-Location"
+  }
+}
+
+```

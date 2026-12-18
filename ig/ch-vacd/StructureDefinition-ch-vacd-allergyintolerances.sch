@@ -30,13 +30,13 @@
   <sch:pattern>
     <sch:title>f:AllergyIntolerance/f:reaction</sch:title>
     <sch:rule context="f:AllergyIntolerance/f:reaction">
-      <sch:assert test="count(f:extension[@url = 'http://hl7.org/fhir/StructureDefinition/allergyintolerance-certainty|5.3.0']) &lt;= 1">extension with URL = 'http://hl7.org/fhir/StructureDefinition/allergyintolerance-certainty|5.3.0': maximum cardinality of 'extension' is 1</sch:assert>
-      <sch:assert test="count(f:extension[@url = 'http://hl7.org/fhir/StructureDefinition/allergyintolerance-duration|5.3.0']) &lt;= 1">extension with URL = 'http://hl7.org/fhir/StructureDefinition/allergyintolerance-duration|5.3.0': maximum cardinality of 'extension' is 1</sch:assert>
-      <sch:assert test="count(f:extension[@url = 'http://hl7.org/fhir/StructureDefinition/openEHR-location|5.3.0']) &lt;= 1">extension with URL = 'http://hl7.org/fhir/StructureDefinition/openEHR-location|5.3.0': maximum cardinality of 'extension' is 1</sch:assert>
-      <sch:assert test="count(f:extension[@url = 'http://hl7.org/fhir/StructureDefinition/openEHR-exposureDate|5.3.0']) &lt;= 1">extension with URL = 'http://hl7.org/fhir/StructureDefinition/openEHR-exposureDate|5.3.0': maximum cardinality of 'extension' is 1</sch:assert>
-      <sch:assert test="count(f:extension[@url = 'http://hl7.org/fhir/StructureDefinition/openEHR-exposureDuration|5.3.0']) &lt;= 1">extension with URL = 'http://hl7.org/fhir/StructureDefinition/openEHR-exposureDuration|5.3.0': maximum cardinality of 'extension' is 1</sch:assert>
-      <sch:assert test="count(f:extension[@url = 'http://hl7.org/fhir/StructureDefinition/openEHR-exposureDescription|5.3.0']) &lt;= 1">extension with URL = 'http://hl7.org/fhir/StructureDefinition/openEHR-exposureDescription|5.3.0': maximum cardinality of 'extension' is 1</sch:assert>
-      <sch:assert test="count(f:extension[@url = 'http://hl7.org/fhir/StructureDefinition/openEHR-management|5.3.0']) &lt;= 1">extension with URL = 'http://hl7.org/fhir/StructureDefinition/openEHR-management|5.3.0': maximum cardinality of 'extension' is 1</sch:assert>
+      <sch:assert test="count(f:extension[@url = 'http://hl7.org/fhir/StructureDefinition/allergyintolerance-certainty|5.4.1']) &lt;= 1">extension with URL = 'http://hl7.org/fhir/StructureDefinition/allergyintolerance-certainty|5.4.1': maximum cardinality of 'extension' is 1</sch:assert>
+      <sch:assert test="count(f:extension[@url = 'http://hl7.org/fhir/StructureDefinition/allergyintolerance-duration|5.4.1']) &lt;= 1">extension with URL = 'http://hl7.org/fhir/StructureDefinition/allergyintolerance-duration|5.4.1': maximum cardinality of 'extension' is 1</sch:assert>
+      <sch:assert test="count(f:extension[@url = 'http://hl7.org/fhir/StructureDefinition/openEHR-location|5.4.1']) &lt;= 1">extension with URL = 'http://hl7.org/fhir/StructureDefinition/openEHR-location|5.4.1': maximum cardinality of 'extension' is 1</sch:assert>
+      <sch:assert test="count(f:extension[@url = 'http://hl7.org/fhir/StructureDefinition/openEHR-exposureDate|5.4.1']) &lt;= 1">extension with URL = 'http://hl7.org/fhir/StructureDefinition/openEHR-exposureDate|5.4.1': maximum cardinality of 'extension' is 1</sch:assert>
+      <sch:assert test="count(f:extension[@url = 'http://hl7.org/fhir/StructureDefinition/openEHR-exposureDuration|5.4.1']) &lt;= 1">extension with URL = 'http://hl7.org/fhir/StructureDefinition/openEHR-exposureDuration|5.4.1': maximum cardinality of 'extension' is 1</sch:assert>
+      <sch:assert test="count(f:extension[@url = 'http://hl7.org/fhir/StructureDefinition/openEHR-exposureDescription|5.4.1']) &lt;= 1">extension with URL = 'http://hl7.org/fhir/StructureDefinition/openEHR-exposureDescription|5.4.1': maximum cardinality of 'extension' is 1</sch:assert>
+      <sch:assert test="count(f:extension[@url = 'http://hl7.org/fhir/StructureDefinition/openEHR-management|5.4.1']) &lt;= 1">extension with URL = 'http://hl7.org/fhir/StructureDefinition/openEHR-management|5.4.1': maximum cardinality of 'extension' is 1</sch:assert>
     </sch:rule>
   </sch:pattern>
 </sch:schema>

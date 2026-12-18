@@ -1,0 +1,890 @@
+{
+  "resourceType" : "CapabilityStatement",
+  "id" : "ch-vacd-api-capstmt-srv",
+  "text" : {
+    "status" : "extensions",
+    "div" : "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>Generated Narrative: CapabilityStatement ch-vacd-api-capstmt-srv</b></p><a name=\"ch-vacd-api-capstmt-srv\"> </a><a name=\"hcch-vacd-api-capstmt-srv\"> </a><h2 id=\"title\">CH VACD FHIR API CapabilityStatement for server</h2><ul><li>Implementation Guide Version: 7.0.0 </li><li>FHIR Version: 4.0.1 </li><li>Supported Formats: <code>application/fhir+xml</code>, <code>application/fhir+json</code></li><li>Published on: 2026-10-20 00:00:00+0100 </li><li>Published by: HL7 Switzerland </li></ul><blockquote class=\"impl-note\"><p><strong>Note to Implementers: FHIR Capabilities</strong></p><p>Any FHIR capability may be 'allowed' by the system unless explicitly marked as 'SHALL NOT'. A few items are marked as MAY in the Implementation Guide to highlight their potential relevance to the use case.</p></blockquote><h2 id=\"rest\">FHIR RESTful Capabilities</h2><div class=\"panel panel-default\"><div class=\"panel-heading\"><h3 id=\"mode1\" class=\"panel-title\">Mode: <code>server</code></h3></div><div class=\"panel-body\"><div><p>The server will handle all resources and also complete vaccination documents</p>\n</div><div class=\"lead\"><em>Security</em></div><blockquote><div><p>Vaccination data is sensitive personal health data. A system implementing this CapabilityStatement is responsible for protecting it in accordance with the applicable legal requirements (e.g., the Swiss Federal Act on Data Protection) and the security policies of the environment in which it is deployed.</p>\n<p>This implementation guide does not define a specific security mechanism. Implementers should at least address the following aspects:</p>\n<ul>\n<li><strong>Transport security:</strong> All communication should be encrypted using TLS.</li>\n<li><strong>Authentication:</strong> Users and client systems must be reliably identified before accessing the API, e.g., using OAuth 2.0 and OpenID Connect, or the <a href=\"https://hl7.org/fhir/smart-app-launch/\">SMART App Launch</a> framework.</li>\n<li><strong>Authorization:</strong> Access should be limited to the data a user or client is entitled to see, for example, restricting a patient app to the patient's own data.</li>\n<li><strong>Consent:</strong> Patient consent and access policies must be respected when data is read or shared.</li>\n<li><strong>Audit logging:</strong> Access to and changes of data should be logged in a traceable way, e.g., using <a href=\"https://hl7.org/fhir/R4/auditevent.html\">AuditEvent</a> resources.</li>\n</ul>\n<p>If the API is used within the Swiss EPR, the security requirements of the EPR apply.</p>\n<p>For further guidance, see <a href=\"https://hl7.org/fhir/R4/security.html\">FHIR Security</a>.</p>\n</div></blockquote><div class=\"lead\"><em>Summary of System-wide Interactions</em></div><ul><li><strong>MAY </strong>support the <code>transaction</code>interaction described as follows:<div><p>Create/update resources as Batch or Transaction</p>\n</div></li></ul></div></div><h3 id=\"resourcesCap1\">Capabilities by Resource/Profile</h3><h4 id=\"resourcesSummary1\">Summary</h4><p>The summary table lists the resources that are part of this configuration, and for each resource it lists:</p><ul><li>The relevant profiles (if any)</li><li>The interactions supported by each resource (<b><span class=\"bg-info\">R</span></b>ead, <b><span class=\"bg-info\">S</span></b>earch, <b><span class=\"bg-info\">U</span></b>pdate, and <b><span class=\"bg-info\">C</span></b>reate, are always shown, while <b><span class=\"bg-info\">VR</span></b>ead, <b><span class=\"bg-info\">P</span></b>atch, <b><span class=\"bg-info\">D</span></b>elete, <b><span class=\"bg-info\">H</span></b>istory on <b><span class=\"bg-info\">I</span></b>nstance, or <b><span class=\"bg-info\">H</span></b>istory on <b><span class=\"bg-info\">T</span></b>ype are only present if at least one of the resources has support for them.</li><li><span>The required, recommended, and some optional search parameters (if any). </span></li><li>The linked resources enabled for <code>_include</code></li><li>The other resources enabled for <code>_revinclude</code></li><li>The operations on the resource (if any)</li></ul><div class=\"table-responsive\"><table class=\"grid\"><thead><tr><th><b>Resource Type</b></th><th><b>Profile</b></th><th class=\"text-center\"><b title=\"GET a resource (read interaction)\">R</b></th><th class=\"text-center\"><b title=\"GET all set of resources of the type (search interaction)\">S</b></th><th class=\"text-center\"><b title=\"PUT a new resource version (update interaction)\">U</b></th><th class=\"text-center\"><b title=\"POST a new resource (create interaction)\">C</b></th><th><b title=\"Required and recommended search parameters\">Searches</b></th><th><code><b>_include</b></code></th><th><code><b>_revinclude</b></code></th><th><b>Operations</b></th></tr></thead><tbody><tr><td><a href=\"#Bundle1-1\">Bundle</a></td><td><a href=\"http://fhir.ch/ig/ch-core/7.0.0/StructureDefinition-ch-core-document.html\">CH Core Document</a><br/><em>Additional supported profiles:</em><br/>\u00a0\u00a0<a href=\"http://fhir.ch/ig/ch-core/7.0.0/StructureDefinition-ch-core-document-epr.html\">CH Core Document EPR</a><br/>\u00a0\u00a0<a href=\"StructureDefinition-ch-vacd-document-immunization-administration.html\">CH VACD Immunization Administration Document</a><br/>\u00a0\u00a0<a href=\"StructureDefinition-ch-vacd-document-vaccination-record.html\">CH VACD Vaccination Record Document</a></td><td class=\"text-center\"><img src=\"conf-optional.png\" alt=\"MAY\" title=\"MAY\"/></td><td class=\"text-center\"><img src=\"conf-optional.png\" alt=\"MAY\" title=\"MAY\"/></td><td class=\"text-center\"/><td class=\"text-center\"><img src=\"conf-optional.png\" alt=\"MAY\" title=\"MAY\"/></td><td>composition, type</td><td/><td/><td/></tr><tr><td><a href=\"#Composition1-2\">Composition</a></td><td><a href=\"http://fhir.ch/ig/ch-core/7.0.0/StructureDefinition-ch-core-composition.html\">CH Core Composition</a><br/><em>Additional supported profiles:</em><br/>\u00a0\u00a0<a href=\"http://fhir.ch/ig/ch-core/7.0.0/StructureDefinition-ch-core-composition-epr.html\">CH Core Composition EPR</a><br/>\u00a0\u00a0<a href=\"StructureDefinition-ch-vacd-composition-immunization-administration.html\">CH VACD Immunization Administration Composition</a><br/>\u00a0\u00a0<a href=\"StructureDefinition-ch-vacd-composition-vaccination-record.html\">CH VACD VaccinationRecord Composition</a></td><td class=\"text-center\"><img src=\"conf-optional.png\" alt=\"MAY\" title=\"MAY\"/></td><td class=\"text-center\"><img src=\"conf-optional.png\" alt=\"MAY\" title=\"MAY\"/></td><td class=\"text-center\"><img src=\"conf-optional.png\" alt=\"MAY\" title=\"MAY\"/></td><td class=\"text-center\"><img src=\"conf-optional.png\" alt=\"MAY\" title=\"MAY\"/></td><td>patient</td><td/><td/><td><code>$document</code></td></tr><tr><td><a href=\"#Patient1-3\">Patient</a></td><td><a href=\"http://fhir.ch/ig/ch-core/7.0.0/StructureDefinition-ch-core-patient.html\">CH Core Patient</a><br/><em>Additional supported profiles:</em><br/>\u00a0\u00a0<a href=\"http://fhir.ch/ig/ch-core/7.0.0/StructureDefinition-ch-core-patient-epr.html\">CH Core Patient EPR</a></td><td class=\"text-center\"><img src=\"conf-required.png\" alt=\"supported\" title=\"supported\"/></td><td class=\"text-center\"><img src=\"conf-required.png\" alt=\"supported\" title=\"supported\"/></td><td class=\"text-center\"><img src=\"conf-optional.png\" alt=\"MAY\" title=\"MAY\"/></td><td class=\"text-center\"><img src=\"conf-optional.png\" alt=\"MAY\" title=\"MAY\"/></td><td>name, family, given, birthdate, gender, identifier, address</td><td><code>*</code></td><td/><td><code>$export-document</code></td></tr><tr><td><a href=\"#RelatedPerson1-4\">RelatedPerson</a></td><td><a href=\"http://fhir.ch/ig/ch-core/7.0.0/StructureDefinition-ch-core-relatedperson.html\">CH Core RelatedPerson</a></td><td class=\"text-center\"><img src=\"conf-optional.png\" alt=\"MAY\" title=\"MAY\"/></td><td class=\"text-center\"><img src=\"conf-optional.png\" alt=\"MAY\" title=\"MAY\"/></td><td class=\"text-center\"><img src=\"conf-optional.png\" alt=\"MAY\" title=\"MAY\"/></td><td class=\"text-center\"><img src=\"conf-optional.png\" alt=\"MAY\" title=\"MAY\"/></td><td>patient, name</td><td><code>*</code></td><td/><td/></tr><tr><td><a href=\"#PractitionerRole1-5\">PractitionerRole</a></td><td><a href=\"http://fhir.ch/ig/ch-core/7.0.0/StructureDefinition-ch-core-practitionerrole.html\">CH Core PractitionerRole</a><br/><em>Additional supported profiles:</em><br/>\u00a0\u00a0<a href=\"http://fhir.ch/ig/ch-core/7.0.0/StructureDefinition-ch-core-practitionerrole-epr.html\">CH Core PractitionerRole EPR</a></td><td class=\"text-center\"><img src=\"conf-required.png\" alt=\"supported\" title=\"supported\"/></td><td class=\"text-center\"><img src=\"conf-required.png\" alt=\"supported\" title=\"supported\"/></td><td class=\"text-center\"><img src=\"conf-optional.png\" alt=\"MAY\" title=\"MAY\"/></td><td class=\"text-center\"><img src=\"conf-optional.png\" alt=\"MAY\" title=\"MAY\"/></td><td>practitioner, organization</td><td><code>*</code></td><td/><td/></tr><tr><td><a href=\"#Practitioner1-6\">Practitioner</a></td><td><a href=\"http://fhir.ch/ig/ch-core/7.0.0/StructureDefinition-ch-core-practitioner.html\">CH Core Practitioner</a><br/><em>Additional supported profiles:</em><br/>\u00a0\u00a0<a href=\"http://fhir.ch/ig/ch-core/7.0.0/StructureDefinition-ch-core-practitioner-epr.html\">CH Core Practitioner EPR</a></td><td class=\"text-center\"><img src=\"conf-required.png\" alt=\"supported\" title=\"supported\"/></td><td class=\"text-center\"><img src=\"conf-required.png\" alt=\"supported\" title=\"supported\"/></td><td class=\"text-center\"><img src=\"conf-optional.png\" alt=\"MAY\" title=\"MAY\"/></td><td class=\"text-center\"><img src=\"conf-optional.png\" alt=\"MAY\" title=\"MAY\"/></td><td>name, family, given, identifier, address</td><td><code>*</code></td><td/><td/></tr><tr><td><a href=\"#Organization1-7\">Organization</a></td><td><a href=\"http://fhir.ch/ig/ch-core/7.0.0/StructureDefinition-ch-core-organization.html\">CH Core Organization</a><br/><em>Additional supported profiles:</em><br/>\u00a0\u00a0<a href=\"http://fhir.ch/ig/ch-core/7.0.0/StructureDefinition-ch-core-organization-epr.html\">CH Core Organization EPR</a></td><td class=\"text-center\"><img src=\"conf-required.png\" alt=\"supported\" title=\"supported\"/></td><td class=\"text-center\"><img src=\"conf-required.png\" alt=\"supported\" title=\"supported\"/></td><td class=\"text-center\"><img src=\"conf-optional.png\" alt=\"MAY\" title=\"MAY\"/></td><td class=\"text-center\"><img src=\"conf-optional.png\" alt=\"MAY\" title=\"MAY\"/></td><td>name, identifier</td><td><code>*</code></td><td/><td/></tr><tr><td><a href=\"#Immunization1-8\">Immunization</a></td><td><a href=\"StructureDefinition-ch-vacd-immunization.html\">CH VACD Immunization</a></td><td class=\"text-center\"><img src=\"conf-required.png\" alt=\"supported\" title=\"supported\"/></td><td class=\"text-center\"><img src=\"conf-required.png\" alt=\"supported\" title=\"supported\"/></td><td class=\"text-center\"><img src=\"conf-optional.png\" alt=\"MAY\" title=\"MAY\"/></td><td class=\"text-center\"><img src=\"conf-optional.png\" alt=\"MAY\" title=\"MAY\"/></td><td>patient, vaccine-code, target-disease, date, identifier</td><td><code>*</code></td><td/><td/></tr><tr><td><a href=\"#AllergyIntolerance1-9\">AllergyIntolerance</a></td><td><a href=\"StructureDefinition-ch-vacd-allergyintolerances.html\">CH VACD AllergyIntolerance</a></td><td class=\"text-center\"><img src=\"conf-required.png\" alt=\"supported\" title=\"supported\"/></td><td class=\"text-center\"><img src=\"conf-required.png\" alt=\"supported\" title=\"supported\"/></td><td class=\"text-center\"><img src=\"conf-optional.png\" alt=\"MAY\" title=\"MAY\"/></td><td class=\"text-center\"><img src=\"conf-optional.png\" alt=\"MAY\" title=\"MAY\"/></td><td>patient, code, identifier</td><td><code>*</code></td><td/><td/></tr><tr><td><a href=\"#Condition1-10\">Condition</a></td><td><a href=\"StructureDefinition-ch-vacd-condition.html\">CH VACD Condition Profile</a><br/><em>Additional supported profiles:</em><br/>\u00a0\u00a0<a href=\"StructureDefinition-ch-vacd-basic-immunization.html\">CH VACD Basic Immunization</a><br/>\u00a0\u00a0<a href=\"StructureDefinition-ch-vacd-medical-problems.html\">CH VACD Medical Problems</a><br/>\u00a0\u00a0<a href=\"StructureDefinition-ch-vacd-pastillnesses.html\">CH VACD Past Illness</a><br/>\u00a0\u00a0<a href=\"StructureDefinition-ch-vacd-travel-information.html\">CH VACD Travel Information</a></td><td class=\"text-center\"><img src=\"conf-required.png\" alt=\"supported\" title=\"supported\"/></td><td class=\"text-center\"><img src=\"conf-required.png\" alt=\"supported\" title=\"supported\"/></td><td class=\"text-center\"><img src=\"conf-optional.png\" alt=\"MAY\" title=\"MAY\"/></td><td class=\"text-center\"><img src=\"conf-optional.png\" alt=\"MAY\" title=\"MAY\"/></td><td>patient, code, identifier</td><td><code>*</code></td><td/><td/></tr><tr><td><a href=\"#Observation1-11\">Observation</a></td><td><a href=\"StructureDefinition-ch-vacd-laboratory-serology.html\">CH VACD Laboratory And Serology</a></td><td class=\"text-center\"><img src=\"conf-required.png\" alt=\"supported\" title=\"supported\"/></td><td class=\"text-center\"><img src=\"conf-required.png\" alt=\"supported\" title=\"supported\"/></td><td class=\"text-center\"><img src=\"conf-optional.png\" alt=\"MAY\" title=\"MAY\"/></td><td class=\"text-center\"><img src=\"conf-optional.png\" alt=\"MAY\" title=\"MAY\"/></td><td>patient, code, identifier</td><td><code>*</code></td><td/><td/></tr><tr><td><a href=\"#Medication1-12\">Medication</a></td><td><a href=\"StructureDefinition-ch-vacd-medication-for-immunization.html\">CH VACD Medication For Immunization</a></td><td class=\"text-center\"><img src=\"conf-required.png\" alt=\"supported\" title=\"supported\"/></td><td class=\"text-center\"><img src=\"conf-required.png\" alt=\"supported\" title=\"supported\"/></td><td class=\"text-center\"><img src=\"conf-optional.png\" alt=\"MAY\" title=\"MAY\"/></td><td class=\"text-center\"><img src=\"conf-optional.png\" alt=\"MAY\" title=\"MAY\"/></td><td>code, identifier</td><td><code>*</code></td><td/><td/></tr><tr><td><a href=\"#Location1-13\">Location</a></td><td><a href=\"StructureDefinition-ch-vacd-travel-location.html\">CH VACD Travel Location</a></td><td class=\"text-center\"><img src=\"conf-required.png\" alt=\"supported\" title=\"supported\"/></td><td class=\"text-center\"/><td class=\"text-center\"><img src=\"conf-optional.png\" alt=\"MAY\" title=\"MAY\"/></td><td class=\"text-center\"><img src=\"conf-optional.png\" alt=\"MAY\" title=\"MAY\"/></td><td></td><td/><td/><td/></tr><tr><td><a href=\"#Binary1-14\">Binary</a></td><td>\u00a0</td><td class=\"text-center\"><img src=\"conf-required.png\" alt=\"supported\" title=\"supported\"/></td><td class=\"text-center\"/><td class=\"text-center\"><img src=\"conf-optional.png\" alt=\"MAY\" title=\"MAY\"/></td><td class=\"text-center\"><img src=\"conf-optional.png\" alt=\"MAY\" title=\"MAY\"/></td><td></td><td/><td/><td/></tr><tr><td><a href=\"#Device1-15\">Device</a></td><td>\u00a0</td><td class=\"text-center\"><img src=\"conf-required.png\" alt=\"supported\" title=\"supported\"/></td><td class=\"text-center\"/><td class=\"text-center\"><img src=\"conf-optional.png\" alt=\"MAY\" title=\"MAY\"/></td><td class=\"text-center\"><img src=\"conf-optional.png\" alt=\"MAY\" title=\"MAY\"/></td><td></td><td/><td/><td/></tr><tr><td><a href=\"#ImmunizationRecommendation1-16\">ImmunizationRecommendation</a></td><td>\u00a0</td><td class=\"text-center\"/><td class=\"text-center\"/><td class=\"text-center\"/><td class=\"text-center\"/><td></td><td/><td/><td/></tr><tr><td><a href=\"#OperationDefinition1-17\">OperationDefinition</a></td><td><a href=\"http://hl7.org/fhir/R4/operationdefinition.html\">OperationDefinition</a></td><td class=\"text-center\"><img src=\"conf-required.png\" alt=\"supported\" title=\"supported\"/></td><td class=\"text-center\"/><td class=\"text-center\"/><td class=\"text-center\"/><td></td><td><code>*</code></td><td/><td/></tr></tbody></table></div><hr/><div class=\"panel panel-default\"><div class=\"panel-heading\"><h4 id=\"Bundle1-1\" class=\"panel-title\"><span style=\"float: right;\">Resource Conformance: supported </span>Bundle</h4></div><div class=\"panel-body\"><div class=\"container\"><div class=\"row\"><div class=\"col-lg-6\"><span class=\"lead\">Base System Profile</span><br/><a href=\"http://fhir.ch/ig/ch-core/7.0.0/StructureDefinition-ch-core-document.html\">CH Core Document</a></div><div class=\"col-lg-3\"><span class=\"lead\">Profile Conformance</span><br/><b>SHALL</b></div><div class=\"col-lg-3\"><span class=\"lead\">Reference Policy</span><br/></div></div><p/><div class=\"row\"><div class=\"col-12\"><span class=\"lead\">Documentation</span><blockquote><div><p>Submitting a complete document Bundle (Immunization Administration or Vaccination Record profile) in a create operation triggers processing of all entries in the document.\nEntries that are not yet known to the system are created, and entries that already exist are updated.</p>\n</div></blockquote></div></div><p/><div class=\"row\"><div class=\"col-lg-6\"><span class=\"lead\">Supported Profiles</span><p><a href=\"http://fhir.ch/ig/ch-core/7.0.0/StructureDefinition-ch-core-document-epr.html\">CH Core Document EPR</a><br/><a href=\"StructureDefinition-ch-vacd-document-immunization-administration.html\">CH VACD Immunization Administration Document</a><br/><a href=\"StructureDefinition-ch-vacd-document-vaccination-record.html\">CH VACD Vaccination Record Document</a></p></div><div class=\"col-lg-6\"><span class=\"lead\">Interaction summary</span><br/><ul><li><strong>MAY</strong> support <br/><code>create</code><div><p>Create a Bundle resource.</p>\n</div><code>read</code><div><p>Read a Bundle resource by id.</p>\n</div><code>search-type</code><div><p>Search for Bundle resources.</p>\n</div></li></ul></div></div><div class=\"row\"><div class=\"col-lg-7\"><span class=\"lead\">Search Parameters</span><table class=\"table table-condensed table-hover\"><thead><tr><th>Conformance</th><th>Parameter</th><th>Type</th><th>Documentation</th></tr></thead><tbody><tr><td><b>SHALL</b></td><td>composition</td><td><code>reference</code></td><td><div><p>The first resource in the bundle, if the bundle type is &quot;document&quot; - is a composition, and this parameter provides access to search its contents.</p>\n</div></td></tr><tr><td><b>SHALL</b></td><td>type</td><td><code>token</code></td><td><div><p>The kind of bundle; use document to search for document bundles.</p>\n</div></td></tr></tbody></table></div><div class=\"col-lg-5\">\u00a0</div></div></div></div></div><div class=\"panel panel-default\"><div class=\"panel-heading\"><h4 id=\"Composition1-2\" class=\"panel-title\"><span style=\"float: right;\">Resource Conformance: supported </span>Composition</h4></div><div class=\"panel-body\"><div class=\"container\"><div class=\"row\"><div class=\"col-lg-6\"><span class=\"lead\">Base System Profile</span><br/><a href=\"http://fhir.ch/ig/ch-core/7.0.0/StructureDefinition-ch-core-composition.html\">CH Core Composition</a></div><div class=\"col-lg-3\"><span class=\"lead\">Profile Conformance</span><br/><b>SHALL</b></div><div class=\"col-lg-3\"><span class=\"lead\">Reference Policy</span><br/></div></div><p/><div class=\"row\"><div class=\"col-12\"><span class=\"lead\">Documentation</span><blockquote><div><p>Creating a composition and using the operation $document may be usefull to export e.g. an immunization administration document containing the last changes made for the referenced patient.&quot;</p>\n</div></blockquote></div></div><p/><div class=\"row\"><div class=\"col-lg-6\"><span class=\"lead\">Supported Profiles</span><p><a href=\"http://fhir.ch/ig/ch-core/7.0.0/StructureDefinition-ch-core-composition-epr.html\">CH Core Composition EPR</a><br/><a href=\"StructureDefinition-ch-vacd-composition-immunization-administration.html\">CH VACD Immunization Administration Composition</a><br/><a href=\"StructureDefinition-ch-vacd-composition-vaccination-record.html\">CH VACD VaccinationRecord Composition</a></p></div><div class=\"col-lg-6\"><span class=\"lead\">Interaction summary</span><br/><ul><li><strong>MAY</strong> support <br/><code>create</code><div><p>Create a Composition resource.</p>\n</div><code>update</code><div><p>Update an existing Composition resource.</p>\n</div><code>read</code><div><p>Read a Composition resource by id.</p>\n</div><code>search-type</code><div><p>Search for Composition resources.</p>\n</div></li></ul></div></div><div class=\"row\"><div class=\"col-lg-7\"><span class=\"lead\">Search Parameters</span><table class=\"table table-condensed table-hover\"><thead><tr><th>Conformance</th><th>Parameter</th><th>Type</th><th>Documentation</th></tr></thead><tbody><tr><td><b>SHALL</b></td><td>patient</td><td><code>reference</code></td><td><div><p>Who and/or what the composition is about</p>\n</div></td></tr></tbody></table></div><div class=\"col-lg-5\">\u00a0</div></div><div class=\"row\"><div class=\"col-12\"><span class=\"lead\">Extended Operations</span><table class=\"table table-condensed table-hover\"><thead><tr><th>Conformance</th><th>Operation</th><th>Documentation</th></tr></thead><tbody><tr><td><b>MAY</b></td><td>$document</td><td><div><p>Generate export document according to the composition</p>\n</div></td></tr></tbody></table></div></div></div></div></div><div class=\"panel panel-default\"><div class=\"panel-heading\"><h4 id=\"Patient1-3\" class=\"panel-title\"><span style=\"float: right;\">Resource Conformance: supported </span>Patient</h4></div><div class=\"panel-body\"><div class=\"container\"><div class=\"row\"><div class=\"col-lg-6\"><span class=\"lead\">Base System Profile</span><br/><a href=\"http://fhir.ch/ig/ch-core/7.0.0/StructureDefinition-ch-core-patient.html\">CH Core Patient</a></div><div class=\"col-lg-3\"><span class=\"lead\">Profile Conformance</span><br/><b>SHALL</b></div><div class=\"col-lg-3\"><span class=\"lead\">Reference Policy</span><br/></div></div><p/><div class=\"row\"><div class=\"col-12\"><span class=\"lead\">Documentation</span><blockquote><div><p>The patient vaccination and immunization information will be exchanged for.</p>\n</div></blockquote></div></div><p/><div class=\"row\"><div class=\"col-lg-6\"><span class=\"lead\">Supported Profiles</span><p><a href=\"http://fhir.ch/ig/ch-core/7.0.0/StructureDefinition-ch-core-patient-epr.html\">CH Core Patient EPR</a></p></div><div class=\"col-lg-6\"><span class=\"lead\">Interaction summary</span><br/><ul><li><strong>MAY</strong> support <br/><code>create</code><div><p>Create a Patient resource.</p>\n</div><code>update</code><div><p>Update an existing Patient resource.</p>\n</div></li><li>Supports <br/><code>read</code><div><p>Read a Patient resource by id.</p>\n</div><code>search-type</code><div><p>Search for Patient resources.</p>\n</div></li></ul></div></div><div class=\"row\"><div class=\"col-lg-7\"><span class=\"lead\">Search Parameters</span><table class=\"table table-condensed table-hover\"><thead><tr><th>Conformance</th><th>Parameter</th><th>Type</th><th>Documentation</th></tr></thead><tbody><tr><td><b>MAY</b></td><td>name</td><td><code>string</code></td><td><div><p>A server defined search that may match any of the string fields in the HumanName, including family, give, prefix, suffix, suffix, and/or text</p>\n</div></td></tr><tr><td><b>MAY</b></td><td>family</td><td><code>string</code></td><td><div><p>A portion of the family name of the patient</p>\n</div></td></tr><tr><td><b>MAY</b></td><td>given</td><td><code>string</code></td><td><div><p>A portion of the given name of the patient</p>\n</div></td></tr><tr><td><b>MAY</b></td><td>birthdate</td><td><code>date</code></td><td><div><p>The patient's date of birth</p>\n</div></td></tr><tr><td><b>MAY</b></td><td>gender</td><td><code>token</code></td><td><div><p>Gender of the patient</p>\n</div></td></tr><tr><td><b>MAY</b></td><td>identifier</td><td><code>token</code></td><td><div><p>A patient identifier</p>\n</div></td></tr><tr><td><b>MAY</b></td><td>address</td><td><code>string</code></td><td><div><p>A server defined search that may match any of the string fields in the Address, including line, city, district, state, country, postalCode, and/or text</p>\n</div></td></tr></tbody></table></div><div class=\"col-lg-5\">\u00a0</div></div><div class=\"row\"><div class=\"col-12\"><span class=\"lead\">Extended Operations</span><table class=\"table table-condensed table-hover\"><thead><tr><th>Conformance</th><th>Operation</th><th>Documentation</th></tr></thead><tbody><tr><td><b>SHOULD</b></td><td><a href=\"OperationDefinition-ch-vacd-patient-export-operation.html\">$export-document</a></td><td><div><p>Generate export document according to the selected export type</p>\n</div></td></tr></tbody></table></div></div></div></div></div><div class=\"panel panel-default\"><div class=\"panel-heading\"><h4 id=\"RelatedPerson1-4\" class=\"panel-title\"><span style=\"float: right;\">Resource Conformance: supported </span>RelatedPerson</h4></div><div class=\"panel-body\"><div class=\"container\"><div class=\"row\"><div class=\"col-lg-6\"><span class=\"lead\">Base System Profile</span><br/><a href=\"http://fhir.ch/ig/ch-core/7.0.0/StructureDefinition-ch-core-relatedperson.html\">CH Core RelatedPerson</a></div><div class=\"col-lg-3\"><span class=\"lead\">Profile Conformance</span><br/><b>SHALL</b></div><div class=\"col-lg-3\"><span class=\"lead\">Reference Policy</span><br/></div></div><p/><div class=\"row\"><div class=\"col-lg-6\"><span class=\"lead\">Interaction summary</span><br/><ul><li><strong>MAY</strong> support <br/><code>create</code><div><p>Create a RelatedPerson resource.</p>\n</div><code>update</code><div><p>Update an existing RelatedPerson resource.</p>\n</div><code>read</code><div><p>Read a RelatedPerson resource by id.</p>\n</div><code>search-type</code><div><p>Search for RelatedPerson resources.</p>\n</div></li></ul></div></div><div class=\"row\"><div class=\"col-lg-7\"><span class=\"lead\">Search Parameters</span><table class=\"table table-condensed table-hover\"><thead><tr><th>Conformance</th><th>Parameter</th><th>Type</th><th>Documentation</th></tr></thead><tbody><tr><td><b>SHALL</b></td><td>patient</td><td><code>reference</code></td><td><div><p>The patient this related person is related to</p>\n</div></td></tr><tr><td><b>MAY</b></td><td>name</td><td><code>string</code></td><td><div><p>A server defined search that may match any of the string fields in the HumanName, including family, give, prefix, suffix, suffix, and/or text</p>\n</div></td></tr></tbody></table></div><div class=\"col-lg-5\">\u00a0</div></div></div></div></div><div class=\"panel panel-default\"><div class=\"panel-heading\"><h4 id=\"PractitionerRole1-5\" class=\"panel-title\"><span style=\"float: right;\">Resource Conformance: supported </span>PractitionerRole</h4></div><div class=\"panel-body\"><div class=\"container\"><div class=\"row\"><div class=\"col-lg-6\"><span class=\"lead\">Base System Profile</span><br/><a href=\"http://fhir.ch/ig/ch-core/7.0.0/StructureDefinition-ch-core-practitionerrole.html\">CH Core PractitionerRole</a></div><div class=\"col-lg-3\"><span class=\"lead\">Profile Conformance</span><br/><b>SHALL</b></div><div class=\"col-lg-3\"><span class=\"lead\">Reference Policy</span><br/></div></div><p/><div class=\"row\"><div class=\"col-lg-6\"><span class=\"lead\">Supported Profiles</span><p><a href=\"http://fhir.ch/ig/ch-core/7.0.0/StructureDefinition-ch-core-practitionerrole-epr.html\">CH Core PractitionerRole EPR</a></p></div><div class=\"col-lg-6\"><span class=\"lead\">Interaction summary</span><br/><ul><li><strong>MAY</strong> support <br/><code>create</code><div><p>Create a PractitionerRole resource.</p>\n</div><code>update</code><div><p>Update an existing PractitionerRole resource.</p>\n</div></li><li>Supports <br/><code>read</code><div><p>Read a PractitionerRole resource by id.</p>\n</div><code>search-type</code><div><p>Search for PractitionerRole resources.</p>\n</div></li></ul></div></div><div class=\"row\"><div class=\"col-lg-7\"><span class=\"lead\">Search Parameters</span><table class=\"table table-condensed table-hover\"><thead><tr><th>Conformance</th><th>Parameter</th><th>Type</th><th>Documentation</th></tr></thead><tbody><tr><td><b>MAY</b></td><td>practitioner</td><td><code>reference</code></td><td><div><p>The practitioner this role is associated with</p>\n</div></td></tr><tr><td><b>MAY</b></td><td>organization</td><td><code>reference</code></td><td><div><p>The organization this role is associated with</p>\n</div></td></tr></tbody></table></div><div class=\"col-lg-5\">\u00a0</div></div></div></div></div><div class=\"panel panel-default\"><div class=\"panel-heading\"><h4 id=\"Practitioner1-6\" class=\"panel-title\"><span style=\"float: right;\">Resource Conformance: supported </span>Practitioner</h4></div><div class=\"panel-body\"><div class=\"container\"><div class=\"row\"><div class=\"col-lg-6\"><span class=\"lead\">Base System Profile</span><br/><a href=\"http://fhir.ch/ig/ch-core/7.0.0/StructureDefinition-ch-core-practitioner.html\">CH Core Practitioner</a></div><div class=\"col-lg-3\"><span class=\"lead\">Profile Conformance</span><br/><b>SHALL</b></div><div class=\"col-lg-3\"><span class=\"lead\">Reference Policy</span><br/></div></div><p/><div class=\"row\"><div class=\"col-lg-6\"><span class=\"lead\">Supported Profiles</span><p><a href=\"http://fhir.ch/ig/ch-core/7.0.0/StructureDefinition-ch-core-practitioner-epr.html\">CH Core Practitioner EPR</a></p></div><div class=\"col-lg-6\"><span class=\"lead\">Interaction summary</span><br/><ul><li><strong>MAY</strong> support <br/><code>create</code><div><p>Create a Practitioner resource.</p>\n</div><code>update</code><div><p>Update an existing Practitioner resource.</p>\n</div></li><li>Supports <br/><code>read</code><div><p>Read a Practitioner resource by id.</p>\n</div><code>search-type</code><div><p>Search for Practitioner resources.</p>\n</div></li></ul></div></div><div class=\"row\"><div class=\"col-lg-7\"><span class=\"lead\">Search Parameters</span><table class=\"table table-condensed table-hover\"><thead><tr><th>Conformance</th><th>Parameter</th><th>Type</th><th>Documentation</th></tr></thead><tbody><tr><td><b>MAY</b></td><td>name</td><td><code>string</code></td><td><div><p>A server defined search that may match any of the string fields in the HumanName, including family, give, prefix, suffix, suffix, and/or text</p>\n</div></td></tr><tr><td><b>MAY</b></td><td>family</td><td><code>string</code></td><td><div><p>A portion of the family name</p>\n</div></td></tr><tr><td><b>MAY</b></td><td>given</td><td><code>string</code></td><td><div><p>A portion of the given name of the patient</p>\n</div></td></tr><tr><td><b>MAY</b></td><td>identifier</td><td><code>token</code></td><td><div><p>A patient identifier</p>\n</div></td></tr><tr><td><b>MAY</b></td><td>address</td><td><code>string</code></td><td><div><p>A server defined search that may match any of the string fields in the Address, including line, city, district, state, country, postalCode, and/or text</p>\n</div></td></tr></tbody></table></div><div class=\"col-lg-5\">\u00a0</div></div></div></div></div><div class=\"panel panel-default\"><div class=\"panel-heading\"><h4 id=\"Organization1-7\" class=\"panel-title\"><span style=\"float: right;\">Resource Conformance: supported </span>Organization</h4></div><div class=\"panel-body\"><div class=\"container\"><div class=\"row\"><div class=\"col-lg-6\"><span class=\"lead\">Base System Profile</span><br/><a href=\"http://fhir.ch/ig/ch-core/7.0.0/StructureDefinition-ch-core-organization.html\">CH Core Organization</a></div><div class=\"col-lg-3\"><span class=\"lead\">Profile Conformance</span><br/><b>SHALL</b></div><div class=\"col-lg-3\"><span class=\"lead\">Reference Policy</span><br/></div></div><p/><div class=\"row\"><div class=\"col-lg-6\"><span class=\"lead\">Supported Profiles</span><p><a href=\"http://fhir.ch/ig/ch-core/7.0.0/StructureDefinition-ch-core-organization-epr.html\">CH Core Organization EPR</a></p></div><div class=\"col-lg-6\"><span class=\"lead\">Interaction summary</span><br/><ul><li><strong>MAY</strong> support <br/><code>create</code><div><p>Create an Organization resource.</p>\n</div><code>update</code><div><p>Update an existing Organization resource.</p>\n</div></li><li>Supports <br/><code>read</code><div><p>Read an Organization resource by id.</p>\n</div><code>search-type</code><div><p>Search for Organization resources.</p>\n</div></li></ul></div></div><div class=\"row\"><div class=\"col-lg-7\"><span class=\"lead\">Search Parameters</span><table class=\"table table-condensed table-hover\"><thead><tr><th>Conformance</th><th>Parameter</th><th>Type</th><th>Documentation</th></tr></thead><tbody><tr><td><b>MAY</b></td><td>name</td><td><code>string</code></td><td><div><p>A portion of the organization's name or alias</p>\n</div></td></tr><tr><td><b>MAY</b></td><td>identifier</td><td><code>token</code></td><td><div><p>Any identifier for the Organization.</p>\n</div></td></tr></tbody></table></div><div class=\"col-lg-5\">\u00a0</div></div></div></div></div><div class=\"panel panel-default\"><div class=\"panel-heading\"><h4 id=\"Immunization1-8\" class=\"panel-title\"><span style=\"float: right;\">Resource Conformance: supported </span>Immunization</h4></div><div class=\"panel-body\"><div class=\"container\"><div class=\"row\"><div class=\"col-lg-6\"><span class=\"lead\">Base System Profile</span><br/><a href=\"StructureDefinition-ch-vacd-immunization.html\">CH VACD Immunization</a></div><div class=\"col-lg-3\"><span class=\"lead\">Profile Conformance</span><br/><b>SHALL</b></div><div class=\"col-lg-3\"><span class=\"lead\">Reference Policy</span><br/></div></div><p/><div class=\"row\"><div class=\"col-lg-6\"><span class=\"lead\">Interaction summary</span><br/><ul><li><strong>MAY</strong> support <br/><code>create</code><div><p>Create an Immunization resource.</p>\n</div><code>update</code><div><p>Update an existing Immunization resource.</p>\n</div></li><li>Supports <br/><code>read</code><div><p>Read an Immunization resource by id.</p>\n</div><code>search-type</code><div><p>Search for Immunization resources.</p>\n</div></li></ul></div></div><div class=\"row\"><div class=\"col-lg-7\"><span class=\"lead\">Search Parameters</span><table class=\"table table-condensed table-hover\"><thead><tr><th>Conformance</th><th>Parameter</th><th>Type</th><th>Documentation</th></tr></thead><tbody><tr><td><b>SHALL</b></td><td>patient</td><td><code>reference</code></td><td><div><p>The patient for the vaccination record</p>\n</div></td></tr><tr><td><b>MAY</b></td><td>vaccine-code</td><td><code>token</code></td><td><div><p>Vaccine Product Administered</p>\n</div></td></tr><tr><td><b>MAY</b></td><td>target-disease</td><td><code>token</code></td><td><div><p>The target disease the dose is being administered against</p>\n</div></td></tr><tr><td><b>MAY</b></td><td>date</td><td><code>date</code></td><td><div><p>Vaccination (non)-Administration Date</p>\n</div></td></tr><tr><td><b>MAY</b></td><td>identifier</td><td><code>token</code></td><td><div><p>Any identifier for the Immunization.</p>\n</div></td></tr></tbody></table></div><div class=\"col-lg-5\">\u00a0</div></div></div></div></div><div class=\"panel panel-default\"><div class=\"panel-heading\"><h4 id=\"AllergyIntolerance1-9\" class=\"panel-title\"><span style=\"float: right;\">Resource Conformance: supported </span>AllergyIntolerance</h4></div><div class=\"panel-body\"><div class=\"container\"><div class=\"row\"><div class=\"col-lg-6\"><span class=\"lead\">Base System Profile</span><br/><a href=\"StructureDefinition-ch-vacd-allergyintolerances.html\">CH VACD AllergyIntolerance</a></div><div class=\"col-lg-3\"><span class=\"lead\">Profile Conformance</span><br/><b>SHALL</b></div><div class=\"col-lg-3\"><span class=\"lead\">Reference Policy</span><br/></div></div><p/><div class=\"row\"><div class=\"col-lg-6\"><span class=\"lead\">Interaction summary</span><br/><ul><li><strong>MAY</strong> support <br/><code>create</code><div><p>Create an AllergyIntolerance resource.</p>\n</div><code>update</code><div><p>Update an existing AllergyIntolerance resource.</p>\n</div></li><li>Supports <br/><code>read</code><div><p>Read an AllergyIntolerance resource by id.</p>\n</div><code>search-type</code><div><p>Search for AllergyIntolerance resources.</p>\n</div></li></ul></div></div><div class=\"row\"><div class=\"col-lg-7\"><span class=\"lead\">Search Parameters</span><table class=\"table table-condensed table-hover\"><thead><tr><th>Conformance</th><th>Parameter</th><th>Type</th><th>Documentation</th></tr></thead><tbody><tr><td><b>SHALL</b></td><td>patient</td><td><code>reference</code></td><td><div><p>Who the sensitivity is for</p>\n</div></td></tr><tr><td><b>MAY</b></td><td>code</td><td><code>token</code></td><td><div><p>Code that identifies the allergy or intolerance</p>\n</div></td></tr><tr><td><b>MAY</b></td><td>identifier</td><td><code>token</code></td><td><div><p>Any identifier for the AllergyIntolerance.</p>\n</div></td></tr></tbody></table></div><div class=\"col-lg-5\">\u00a0</div></div></div></div></div><div class=\"panel panel-default\"><div class=\"panel-heading\"><h4 id=\"Condition1-10\" class=\"panel-title\"><span style=\"float: right;\">Resource Conformance: supported </span>Condition</h4></div><div class=\"panel-body\"><div class=\"container\"><div class=\"row\"><div class=\"col-lg-6\"><span class=\"lead\">Base System Profile</span><br/><a href=\"StructureDefinition-ch-vacd-condition.html\">CH VACD Condition Profile</a></div><div class=\"col-lg-3\"><span class=\"lead\">Profile Conformance</span><br/><b>SHALL</b></div><div class=\"col-lg-3\"><span class=\"lead\">Reference Policy</span><br/></div></div><p/><div class=\"row\"><div class=\"col-lg-6\"><span class=\"lead\">Supported Profiles</span><p><a href=\"StructureDefinition-ch-vacd-basic-immunization.html\">CH VACD Basic Immunization</a><br/><a href=\"StructureDefinition-ch-vacd-medical-problems.html\">CH VACD Medical Problems</a><br/><a href=\"StructureDefinition-ch-vacd-pastillnesses.html\">CH VACD Past Illness</a><br/><a href=\"StructureDefinition-ch-vacd-travel-information.html\">CH VACD Travel Information</a></p></div><div class=\"col-lg-6\"><span class=\"lead\">Interaction summary</span><br/><ul><li><strong>MAY</strong> support <br/><code>create</code><div><p>Create a Condition resource.</p>\n</div><code>update</code><div><p>Update an existing Condition resource.</p>\n</div></li><li>Supports <br/><code>read</code><div><p>Read a Condition resource by id.</p>\n</div><code>search-type</code><div><p>Search for Condition resources.</p>\n</div></li></ul></div></div><div class=\"row\"><div class=\"col-lg-7\"><span class=\"lead\">Search Parameters</span><table class=\"table table-condensed table-hover\"><thead><tr><th>Conformance</th><th>Parameter</th><th>Type</th><th>Documentation</th></tr></thead><tbody><tr><td><b>SHALL</b></td><td>patient</td><td><code>reference</code></td><td><div><p>The patient for the vaccination record</p>\n</div></td></tr><tr><td><b>MAY</b></td><td>code</td><td><code>token</code></td><td><div><p>Code for the condition</p>\n</div></td></tr><tr><td><b>MAY</b></td><td>identifier</td><td><code>token</code></td><td><div><p>Any identifier for the Condition.</p>\n</div></td></tr></tbody></table></div><div class=\"col-lg-5\">\u00a0</div></div></div></div></div><div class=\"panel panel-default\"><div class=\"panel-heading\"><h4 id=\"Observation1-11\" class=\"panel-title\"><span style=\"float: right;\">Resource Conformance: supported </span>Observation</h4></div><div class=\"panel-body\"><div class=\"container\"><div class=\"row\"><div class=\"col-lg-6\"><span class=\"lead\">Base System Profile</span><br/><a href=\"StructureDefinition-ch-vacd-laboratory-serology.html\">CH VACD Laboratory And Serology</a></div><div class=\"col-lg-3\"><span class=\"lead\">Profile Conformance</span><br/><b>SHALL</b></div><div class=\"col-lg-3\"><span class=\"lead\">Reference Policy</span><br/></div></div><p/><div class=\"row\"><div class=\"col-lg-6\"><span class=\"lead\">Interaction summary</span><br/><ul><li><strong>MAY</strong> support <br/><code>create</code><div><p>Create an Observation resource.</p>\n</div><code>update</code><div><p>Update an existing Observation resource.</p>\n</div></li><li>Supports <br/><code>read</code><div><p>Read an Observation resource by id.</p>\n</div><code>search-type</code><div><p>Search for Observation resources.</p>\n</div></li></ul></div></div><div class=\"row\"><div class=\"col-lg-7\"><span class=\"lead\">Search Parameters</span><table class=\"table table-condensed table-hover\"><thead><tr><th>Conformance</th><th>Parameter</th><th>Type</th><th>Documentation</th></tr></thead><tbody><tr><td><b>SHALL</b></td><td>patient</td><td><code>reference</code></td><td><div><p>The patient for the vaccination record</p>\n</div></td></tr><tr><td><b>MAY</b></td><td>code</td><td><code>token</code></td><td><div><p>The code of the observation type</p>\n</div></td></tr><tr><td><b>MAY</b></td><td>identifier</td><td><code>token</code></td><td><div><p>Any identifier for the Observation.</p>\n</div></td></tr></tbody></table></div><div class=\"col-lg-5\">\u00a0</div></div></div></div></div><div class=\"panel panel-default\"><div class=\"panel-heading\"><h4 id=\"Medication1-12\" class=\"panel-title\"><span style=\"float: right;\">Resource Conformance: supported </span>Medication</h4></div><div class=\"panel-body\"><div class=\"container\"><div class=\"row\"><div class=\"col-lg-6\"><span class=\"lead\">Base System Profile</span><br/><a href=\"StructureDefinition-ch-vacd-medication-for-immunization.html\">CH VACD Medication For Immunization</a></div><div class=\"col-lg-3\"><span class=\"lead\">Profile Conformance</span><br/><b>SHALL</b></div><div class=\"col-lg-3\"><span class=\"lead\">Reference Policy</span><br/></div></div><p/><div class=\"row\"><div class=\"col-lg-6\"><span class=\"lead\">Interaction summary</span><br/><ul><li><strong>MAY</strong> support <br/><code>create</code><div><p>Create a Medication resource.</p>\n</div><code>update</code><div><p>Update an existing Medication resource.</p>\n</div></li><li>Supports <br/><code>read</code><div><p>Read a Medication resource by id.</p>\n</div><code>search-type</code><div><p>Search for Medication resources.</p>\n</div></li></ul></div></div><div class=\"row\"><div class=\"col-lg-7\"><span class=\"lead\">Search Parameters</span><table class=\"table table-condensed table-hover\"><thead><tr><th>Conformance</th><th>Parameter</th><th>Type</th><th>Documentation</th></tr></thead><tbody><tr><td><b>MAY</b></td><td>code</td><td><code>token</code></td><td><div><p>Returns medications for a specific code</p>\n</div></td></tr><tr><td><b>MAY</b></td><td>identifier</td><td><code>token</code></td><td><div><p>Returns medications with this external identifier</p>\n</div></td></tr></tbody></table></div><div class=\"col-lg-5\">\u00a0</div></div></div></div></div><div class=\"panel panel-default\"><div class=\"panel-heading\"><h4 id=\"Location1-13\" class=\"panel-title\"><span style=\"float: right;\">Resource Conformance: supported </span>Location</h4></div><div class=\"panel-body\"><div class=\"container\"><div class=\"row\"><div class=\"col-lg-6\"><span class=\"lead\">Base System Profile</span><br/><a href=\"StructureDefinition-ch-vacd-travel-location.html\">CH VACD Travel Location</a></div><div class=\"col-lg-3\"><span class=\"lead\">Profile Conformance</span><br/><b>SHALL</b></div><div class=\"col-lg-3\"><span class=\"lead\">Reference Policy</span><br/></div></div><p/><div class=\"row\"><div class=\"col-lg-6\"><span class=\"lead\">Interaction summary</span><br/><ul><li><strong>MAY</strong> support <br/><code>create</code><div><p>Create a Location resource.</p>\n</div><code>update</code><div><p>Update an existing Location resource.</p>\n</div></li><li>Supports <br/><code>read</code><div><p>Read a Location resource by id.</p>\n</div></li></ul></div></div></div></div></div><div class=\"panel panel-default\"><div class=\"panel-heading\"><h4 id=\"Binary1-14\" class=\"panel-title\"><span style=\"float: right;\">Resource Conformance: supported </span>Binary</h4></div><div class=\"panel-body\"><div class=\"container\"><div class=\"row\"><div class=\"col-lg-6\"><span class=\"lead\">Core FHIR Resource</span><br/><a href=\"http://hl7.org/fhir/R4/binary.html\">Binary</a></div><div class=\"col-lg-6\"><span class=\"lead\">Reference Policy</span><br/></div></div><p/><div class=\"row\"><div class=\"col-lg-6\"><span class=\"lead\">Interaction summary</span><br/><ul><li><strong>MAY</strong> support <br/><code>create</code><div><p>Create a Binary resource.</p>\n</div><code>update</code><div><p>Update an existing Binary resource.</p>\n</div></li><li>Supports <br/><code>read</code><div><p>Read a Binary resource by id.</p>\n</div></li></ul></div></div></div></div></div><div class=\"panel panel-default\"><div class=\"panel-heading\"><h4 id=\"Device1-15\" class=\"panel-title\"><span style=\"float: right;\">Resource Conformance: supported </span>Device</h4></div><div class=\"panel-body\"><div class=\"container\"><div class=\"row\"><div class=\"col-lg-6\"><span class=\"lead\">Core FHIR Resource</span><br/><a href=\"http://hl7.org/fhir/R4/device.html\">Device</a></div><div class=\"col-lg-6\"><span class=\"lead\">Reference Policy</span><br/></div></div><p/><div class=\"row\"><div class=\"col-lg-6\"><span class=\"lead\">Interaction summary</span><br/><ul><li><strong>MAY</strong> support <br/><code>create</code><div><p>Create a Device resource.</p>\n</div><code>update</code><div><p>Update an existing Device resource.</p>\n</div></li><li>Supports <br/><code>read</code><div><p>Read a Device resource by id.</p>\n</div></li></ul></div></div></div></div></div><div class=\"panel panel-default\"><div class=\"panel-heading\"><h4 id=\"ImmunizationRecommendation1-16\" class=\"panel-title\"><span style=\"float: right;\">Resource Conformance: SHOULD-NOT </span>ImmunizationRecommendation</h4></div><div class=\"panel-body\"><div class=\"container\"><div class=\"row\"><div class=\"col-lg-6\"><span class=\"lead\">Core FHIR Resource</span><br/><a href=\"http://hl7.org/fhir/R4/immunizationrecommendation.html\">ImmunizationRecommendation</a></div><div class=\"col-lg-6\"><span class=\"lead\">Reference Policy</span><br/></div></div><p/><div class=\"row\"><div class=\"col-12\"><span class=\"lead\">Documentation</span><blockquote><div><p>Support for ImmunizationRecommendation should not be added.\nRecommendations are based on the information available at a specific point in time. They can become outdated when new information is added or when the rules on which they are based change.\nIf support is nevertheless added, workflows and processes must be implemented to update or remove obsolete recommendations.</p>\n</div></blockquote></div></div><p/><div class=\"row\"><div class=\"col-lg-6\"><span class=\"lead\">Interaction summary</span><br/><ul/></div></div></div></div></div><div class=\"panel panel-default\"><div class=\"panel-heading\"><h4 id=\"OperationDefinition1-17\" class=\"panel-title\"><span style=\"float: right;\">Resource Conformance: supported </span>OperationDefinition</h4></div><div class=\"panel-body\"><div class=\"container\"><div class=\"row\"><div class=\"col-lg-6\"><span class=\"lead\">Base System Profile</span><br/><a href=\"http://hl7.org/fhir/R4/operationdefinition.html\">OperationDefinition</a></div><div class=\"col-lg-3\"><span class=\"lead\">Profile Conformance</span><br/><b>SHALL</b></div><div class=\"col-lg-3\"><span class=\"lead\">Reference Policy</span><br/></div></div><p/><div class=\"row\"><div class=\"col-lg-6\"><span class=\"lead\">Interaction summary</span><br/><ul><li>Supports <br/><code>read</code><div><p>Read an OperationDefinition resource by id.</p>\n</div></li></ul></div></div></div></div></div><h2 id=\"document\">FHIR Document Capabilities</h2><table class=\"table table-condensed table-hover\"><thead><tr><th>Mode</th><th>Document Resource Profile</th><th>Documentation</th></tr></thead><tbody><tr><td>producer</td><td><a href=\"StructureDefinition-ch-vacd-document-vaccination-record.html\">CH VACD Vaccination Record Document</a></td><td><div><p>The system produces</p>\n</div></td></tr><tr><td>consumer</td><td><a href=\"StructureDefinition-ch-vacd-document-vaccination-record.html\">CH VACD Vaccination Record Document</a></td><td><div><p>The system consumes</p>\n</div></td></tr><tr><td>consumer</td><td><a href=\"StructureDefinition-ch-vacd-document-immunization-administration.html\">CH VACD Immunization Administration Document</a></td><td><div><p>The system consumes</p>\n</div></td></tr></tbody></table></div>"
+  },
+  "url" : "http://fhir.ch/ig/ch-vacd/CapabilityStatement/ch-vacd-api-capstmt-srv",
+  "version" : "7.0.0",
+  "name" : "CHVACDApiCapabilityStatementServer",
+  "title" : "CH VACD FHIR API CapabilityStatement for server",
+  "status" : "active",
+  "date" : "2026-10-20T00:00:00.000+01:00",
+  "publisher" : "HL7 Switzerland",
+  "contact" : [{
+    "name" : "HL7 Switzerland",
+    "telecom" : [{
+      "system" : "url",
+      "value" : "https://www.hl7.ch/"
+    }]
+  },
+  {
+    "name" : "HL7 Switzerland",
+    "telecom" : [{
+      "system" : "url",
+      "value" : "https://www.hl7.ch/",
+      "use" : "work"
+    },
+    {
+      "system" : "email",
+      "value" : "tc@hl7.ch",
+      "use" : "work"
+    }]
+  }],
+  "description" : "CapabilityStatement for CH VACD API (server).",
+  "jurisdiction" : [{
+    "coding" : [{
+      "system" : "urn:iso:std:iso:3166",
+      "code" : "CHE"
+    }]
+  }],
+  "copyright" : "CC0-1.0",
+  "kind" : "requirements",
+  "fhirVersion" : "4.0.1",
+  "format" : ["application/fhir+xml",
+  "application/fhir+json"],
+  "rest" : [{
+    "mode" : "server",
+    "documentation" : "The server will handle all resources and also complete vaccination documents",
+    "security" : {
+      "description" : "Vaccination data is sensitive personal health data. A system implementing this CapabilityStatement is responsible for protecting it in accordance with the applicable legal requirements (e.g., the Swiss Federal Act on Data Protection) and the security policies of the environment in which it is deployed.\n\nThis implementation guide does not define a specific security mechanism. Implementers should at least address the following aspects:\n\n- **Transport security:** All communication should be encrypted using TLS.\n- **Authentication:** Users and client systems must be reliably identified before accessing the API, e.g., using OAuth 2.0 and OpenID Connect, or the [SMART App Launch](https://hl7.org/fhir/smart-app-launch/) framework.\n- **Authorization:** Access should be limited to the data a user or client is entitled to see, for example, restricting a patient app to the patient's own data.\n- **Consent:** Patient consent and access policies must be respected when data is read or shared.\n- **Audit logging:** Access to and changes of data should be logged in a traceable way, e.g., using [AuditEvent](https://hl7.org/fhir/R4/auditevent.html) resources.\n\nIf the API is used within the Swiss EPR, the security requirements of the EPR apply.\n\nFor further guidance, see [FHIR Security](https://hl7.org/fhir/R4/security.html)."
+    },
+    "resource" : [{
+      "type" : "Bundle",
+      "profile" : "http://fhir.ch/ig/ch-core/StructureDefinition/ch-core-document",
+      "supportedProfile" : ["http://fhir.ch/ig/ch-core/StructureDefinition/ch-core-document-epr",
+      "http://fhir.ch/ig/ch-vacd/StructureDefinition/ch-vacd-document-immunization-administration",
+      "http://fhir.ch/ig/ch-vacd/StructureDefinition/ch-vacd-document-vaccination-record"],
+      "documentation" : "Submitting a complete document Bundle (Immunization Administration or Vaccination Record profile) in a create operation triggers processing of all entries in the document.\nEntries that are not yet known to the system are created, and entries that already exist are updated.",
+      "interaction" : [{
+        "extension" : [{
+          "url" : "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+          "valueCode" : "MAY"
+        }],
+        "code" : "create",
+        "documentation" : "Create a Bundle resource."
+      },
+      {
+        "extension" : [{
+          "url" : "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+          "valueCode" : "MAY"
+        }],
+        "code" : "read",
+        "documentation" : "Read a Bundle resource by id."
+      },
+      {
+        "extension" : [{
+          "url" : "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+          "valueCode" : "MAY"
+        }],
+        "code" : "search-type",
+        "documentation" : "Search for Bundle resources."
+      }],
+      "searchParam" : [{
+        "name" : "composition",
+        "type" : "reference",
+        "documentation" : "The first resource in the bundle, if the bundle type is \\\"document\\\" - is a composition, and this parameter provides access to search its contents."
+      },
+      {
+        "name" : "type",
+        "type" : "token",
+        "documentation" : "The kind of bundle; use document to search for document bundles."
+      }]
+    },
+    {
+      "type" : "Composition",
+      "profile" : "http://fhir.ch/ig/ch-core/StructureDefinition/ch-core-composition",
+      "supportedProfile" : ["http://fhir.ch/ig/ch-core/StructureDefinition/ch-core-composition-epr",
+      "http://fhir.ch/ig/ch-vacd/StructureDefinition/ch-vacd-composition-immunization-administration",
+      "http://fhir.ch/ig/ch-vacd/StructureDefinition/ch-vacd-composition-vaccination-record"],
+      "documentation" : "Creating a composition and using the operation $document may be usefull to export e.g. an immunization administration document containing the last changes made for the referenced patient.\"",
+      "interaction" : [{
+        "extension" : [{
+          "url" : "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+          "valueCode" : "MAY"
+        }],
+        "code" : "create",
+        "documentation" : "Create a Composition resource."
+      },
+      {
+        "extension" : [{
+          "url" : "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+          "valueCode" : "MAY"
+        }],
+        "code" : "update",
+        "documentation" : "Update an existing Composition resource."
+      },
+      {
+        "extension" : [{
+          "url" : "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+          "valueCode" : "MAY"
+        }],
+        "code" : "read",
+        "documentation" : "Read a Composition resource by id."
+      },
+      {
+        "extension" : [{
+          "url" : "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+          "valueCode" : "MAY"
+        }],
+        "code" : "search-type",
+        "documentation" : "Search for Composition resources."
+      }],
+      "searchParam" : [{
+        "name" : "patient",
+        "type" : "reference",
+        "documentation" : "Who and/or what the composition is about"
+      }],
+      "operation" : [{
+        "extension" : [{
+          "url" : "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+          "valueCode" : "MAY"
+        }],
+        "name" : "document",
+        "definition" : "http://hl7.org/fhir/OperationDefinition/Composition-document",
+        "documentation" : "Generate export document according to the composition"
+      }]
+    },
+    {
+      "type" : "Patient",
+      "profile" : "http://fhir.ch/ig/ch-core/StructureDefinition/ch-core-patient",
+      "supportedProfile" : ["http://fhir.ch/ig/ch-core/StructureDefinition/ch-core-patient-epr"],
+      "documentation" : "The patient vaccination and immunization information will be exchanged for.",
+      "interaction" : [{
+        "extension" : [{
+          "url" : "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+          "valueCode" : "MAY"
+        }],
+        "code" : "create",
+        "documentation" : "Create a Patient resource."
+      },
+      {
+        "extension" : [{
+          "url" : "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+          "valueCode" : "MAY"
+        }],
+        "code" : "update",
+        "documentation" : "Update an existing Patient resource."
+      },
+      {
+        "code" : "read",
+        "documentation" : "Read a Patient resource by id."
+      },
+      {
+        "code" : "search-type",
+        "documentation" : "Search for Patient resources."
+      }],
+      "searchInclude" : ["*"],
+      "searchParam" : [{
+        "extension" : [{
+          "url" : "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+          "valueCode" : "MAY"
+        }],
+        "name" : "name",
+        "type" : "string",
+        "documentation" : "A server defined search that may match any of the string fields in the HumanName, including family, give, prefix, suffix, suffix, and/or text"
+      },
+      {
+        "extension" : [{
+          "url" : "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+          "valueCode" : "MAY"
+        }],
+        "name" : "family",
+        "type" : "string",
+        "documentation" : "A portion of the family name of the patient"
+      },
+      {
+        "extension" : [{
+          "url" : "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+          "valueCode" : "MAY"
+        }],
+        "name" : "given",
+        "type" : "string",
+        "documentation" : "A portion of the given name of the patient"
+      },
+      {
+        "extension" : [{
+          "url" : "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+          "valueCode" : "MAY"
+        }],
+        "name" : "birthdate",
+        "type" : "date",
+        "documentation" : "The patient's date of birth"
+      },
+      {
+        "extension" : [{
+          "url" : "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+          "valueCode" : "MAY"
+        }],
+        "name" : "gender",
+        "type" : "token",
+        "documentation" : "Gender of the patient"
+      },
+      {
+        "extension" : [{
+          "url" : "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+          "valueCode" : "MAY"
+        }],
+        "name" : "identifier",
+        "type" : "token",
+        "documentation" : "A patient identifier"
+      },
+      {
+        "extension" : [{
+          "url" : "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+          "valueCode" : "MAY"
+        }],
+        "name" : "address",
+        "type" : "string",
+        "documentation" : "A server defined search that may match any of the string fields in the Address, including line, city, district, state, country, postalCode, and/or text"
+      }],
+      "operation" : [{
+        "extension" : [{
+          "url" : "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+          "valueCode" : "SHOULD"
+        }],
+        "name" : "export-document",
+        "definition" : "http://fhir.ch/ig/ch-vacd/OperationDefinition/ch-vacd-patient-export-operation",
+        "documentation" : "Generate export document according to the selected export type"
+      }]
+    },
+    {
+      "type" : "RelatedPerson",
+      "profile" : "http://fhir.ch/ig/ch-core/StructureDefinition/ch-core-relatedperson",
+      "interaction" : [{
+        "extension" : [{
+          "url" : "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+          "valueCode" : "MAY"
+        }],
+        "code" : "create",
+        "documentation" : "Create a RelatedPerson resource."
+      },
+      {
+        "extension" : [{
+          "url" : "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+          "valueCode" : "MAY"
+        }],
+        "code" : "update",
+        "documentation" : "Update an existing RelatedPerson resource."
+      },
+      {
+        "extension" : [{
+          "url" : "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+          "valueCode" : "MAY"
+        }],
+        "code" : "read",
+        "documentation" : "Read a RelatedPerson resource by id."
+      },
+      {
+        "extension" : [{
+          "url" : "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+          "valueCode" : "MAY"
+        }],
+        "code" : "search-type",
+        "documentation" : "Search for RelatedPerson resources."
+      }],
+      "searchInclude" : ["*"],
+      "searchParam" : [{
+        "extension" : [{
+          "url" : "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+          "valueCode" : "SHALL"
+        }],
+        "name" : "patient",
+        "type" : "reference",
+        "documentation" : "The patient this related person is related to"
+      },
+      {
+        "extension" : [{
+          "url" : "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+          "valueCode" : "MAY"
+        }],
+        "name" : "name",
+        "type" : "string",
+        "documentation" : "A server defined search that may match any of the string fields in the HumanName, including family, give, prefix, suffix, suffix, and/or text"
+      }]
+    },
+    {
+      "type" : "PractitionerRole",
+      "profile" : "http://fhir.ch/ig/ch-core/StructureDefinition/ch-core-practitionerrole",
+      "supportedProfile" : ["http://fhir.ch/ig/ch-core/StructureDefinition/ch-core-practitionerrole-epr"],
+      "interaction" : [{
+        "extension" : [{
+          "url" : "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+          "valueCode" : "MAY"
+        }],
+        "code" : "create",
+        "documentation" : "Create a PractitionerRole resource."
+      },
+      {
+        "extension" : [{
+          "url" : "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+          "valueCode" : "MAY"
+        }],
+        "code" : "update",
+        "documentation" : "Update an existing PractitionerRole resource."
+      },
+      {
+        "code" : "read",
+        "documentation" : "Read a PractitionerRole resource by id."
+      },
+      {
+        "code" : "search-type",
+        "documentation" : "Search for PractitionerRole resources."
+      }],
+      "searchInclude" : ["*"],
+      "searchParam" : [{
+        "extension" : [{
+          "url" : "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+          "valueCode" : "MAY"
+        }],
+        "name" : "practitioner",
+        "type" : "reference",
+        "documentation" : "The practitioner this role is associated with"
+      },
+      {
+        "extension" : [{
+          "url" : "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+          "valueCode" : "MAY"
+        }],
+        "name" : "organization",
+        "type" : "reference",
+        "documentation" : "The organization this role is associated with"
+      }]
+    },
+    {
+      "type" : "Practitioner",
+      "profile" : "http://fhir.ch/ig/ch-core/StructureDefinition/ch-core-practitioner",
+      "supportedProfile" : ["http://fhir.ch/ig/ch-core/StructureDefinition/ch-core-practitioner-epr"],
+      "interaction" : [{
+        "extension" : [{
+          "url" : "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+          "valueCode" : "MAY"
+        }],
+        "code" : "create",
+        "documentation" : "Create a Practitioner resource."
+      },
+      {
+        "extension" : [{
+          "url" : "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+          "valueCode" : "MAY"
+        }],
+        "code" : "update",
+        "documentation" : "Update an existing Practitioner resource."
+      },
+      {
+        "code" : "read",
+        "documentation" : "Read a Practitioner resource by id."
+      },
+      {
+        "code" : "search-type",
+        "documentation" : "Search for Practitioner resources."
+      }],
+      "searchInclude" : ["*"],
+      "searchParam" : [{
+        "extension" : [{
+          "url" : "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+          "valueCode" : "MAY"
+        }],
+        "name" : "name",
+        "type" : "string",
+        "documentation" : "A server defined search that may match any of the string fields in the HumanName, including family, give, prefix, suffix, suffix, and/or text"
+      },
+      {
+        "extension" : [{
+          "url" : "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+          "valueCode" : "MAY"
+        }],
+        "name" : "family",
+        "type" : "string",
+        "documentation" : "A portion of the family name"
+      },
+      {
+        "extension" : [{
+          "url" : "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+          "valueCode" : "MAY"
+        }],
+        "name" : "given",
+        "type" : "string",
+        "documentation" : "A portion of the given name of the patient"
+      },
+      {
+        "extension" : [{
+          "url" : "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+          "valueCode" : "MAY"
+        }],
+        "name" : "identifier",
+        "type" : "token",
+        "documentation" : "A patient identifier"
+      },
+      {
+        "extension" : [{
+          "url" : "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+          "valueCode" : "MAY"
+        }],
+        "name" : "address",
+        "type" : "string",
+        "documentation" : "A server defined search that may match any of the string fields in the Address, including line, city, district, state, country, postalCode, and/or text"
+      }]
+    },
+    {
+      "type" : "Organization",
+      "profile" : "http://fhir.ch/ig/ch-core/StructureDefinition/ch-core-organization",
+      "supportedProfile" : ["http://fhir.ch/ig/ch-core/StructureDefinition/ch-core-organization-epr"],
+      "interaction" : [{
+        "extension" : [{
+          "url" : "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+          "valueCode" : "MAY"
+        }],
+        "code" : "create",
+        "documentation" : "Create an Organization resource."
+      },
+      {
+        "extension" : [{
+          "url" : "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+          "valueCode" : "MAY"
+        }],
+        "code" : "update",
+        "documentation" : "Update an existing Organization resource."
+      },
+      {
+        "code" : "read",
+        "documentation" : "Read an Organization resource by id."
+      },
+      {
+        "code" : "search-type",
+        "documentation" : "Search for Organization resources."
+      }],
+      "searchInclude" : ["*"],
+      "searchParam" : [{
+        "extension" : [{
+          "url" : "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+          "valueCode" : "MAY"
+        }],
+        "name" : "name",
+        "type" : "string",
+        "documentation" : "A portion of the organization's name or alias"
+      },
+      {
+        "extension" : [{
+          "url" : "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+          "valueCode" : "MAY"
+        }],
+        "name" : "identifier",
+        "type" : "token",
+        "documentation" : "Any identifier for the Organization."
+      }]
+    },
+    {
+      "type" : "Immunization",
+      "profile" : "http://fhir.ch/ig/ch-vacd/StructureDefinition/ch-vacd-immunization",
+      "interaction" : [{
+        "extension" : [{
+          "url" : "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+          "valueCode" : "MAY"
+        }],
+        "code" : "create",
+        "documentation" : "Create an Immunization resource."
+      },
+      {
+        "extension" : [{
+          "url" : "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+          "valueCode" : "MAY"
+        }],
+        "code" : "update",
+        "documentation" : "Update an existing Immunization resource."
+      },
+      {
+        "code" : "read",
+        "documentation" : "Read an Immunization resource by id."
+      },
+      {
+        "code" : "search-type",
+        "documentation" : "Search for Immunization resources."
+      }],
+      "searchInclude" : ["*"],
+      "searchParam" : [{
+        "extension" : [{
+          "url" : "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+          "valueCode" : "SHALL"
+        }],
+        "name" : "patient",
+        "type" : "reference",
+        "documentation" : "The patient for the vaccination record"
+      },
+      {
+        "extension" : [{
+          "url" : "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+          "valueCode" : "MAY"
+        }],
+        "name" : "vaccine-code",
+        "type" : "token",
+        "documentation" : "Vaccine Product Administered"
+      },
+      {
+        "extension" : [{
+          "url" : "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+          "valueCode" : "MAY"
+        }],
+        "name" : "target-disease",
+        "type" : "token",
+        "documentation" : "The target disease the dose is being administered against"
+      },
+      {
+        "extension" : [{
+          "url" : "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+          "valueCode" : "MAY"
+        }],
+        "name" : "date",
+        "type" : "date",
+        "documentation" : "Vaccination (non)-Administration Date"
+      },
+      {
+        "extension" : [{
+          "url" : "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+          "valueCode" : "MAY"
+        }],
+        "name" : "identifier",
+        "type" : "token",
+        "documentation" : "Any identifier for the Immunization."
+      }]
+    },
+    {
+      "type" : "AllergyIntolerance",
+      "profile" : "http://fhir.ch/ig/ch-vacd/StructureDefinition/ch-vacd-allergyintolerances",
+      "interaction" : [{
+        "extension" : [{
+          "url" : "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+          "valueCode" : "MAY"
+        }],
+        "code" : "create",
+        "documentation" : "Create an AllergyIntolerance resource."
+      },
+      {
+        "extension" : [{
+          "url" : "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+          "valueCode" : "MAY"
+        }],
+        "code" : "update",
+        "documentation" : "Update an existing AllergyIntolerance resource."
+      },
+      {
+        "code" : "read",
+        "documentation" : "Read an AllergyIntolerance resource by id."
+      },
+      {
+        "code" : "search-type",
+        "documentation" : "Search for AllergyIntolerance resources."
+      }],
+      "searchInclude" : ["*"],
+      "searchParam" : [{
+        "extension" : [{
+          "url" : "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+          "valueCode" : "SHALL"
+        }],
+        "name" : "patient",
+        "type" : "reference",
+        "documentation" : "Who the sensitivity is for"
+      },
+      {
+        "extension" : [{
+          "url" : "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+          "valueCode" : "MAY"
+        }],
+        "name" : "code",
+        "type" : "token",
+        "documentation" : "Code that identifies the allergy or intolerance"
+      },
+      {
+        "extension" : [{
+          "url" : "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+          "valueCode" : "MAY"
+        }],
+        "name" : "identifier",
+        "type" : "token",
+        "documentation" : "Any identifier for the AllergyIntolerance."
+      }]
+    },
+    {
+      "type" : "Condition",
+      "profile" : "http://fhir.ch/ig/ch-vacd/StructureDefinition/ch-vacd-condition",
+      "supportedProfile" : ["http://fhir.ch/ig/ch-vacd/StructureDefinition/ch-vacd-basic-immunization",
+      "http://fhir.ch/ig/ch-vacd/StructureDefinition/ch-vacd-medical-problems",
+      "http://fhir.ch/ig/ch-vacd/StructureDefinition/ch-vacd-pastillnesses",
+      "http://fhir.ch/ig/ch-vacd/StructureDefinition/ch-vacd-travel-information"],
+      "interaction" : [{
+        "extension" : [{
+          "url" : "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+          "valueCode" : "MAY"
+        }],
+        "code" : "create",
+        "documentation" : "Create a Condition resource."
+      },
+      {
+        "extension" : [{
+          "url" : "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+          "valueCode" : "MAY"
+        }],
+        "code" : "update",
+        "documentation" : "Update an existing Condition resource."
+      },
+      {
+        "code" : "read",
+        "documentation" : "Read a Condition resource by id."
+      },
+      {
+        "code" : "search-type",
+        "documentation" : "Search for Condition resources."
+      }],
+      "searchInclude" : ["*"],
+      "searchParam" : [{
+        "extension" : [{
+          "url" : "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+          "valueCode" : "SHALL"
+        }],
+        "name" : "patient",
+        "type" : "reference",
+        "documentation" : "The patient for the vaccination record"
+      },
+      {
+        "extension" : [{
+          "url" : "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+          "valueCode" : "MAY"
+        }],
+        "name" : "code",
+        "type" : "token",
+        "documentation" : "Code for the condition"
+      },
+      {
+        "extension" : [{
+          "url" : "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+          "valueCode" : "MAY"
+        }],
+        "name" : "identifier",
+        "type" : "token",
+        "documentation" : "Any identifier for the Condition."
+      }]
+    },
+    {
+      "type" : "Observation",
+      "profile" : "http://fhir.ch/ig/ch-vacd/StructureDefinition/ch-vacd-laboratory-serology",
+      "interaction" : [{
+        "extension" : [{
+          "url" : "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+          "valueCode" : "MAY"
+        }],
+        "code" : "create",
+        "documentation" : "Create an Observation resource."
+      },
+      {
+        "extension" : [{
+          "url" : "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+          "valueCode" : "MAY"
+        }],
+        "code" : "update",
+        "documentation" : "Update an existing Observation resource."
+      },
+      {
+        "code" : "read",
+        "documentation" : "Read an Observation resource by id."
+      },
+      {
+        "code" : "search-type",
+        "documentation" : "Search for Observation resources."
+      }],
+      "searchInclude" : ["*"],
+      "searchParam" : [{
+        "extension" : [{
+          "url" : "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+          "valueCode" : "SHALL"
+        }],
+        "name" : "patient",
+        "type" : "reference",
+        "documentation" : "The patient for the vaccination record"
+      },
+      {
+        "extension" : [{
+          "url" : "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+          "valueCode" : "MAY"
+        }],
+        "name" : "code",
+        "type" : "token",
+        "documentation" : "The code of the observation type"
+      },
+      {
+        "extension" : [{
+          "url" : "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+          "valueCode" : "MAY"
+        }],
+        "name" : "identifier",
+        "type" : "token",
+        "documentation" : "Any identifier for the Observation."
+      }]
+    },
+    {
+      "type" : "Medication",
+      "profile" : "http://fhir.ch/ig/ch-vacd/StructureDefinition/ch-vacd-medication-for-immunization",
+      "interaction" : [{
+        "extension" : [{
+          "url" : "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+          "valueCode" : "MAY"
+        }],
+        "code" : "create",
+        "documentation" : "Create a Medication resource."
+      },
+      {
+        "extension" : [{
+          "url" : "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+          "valueCode" : "MAY"
+        }],
+        "code" : "update",
+        "documentation" : "Update an existing Medication resource."
+      },
+      {
+        "code" : "read",
+        "documentation" : "Read a Medication resource by id."
+      },
+      {
+        "code" : "search-type",
+        "documentation" : "Search for Medication resources."
+      }],
+      "searchInclude" : ["*"],
+      "searchParam" : [{
+        "extension" : [{
+          "url" : "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+          "valueCode" : "MAY"
+        }],
+        "name" : "code",
+        "type" : "token",
+        "documentation" : "Returns medications for a specific code"
+      },
+      {
+        "extension" : [{
+          "url" : "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+          "valueCode" : "MAY"
+        }],
+        "name" : "identifier",
+        "type" : "token",
+        "documentation" : "Returns medications with this external identifier"
+      }]
+    },
+    {
+      "type" : "Location",
+      "profile" : "http://fhir.ch/ig/ch-vacd/StructureDefinition/ch-vacd-travel-location",
+      "interaction" : [{
+        "extension" : [{
+          "url" : "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+          "valueCode" : "MAY"
+        }],
+        "code" : "create",
+        "documentation" : "Create a Location resource."
+      },
+      {
+        "extension" : [{
+          "url" : "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+          "valueCode" : "MAY"
+        }],
+        "code" : "update",
+        "documentation" : "Update an existing Location resource."
+      },
+      {
+        "code" : "read",
+        "documentation" : "Read a Location resource by id."
+      }]
+    },
+    {
+      "type" : "Binary",
+      "interaction" : [{
+        "extension" : [{
+          "url" : "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+          "valueCode" : "MAY"
+        }],
+        "code" : "create",
+        "documentation" : "Create a Binary resource."
+      },
+      {
+        "extension" : [{
+          "url" : "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+          "valueCode" : "MAY"
+        }],
+        "code" : "update",
+        "documentation" : "Update an existing Binary resource."
+      },
+      {
+        "code" : "read",
+        "documentation" : "Read a Binary resource by id."
+      }]
+    },
+    {
+      "type" : "Device",
+      "interaction" : [{
+        "extension" : [{
+          "url" : "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+          "valueCode" : "MAY"
+        }],
+        "code" : "create",
+        "documentation" : "Create a Device resource."
+      },
+      {
+        "extension" : [{
+          "url" : "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+          "valueCode" : "MAY"
+        }],
+        "code" : "update",
+        "documentation" : "Update an existing Device resource."
+      },
+      {
+        "code" : "read",
+        "documentation" : "Read a Device resource by id."
+      }]
+    },
+    {
+      "extension" : [{
+        "url" : "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+        "valueCode" : "SHOULD-NOT"
+      }],
+      "type" : "ImmunizationRecommendation",
+      "documentation" : "Support for ImmunizationRecommendation should not be added.\nRecommendations are based on the information available at a specific point in time. They can become outdated when new information is added or when the rules on which they are based change.\nIf support is nevertheless added, workflows and processes must be implemented to update or remove obsolete recommendations."
+    },
+    {
+      "type" : "OperationDefinition",
+      "profile" : "http://hl7.org/fhir/StructureDefinition/OperationDefinition",
+      "interaction" : [{
+        "code" : "read",
+        "documentation" : "Read an OperationDefinition resource by id."
+      }],
+      "searchInclude" : ["*"]
+    }],
+    "interaction" : [{
+      "extension" : [{
+        "url" : "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+        "valueCode" : "MAY"
+      }],
+      "code" : "transaction",
+      "documentation" : "Create/update resources as Batch or Transaction"
+    }]
+  }],
+  "document" : [{
+    "mode" : "producer",
+    "documentation" : "The system produces",
+    "profile" : "http://fhir.ch/ig/ch-vacd/StructureDefinition/ch-vacd-document-vaccination-record"
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+      "valueCode" : "MAY"
+    }],
+    "mode" : "consumer",
+    "documentation" : "The system consumes",
+    "profile" : "http://fhir.ch/ig/ch-vacd/StructureDefinition/ch-vacd-document-vaccination-record"
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+      "valueCode" : "MAY"
+    }],
+    "mode" : "consumer",
+    "documentation" : "The system consumes",
+    "profile" : "http://fhir.ch/ig/ch-vacd/StructureDefinition/ch-vacd-document-immunization-administration"
+  }]
+}
