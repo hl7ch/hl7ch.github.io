@@ -1,4 +1,4 @@
-# IVR Urgency Adequate - CH EMS (R4) v2.0.0
+# IVR Urgency Adequate - CH EMS (R4) v2.0.1
 
 ## ValueSet: IVR Urgency Adequate 
 
@@ -30,12 +30,12 @@
     "valueCanonical" : "http://fhir.ch/ig/ch-ems/CodeSystem/IVR-sct-supplement"
   }],
   "url" : "http://fhir.ch/ig/ch-ems/ValueSet/IVR-VS-urgency-adequate",
-  "version" : "2.0.0",
+  "version" : "2.0.1",
   "name" : "IVRVSurg_adequate",
   "title" : "IVR Urgency Adequate",
   "status" : "active",
   "experimental" : false,
-  "date" : "2026-12-18T04:51:20+00:00",
+  "date" : "2026-12-18T05:51:14+00:00",
   "publisher" : "HL7 Switzerland",
   "contact" : [{
     "name" : "HL7 Switzerland",

@@ -1,4 +1,4 @@
-# CH EMS Procedure: Precautions Infection - CH EMS (R4) v2.0.0
+# CH EMS Procedure: Precautions Infection - CH EMS (R4) v2.0.1
 
 ## Resource Profile: CH EMS Procedure: Precautions Infection 
 
@@ -25,11 +25,11 @@ Other representations of profile: [CSV](../StructureDefinition-ch-ems-procedure-
   "resourceType" : "StructureDefinition",
   "id" : "ch-ems-procedure-precautionsinfection",
   "url" : "http://fhir.ch/ig/ch-ems/StructureDefinition/ch-ems-procedure-precautionsinfection",
-  "version" : "2.0.0",
+  "version" : "2.0.1",
   "name" : "CHEmsProcedurePrecautionsInfection",
   "title" : "CH EMS Procedure: Precautions Infection",
   "status" : "active",
-  "date" : "2026-12-18T04:51:20+00:00",
+  "date" : "2026-12-18T05:51:14+00:00",
   "publisher" : "HL7 Switzerland",
   "contact" : [{
     "name" : "HL7 Switzerland",

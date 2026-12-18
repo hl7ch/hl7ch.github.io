@@ -10,7 +10,7 @@
   "id" : "ch.fhir.ig.ch-ems",
   "language" : "en",
   "url" : "http://fhir.ch/ig/ch-ems/ImplementationGuide/ch.fhir.ig.ch-ems",
-  "version" : "2.0.0",
+  "version" : "2.0.1",
   "name" : "CH_EMS",
   "title" : "CH EMS (R4)",
   "status" : "active",

@@ -1,4 +1,4 @@
-# CH EMS Extension: Person Role - CH EMS (R4) v2.0.0
+# CH EMS Extension: Person Role - CH EMS (R4) v2.0.1
 
 ## Extension: CH EMS Extension: Person Role 
 
@@ -30,11 +30,11 @@ Other representations of profile: [CSV](../StructureDefinition-ch-ems-ext-person
   "resourceType" : "StructureDefinition",
   "id" : "ch-ems-ext-personrole",
   "url" : "http://fhir.ch/ig/ch-ems/StructureDefinition/ch-ems-ext-personrole",
-  "version" : "2.0.0",
+  "version" : "2.0.1",
   "name" : "CHEmsExtPersonRole",
   "title" : "CH EMS Extension: Person Role",
   "status" : "active",
-  "date" : "2026-12-18T04:51:20+00:00",
+  "date" : "2026-12-18T05:51:14+00:00",
   "publisher" : "HL7 Switzerland",
   "contact" : [{
     "name" : "HL7 Switzerland",

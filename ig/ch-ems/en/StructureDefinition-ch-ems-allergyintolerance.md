@@ -1,4 +1,4 @@
-# CH EMS AllergyIntolerance - CH EMS (R4) v2.0.0
+# CH EMS AllergyIntolerance - CH EMS (R4) v2.0.1
 
 ## Resource Profile: CH EMS AllergyIntolerance 
 
@@ -26,11 +26,11 @@ Other representations of profile: [CSV](../StructureDefinition-ch-ems-allergyint
   "resourceType" : "StructureDefinition",
   "id" : "ch-ems-allergyintolerance",
   "url" : "http://fhir.ch/ig/ch-ems/StructureDefinition/ch-ems-allergyintolerance",
-  "version" : "2.0.0",
+  "version" : "2.0.1",
   "name" : "CHEmsAllergyIntolerance",
   "title" : "CH EMS AllergyIntolerance",
   "status" : "active",
-  "date" : "2026-12-18T04:51:20+00:00",
+  "date" : "2026-12-18T05:51:14+00:00",
   "publisher" : "HL7 Switzerland",
   "contact" : [{
     "name" : "HL7 Switzerland",

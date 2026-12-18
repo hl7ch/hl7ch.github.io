@@ -1,4 +1,4 @@
-# IVR Transport Reason - CH EMS (R4) v2.0.0
+# IVR Transport Reason - CH EMS (R4) v2.0.1
 
 ## ValueSet: IVR Transport Reason 
 
@@ -26,12 +26,12 @@
   "resourceType" : "ValueSet",
   "id" : "IVR-VS-transReason",
   "url" : "http://fhir.ch/ig/ch-ems/ValueSet/IVR-VS-transReason",
-  "version" : "2.0.0",
+  "version" : "2.0.1",
   "name" : "IVRVStransReason",
   "title" : "IVR Transport Reason",
   "status" : "active",
   "experimental" : false,
-  "date" : "2026-12-18T04:51:20+00:00",
+  "date" : "2026-12-18T05:51:14+00:00",
   "publisher" : "HL7 Switzerland",
   "contact" : [{
     "name" : "HL7 Switzerland",

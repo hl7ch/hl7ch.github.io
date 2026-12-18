@@ -1,4 +1,4 @@
-# CH EMS Observation: Blood Pressure - CH EMS (R4) v2.0.0
+# CH EMS Observation: Blood Pressure - CH EMS (R4) v2.0.1
 
 ## Resource Profile: CH EMS Observation: Blood Pressure 
 
@@ -29,11 +29,11 @@ Other representations of profile: [CSV](../StructureDefinition-ch-ems-observatio
     "valueCanonical" : "http://hl7.org/fhir/StructureDefinition/bp"
   }],
   "url" : "http://fhir.ch/ig/ch-ems/StructureDefinition/ch-ems-observation-bloodpressure",
-  "version" : "2.0.0",
+  "version" : "2.0.1",
   "name" : "CHEmsObservationBloodPressure",
   "title" : "CH EMS Observation: Blood Pressure",
   "status" : "active",
-  "date" : "2026-12-18T04:51:20+00:00",
+  "date" : "2026-12-18T05:51:14+00:00",
   "publisher" : "HL7 Switzerland",
   "contact" : [{
     "name" : "HL7 Switzerland",

@@ -1,4 +1,4 @@
-# IVR SNOMED CT Translations - CH EMS (R4) v2.0.0
+# IVR SNOMED CT Translations - CH EMS (R4) v2.0.1
 
 ## CodeSystem: IVR SNOMED CT Translations 
 
@@ -56,12 +56,12 @@ This Code system is referenced in the definition of the following value sets:
   "id" : "IVR-sct-supplement",
   "language" : "en",
   "url" : "http://fhir.ch/ig/ch-ems/CodeSystem/IVR-sct-supplement",
-  "version" : "2.0.0",
+  "version" : "2.0.1",
   "name" : "IVRSnomedCTSupplement",
   "title" : "IVR SNOMED CT Translations",
   "status" : "active",
   "experimental" : false,
-  "date" : "2026-12-18T04:51:20+00:00",
+  "date" : "2026-12-18T05:51:14+00:00",
   "publisher" : "HL7 Switzerland",
   "contact" : [{
     "name" : "HL7 Switzerland",

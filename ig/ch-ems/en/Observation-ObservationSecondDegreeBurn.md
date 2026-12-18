@@ -1,4 +1,4 @@
-# Second-degree Burn - CH EMS (R4) v2.0.0
+# Second-degree Burn - CH EMS (R4) v2.0.1
 
 ## Example Observation: Second-degree Burn
 

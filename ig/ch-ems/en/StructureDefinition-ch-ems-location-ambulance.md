@@ -1,4 +1,4 @@
-# CH EMS Location: Ambulance - CH EMS (R4) v2.0.0
+# CH EMS Location: Ambulance - CH EMS (R4) v2.0.1
 
 ## Resource Profile: CH EMS Location: Ambulance 
 
@@ -25,11 +25,11 @@ Other representations of profile: [CSV](../StructureDefinition-ch-ems-location-a
   "resourceType" : "StructureDefinition",
   "id" : "ch-ems-location-ambulance",
   "url" : "http://fhir.ch/ig/ch-ems/StructureDefinition/ch-ems-location-ambulance",
-  "version" : "2.0.0",
+  "version" : "2.0.1",
   "name" : "CHEmsLocationAmbulance",
   "title" : "CH EMS Location: Ambulance",
   "status" : "active",
-  "date" : "2026-12-18T04:51:20+00:00",
+  "date" : "2026-12-18T05:51:14+00:00",
   "publisher" : "HL7 Switzerland",
   "contact" : [{
     "name" : "HL7 Switzerland",

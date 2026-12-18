@@ -1,4 +1,4 @@
-# CH EMS Extension: Owner - CH EMS (R4) v2.0.0
+# CH EMS Extension: Owner - CH EMS (R4) v2.0.1
 
 ## Extension: CH EMS Extension: Owner 
 
@@ -30,11 +30,11 @@ Other representations of profile: [CSV](../StructureDefinition-ch-ems-ext-owner.
   "resourceType" : "StructureDefinition",
   "id" : "ch-ems-ext-owner",
   "url" : "http://fhir.ch/ig/ch-ems/StructureDefinition/ch-ems-ext-owner",
-  "version" : "2.0.0",
+  "version" : "2.0.1",
   "name" : "CHEmsExtOwner",
   "title" : "CH EMS Extension: Owner",
   "status" : "active",
-  "date" : "2026-12-18T04:51:20+00:00",
+  "date" : "2026-12-18T05:51:14+00:00",
   "publisher" : "HL7 Switzerland",
   "contact" : [{
     "name" : "HL7 Switzerland",

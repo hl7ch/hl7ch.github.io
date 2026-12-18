@@ -1,4 +1,4 @@
-# EMS Annotation to FHIR Mapping - CH EMS (R4) v2.0.0
+# EMS Annotation to FHIR Mapping - CH EMS (R4) v2.0.1
 
 ## ConceptMap: EMS Annotation to FHIR Mapping 
 
@@ -11,12 +11,12 @@
   "resourceType" : "ConceptMap",
   "id" : "EmsAnnotation2Fhir",
   "url" : "http://fhir.ch/ig/ch-ems/ConceptMap/EmsAnnotation2Fhir",
-  "version" : "2.0.0",
+  "version" : "2.0.1",
   "name" : "EmsAnnotation2Fhir",
   "title" : "EMS Annotation to FHIR Mapping",
   "status" : "active",
   "experimental" : false,
-  "date" : "2026-12-18T04:51:20+00:00",
+  "date" : "2026-12-18T05:51:14+00:00",
   "publisher" : "HL7 Switzerland",
   "contact" : [{
     "name" : "HL7 Switzerland",

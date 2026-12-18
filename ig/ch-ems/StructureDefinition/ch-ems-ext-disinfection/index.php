@@ -7,19 +7,19 @@ function Redirect($url)
 
 $accept = $_SERVER['HTTP_ACCEPT'];
 if (strpos($accept, 'application/json+fhir') !== false)
-  Redirect('https://fhir.ch/ig/ch-ems/2.0.0/StructureDefinition-ch-ems-ext-disinfection.json2');
+  Redirect('https://fhir.ch/ig/ch-ems/2.0.1/StructureDefinition-ch-ems-ext-disinfection.json2');
 elseif (strpos($accept, 'application/fhir+json') !== false)
-  Redirect('https://fhir.ch/ig/ch-ems/2.0.0/StructureDefinition-ch-ems-ext-disinfection.json1');
+  Redirect('https://fhir.ch/ig/ch-ems/2.0.1/StructureDefinition-ch-ems-ext-disinfection.json1');
 elseif (strpos($accept, 'json') !== false)
-  Redirect('https://fhir.ch/ig/ch-ems/2.0.0/StructureDefinition-ch-ems-ext-disinfection.json');
+  Redirect('https://fhir.ch/ig/ch-ems/2.0.1/StructureDefinition-ch-ems-ext-disinfection.json');
 elseif (strpos($accept, 'application/xml+fhir') !== false)
-  Redirect('https://fhir.ch/ig/ch-ems/2.0.0/StructureDefinition-ch-ems-ext-disinfection.xml2');
+  Redirect('https://fhir.ch/ig/ch-ems/2.0.1/StructureDefinition-ch-ems-ext-disinfection.xml2');
 elseif (strpos($accept, 'application/fhir+xml') !== false)
-  Redirect('https://fhir.ch/ig/ch-ems/2.0.0/StructureDefinition-ch-ems-ext-disinfection.xml1');
+  Redirect('https://fhir.ch/ig/ch-ems/2.0.1/StructureDefinition-ch-ems-ext-disinfection.xml1');
 elseif (strpos($accept, 'html') !== false)
-  Redirect('https://fhir.ch/ig/ch-ems/2.0.0/StructureDefinition-ch-ems-ext-disinfection.html');
+  Redirect('https://fhir.ch/ig/ch-ems/2.0.1/StructureDefinition-ch-ems-ext-disinfection.html');
 else 
-  Redirect('https://fhir.ch/ig/ch-ems/2.0.0/StructureDefinition-ch-ems-ext-disinfection.xml');
+  Redirect('https://fhir.ch/ig/ch-ems/2.0.1/StructureDefinition-ch-ems-ext-disinfection.xml');
 ?>
     
 You should not be seeing this page. If you do, PHP has failed badly.

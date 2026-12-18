@@ -1,4 +1,4 @@
-# Surgical Face Mask - CH EMS (R4) v2.0.0
+# Surgical Face Mask - CH EMS (R4) v2.0.1
 
 ## Example Procedure: Surgical Face Mask
 

@@ -1,4 +1,4 @@
-# CH EMS Document - CH EMS (R4) v2.0.0
+# CH EMS Document - CH EMS (R4) v2.0.1
 
 ## Resource Profile: CH EMS Document 
 
@@ -25,11 +25,11 @@ Other representations of profile: [CSV](../StructureDefinition-ch-ems-document.c
   "resourceType" : "StructureDefinition",
   "id" : "ch-ems-document",
   "url" : "http://fhir.ch/ig/ch-ems/StructureDefinition/ch-ems-document",
-  "version" : "2.0.0",
+  "version" : "2.0.1",
   "name" : "CHEmsDocument",
   "title" : "CH EMS Document",
   "status" : "active",
-  "date" : "2026-12-18T04:51:20+00:00",
+  "date" : "2026-12-18T05:51:14+00:00",
   "publisher" : "HL7 Switzerland",
   "contact" : [{
     "name" : "HL7 Switzerland",

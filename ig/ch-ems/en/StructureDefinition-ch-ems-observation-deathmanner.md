@@ -1,4 +1,4 @@
-# CH EMS Observation: Death Manner - CH EMS (R4) v2.0.0
+# CH EMS Observation: Death Manner - CH EMS (R4) v2.0.1
 
 ## Resource Profile: CH EMS Observation: Death Manner 
 
@@ -25,11 +25,11 @@ Other representations of profile: [CSV](../StructureDefinition-ch-ems-observatio
   "resourceType" : "StructureDefinition",
   "id" : "ch-ems-observation-deathmanner",
   "url" : "http://fhir.ch/ig/ch-ems/StructureDefinition/ch-ems-observation-deathmanner",
-  "version" : "2.0.0",
+  "version" : "2.0.1",
   "name" : "CHEmsObservationDeathManner",
   "title" : "CH EMS Observation: Death Manner",
   "status" : "active",
-  "date" : "2026-12-18T04:51:20+00:00",
+  "date" : "2026-12-18T05:51:14+00:00",
   "publisher" : "HL7 Switzerland",
   "contact" : [{
     "name" : "HL7 Switzerland",

@@ -1,4 +1,4 @@
-# IVR Diagnosis - CH EMS (R4) v2.0.0
+# IVR Diagnosis - CH EMS (R4) v2.0.1
 
 ## ValueSet: IVR Diagnosis 
 
@@ -32,12 +32,12 @@ The mapping of some terms of the IVR diagnosis list to SNOMED CT concepts still 
     "valueCanonical" : "http://fhir.ch/ig/ch-ems/CodeSystem/IVR-sct-supplement"
   }],
   "url" : "http://fhir.ch/ig/ch-ems/ValueSet/IVR-VS-diagnosis",
-  "version" : "2.0.0",
+  "version" : "2.0.1",
   "name" : "IVRVSdiagnosis",
   "title" : "IVR Diagnosis",
   "status" : "active",
   "experimental" : false,
-  "date" : "2026-12-18T04:51:20+00:00",
+  "date" : "2026-12-18T05:51:14+00:00",
   "publisher" : "HL7 Switzerland",
   "contact" : [{
     "name" : "HL7 Switzerland",

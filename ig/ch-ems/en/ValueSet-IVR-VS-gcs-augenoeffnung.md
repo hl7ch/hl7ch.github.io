@@ -1,4 +1,4 @@
-# IVR GCS Eye Opening - CH EMS (R4) v2.0.0
+# IVR GCS Eye Opening - CH EMS (R4) v2.0.1
 
 ## ValueSet: IVR GCS Eye Opening 
 
@@ -26,12 +26,12 @@
   "resourceType" : "ValueSet",
   "id" : "IVR-VS-gcs-augenoeffnung",
   "url" : "http://fhir.ch/ig/ch-ems/ValueSet/IVR-VS-gcs-augenoeffnung",
-  "version" : "2.0.0",
+  "version" : "2.0.1",
   "name" : "GcsAugenoeffnung",
   "title" : "IVR GCS Eye Opening",
   "status" : "active",
   "experimental" : false,
-  "date" : "2026-12-18T04:51:20+00:00",
+  "date" : "2026-12-18T05:51:14+00:00",
   "publisher" : "HL7 Switzerland",
   "contact" : [{
     "name" : "HL7 Switzerland",

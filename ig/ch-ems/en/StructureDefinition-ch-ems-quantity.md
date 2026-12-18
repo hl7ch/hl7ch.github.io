@@ -1,4 +1,4 @@
-# CH EMS Quantity - CH EMS (R4) v2.0.0
+# CH EMS Quantity - CH EMS (R4) v2.0.1
 
 ## Data Type Profile: CH EMS Quantity 
 
@@ -25,11 +25,11 @@ Other representations of profile: [CSV](../StructureDefinition-ch-ems-quantity.c
   "resourceType" : "StructureDefinition",
   "id" : "ch-ems-quantity",
   "url" : "http://fhir.ch/ig/ch-ems/StructureDefinition/ch-ems-quantity",
-  "version" : "2.0.0",
+  "version" : "2.0.1",
   "name" : "CHEmsQuantity",
   "title" : "CH EMS Quantity",
   "status" : "active",
-  "date" : "2026-12-18T04:51:20+00:00",
+  "date" : "2026-12-18T05:51:14+00:00",
   "publisher" : "HL7 Switzerland",
   "contact" : [{
     "name" : "HL7 Switzerland",

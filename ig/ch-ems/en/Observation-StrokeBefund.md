@@ -1,4 +1,4 @@
-# Stroke Befund - CH EMS (R4) v2.0.0
+# Stroke Befund - CH EMS (R4) v2.0.1
 
 ## Example Observation: Stroke Befund
 

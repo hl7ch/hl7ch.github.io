@@ -1,8 +1,15 @@
-# Changelog - CH EMS (R4) v2.0.0
+# Changelog - CH EMS (R4) v2.0.1
 
 ## Changelog
 
 All significant changes to this FHIR implementation guide will be documented on this page.
+
+### STU 2.0.1 (2026-12-18)
+
+#### Changed / Updated
+
+* Remove the STU Note box from the home pages
+* Corrects the version information of the earlier versions on fhir.ch
 
 ### STU 2 (2026-12-18)
 

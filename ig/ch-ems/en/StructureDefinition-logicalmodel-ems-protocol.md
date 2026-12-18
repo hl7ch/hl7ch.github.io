@@ -1,4 +1,4 @@
-# EMS Protocol - CH EMS (R4) v2.0.0
+# EMS Protocol - CH EMS (R4) v2.0.1
 
 ## Logical Model: EMS Protocol 
 
@@ -25,11 +25,11 @@ Other representations of profile: [CSV](../StructureDefinition-logicalmodel-ems-
   "resourceType" : "StructureDefinition",
   "id" : "logicalmodel-ems-protocol",
   "url" : "http://fhir.ch/ig/ch-ems/StructureDefinition/logicalmodel-ems-protocol",
-  "version" : "2.0.0",
+  "version" : "2.0.1",
   "name" : "LogicalModelEmsProtocol",
   "title" : "EMS Protocol",
   "status" : "active",
-  "date" : "2026-12-18T04:51:20+00:00",
+  "date" : "2026-12-18T05:51:14+00:00",
   "publisher" : "HL7 Switzerland",
   "contact" : [{
     "name" : "HL7 Switzerland",

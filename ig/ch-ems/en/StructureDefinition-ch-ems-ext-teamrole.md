@@ -1,4 +1,4 @@
-# CH EMS Extension: Team Role - CH EMS (R4) v2.0.0
+# CH EMS Extension: Team Role - CH EMS (R4) v2.0.1
 
 ## Extension: CH EMS Extension: Team Role 
 
@@ -30,11 +30,11 @@ Other representations of profile: [CSV](../StructureDefinition-ch-ems-ext-teamro
   "resourceType" : "StructureDefinition",
   "id" : "ch-ems-ext-teamrole",
   "url" : "http://fhir.ch/ig/ch-ems/StructureDefinition/ch-ems-ext-teamrole",
-  "version" : "2.0.0",
+  "version" : "2.0.1",
   "name" : "CHEmsExtTeamRole",
   "title" : "CH EMS Extension: Team Role",
   "status" : "active",
-  "date" : "2026-12-18T04:51:20+00:00",
+  "date" : "2026-12-18T05:51:14+00:00",
   "publisher" : "HL7 Switzerland",
   "contact" : [{
     "name" : "HL7 Switzerland",

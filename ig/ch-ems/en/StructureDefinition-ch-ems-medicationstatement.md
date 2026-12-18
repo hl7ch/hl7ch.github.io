@@ -1,4 +1,4 @@
-# CH EMS MedicationStatement - CH EMS (R4) v2.0.0
+# CH EMS MedicationStatement - CH EMS (R4) v2.0.1
 
 ## Resource Profile: CH EMS MedicationStatement 
 
@@ -26,11 +26,11 @@ Other representations of profile: [CSV](../StructureDefinition-ch-ems-medication
   "resourceType" : "StructureDefinition",
   "id" : "ch-ems-medicationstatement",
   "url" : "http://fhir.ch/ig/ch-ems/StructureDefinition/ch-ems-medicationstatement",
-  "version" : "2.0.0",
+  "version" : "2.0.1",
   "name" : "CHEmsMedicationStatement",
   "title" : "CH EMS MedicationStatement",
   "status" : "active",
-  "date" : "2026-12-18T04:51:20+00:00",
+  "date" : "2026-12-18T05:51:14+00:00",
   "publisher" : "HL7 Switzerland",
   "contact" : [{
     "name" : "HL7 Switzerland",
