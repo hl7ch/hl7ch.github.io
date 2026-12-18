@@ -7,19 +7,19 @@ function Redirect($url)
 
 $accept = $_SERVER['HTTP_ACCEPT'];
 if (strpos($accept, 'application/json+fhir') !== false)
-  Redirect('http://fhir.ch/ig/ch-emed/6.0.0/Medication-TriatecWithLocalCodes.json2');
+  Redirect('https://fhir.ch/ig/ch-emed/6.0.1/Medication-TriatecWithLocalCodes.json2');
 elseif (strpos($accept, 'application/fhir+json') !== false)
-  Redirect('http://fhir.ch/ig/ch-emed/6.0.0/Medication-TriatecWithLocalCodes.json1');
+  Redirect('https://fhir.ch/ig/ch-emed/6.0.1/Medication-TriatecWithLocalCodes.json1');
 elseif (strpos($accept, 'json') !== false)
-  Redirect('http://fhir.ch/ig/ch-emed/6.0.0/Medication-TriatecWithLocalCodes.json');
+  Redirect('https://fhir.ch/ig/ch-emed/6.0.1/Medication-TriatecWithLocalCodes.json');
 elseif (strpos($accept, 'application/xml+fhir') !== false)
-  Redirect('http://fhir.ch/ig/ch-emed/6.0.0/Medication-TriatecWithLocalCodes.xml2');
+  Redirect('https://fhir.ch/ig/ch-emed/6.0.1/Medication-TriatecWithLocalCodes.xml2');
 elseif (strpos($accept, 'application/fhir+xml') !== false)
-  Redirect('http://fhir.ch/ig/ch-emed/6.0.0/Medication-TriatecWithLocalCodes.xml1');
+  Redirect('https://fhir.ch/ig/ch-emed/6.0.1/Medication-TriatecWithLocalCodes.xml1');
 elseif (strpos($accept, 'html') !== false)
-  Redirect('http://fhir.ch/ig/ch-emed/6.0.0/Medication-TriatecWithLocalCodes.html');
+  Redirect('https://fhir.ch/ig/ch-emed/6.0.1/Medication-TriatecWithLocalCodes.html');
 else 
-  Redirect('http://fhir.ch/ig/ch-emed/6.0.0/Medication-TriatecWithLocalCodes.xml');
+  Redirect('https://fhir.ch/ig/ch-emed/6.0.1/Medication-TriatecWithLocalCodes.xml');
 ?>
     
 You should not be seeing this page. If you do, PHP has failed badly.
