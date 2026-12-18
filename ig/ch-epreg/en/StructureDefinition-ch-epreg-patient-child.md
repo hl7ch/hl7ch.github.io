@@ -1,4 +1,4 @@
-# CH EPREG Patient: Child - CH EPREG (R4) v1.0.1
+# CH EPREG Patient: Child - CH EPREG (R4) v1.0.2
 
 ## Resource Profile: CH EPREG Patient: Child 
 
@@ -25,11 +25,11 @@ Other representations of profile: [CSV](../StructureDefinition-ch-epreg-patient-
   "resourceType" : "StructureDefinition",
   "id" : "ch-epreg-patient-child",
   "url" : "http://fhir.ch/ig/ch-epreg/StructureDefinition/ch-epreg-patient-child",
-  "version" : "1.0.1",
+  "version" : "1.0.2",
   "name" : "ChEpregPatientChild",
   "title" : "CH EPREG Patient: Child",
   "status" : "active",
-  "date" : "2026-12-18T07:06:39+00:00",
+  "date" : "2026-12-18T09:15:20+00:00",
   "publisher" : "HL7 Switzerland",
   "contact" : [{
     "name" : "HL7 Switzerland",
@@ -86,7 +86,7 @@ Other representations of profile: [CSV](../StructureDefinition-ch-epreg-patient-
   "kind" : "resource",
   "abstract" : false,
   "type" : "Patient",
-  "baseDefinition" : "http://fhir.ch/ig/ch-core/StructureDefinition/ch-core-patient|7.0.0",
+  "baseDefinition" : "http://fhir.ch/ig/ch-core/StructureDefinition/ch-core-patient",
   "derivation" : "constraint",
   "differential" : {
     "element" : [{

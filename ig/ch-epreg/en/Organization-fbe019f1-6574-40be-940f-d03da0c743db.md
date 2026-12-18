@@ -1,4 +1,4 @@
-# UC 2: Geburtsklinik - CH EPREG (R4) v1.0.1
+# UC 2: Geburtsklinik - CH EPREG (R4) v1.0.2
 
 ## Example Organization: UC 2: Geburtsklinik
 

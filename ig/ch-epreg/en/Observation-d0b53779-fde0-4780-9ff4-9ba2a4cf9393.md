@@ -1,4 +1,4 @@
-# UC 2: 110 /min (27.03.2025) - CH EPREG (R4) v1.0.1
+# UC 2: 110 /min (27.03.2025) - CH EPREG (R4) v1.0.2
 
 ## Example Observation: UC 2: 110 /min (27.03.2025)
 

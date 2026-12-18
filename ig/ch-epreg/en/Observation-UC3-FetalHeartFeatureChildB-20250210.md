@@ -1,4 +1,4 @@
-# UC 3: 155 /min (10.02.2025 - Child B) - CH EPREG (R4) v1.0.1
+# UC 3: 155 /min (10.02.2025 - Child B) - CH EPREG (R4) v1.0.2
 
 ## Example Observation: UC 3: 155 /min (10.02.2025 - Child B)
 

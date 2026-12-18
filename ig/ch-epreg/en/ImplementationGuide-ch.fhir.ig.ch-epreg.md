@@ -10,7 +10,7 @@
   "id" : "ch.fhir.ig.ch-epreg",
   "language" : "en",
   "url" : "http://fhir.ch/ig/ch-epreg/ImplementationGuide/ch.fhir.ig.ch-epreg",
-  "version" : "1.0.1",
+  "version" : "1.0.2",
   "name" : "CH_EPREG",
   "title" : "CH EPREG (R4)",
   "status" : "active",
@@ -61,7 +61,7 @@
     "id" : "ch_fhir_ig_ch_lab_report",
     "uri" : "http://fhir.ch/ig/ch-lab-report/ImplementationGuide/ch.fhir.ig.ch-lab-report",
     "packageId" : "ch.fhir.ig.ch-lab-report",
-    "version" : "2.0.0"
+    "version" : "2.0.1"
   }],
   "definition" : {
     "extension" : [{

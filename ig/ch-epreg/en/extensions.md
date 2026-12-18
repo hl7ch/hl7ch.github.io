@@ -1,4 +1,4 @@
-# Extensions - CH EPREG (R4) v1.0.1
+# Extensions - CH EPREG (R4) v1.0.2
 
 ## Extensions
 

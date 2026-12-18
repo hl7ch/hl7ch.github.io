@@ -1,4 +1,4 @@
-# CH EPREG Document - CH EPREG (R4) v1.0.1
+# CH EPREG Document - CH EPREG (R4) v1.0.2
 
 ## Resource Profile: CH EPREG Document 
 
@@ -25,11 +25,11 @@ Other representations of profile: [CSV](../StructureDefinition-ch-epreg-document
   "resourceType" : "StructureDefinition",
   "id" : "ch-epreg-document",
   "url" : "http://fhir.ch/ig/ch-epreg/StructureDefinition/ch-epreg-document",
-  "version" : "1.0.1",
+  "version" : "1.0.2",
   "name" : "ChEpregDocument",
   "title" : "CH EPREG Document",
   "status" : "active",
-  "date" : "2026-12-18T07:06:39+00:00",
+  "date" : "2026-12-18T09:15:20+00:00",
   "publisher" : "HL7 Switzerland",
   "contact" : [{
     "name" : "HL7 Switzerland",
@@ -70,7 +70,7 @@ Other representations of profile: [CSV](../StructureDefinition-ch-epreg-document
   "kind" : "resource",
   "abstract" : false,
   "type" : "Bundle",
-  "baseDefinition" : "http://fhir.ch/ig/ch-core/StructureDefinition/ch-core-document-epr|7.0.0",
+  "baseDefinition" : "http://fhir.ch/ig/ch-core/StructureDefinition/ch-core-document-epr",
   "derivation" : "constraint",
   "differential" : {
     "element" : [{

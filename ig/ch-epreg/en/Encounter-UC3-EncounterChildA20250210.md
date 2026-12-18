@@ -1,4 +1,4 @@
-# UC 3: Examination 10.02.2025 - Child A - CH EPREG (R4) v1.0.1
+# UC 3: Examination 10.02.2025 - Child A - CH EPREG (R4) v1.0.2
 
 ## Example Encounter: UC 3: Examination 10.02.2025 - Child A
 

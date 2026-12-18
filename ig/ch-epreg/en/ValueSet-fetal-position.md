@@ -1,4 +1,4 @@
-# CH EPREG VS: Fetal Position - CH EPREG (R4) v1.0.1
+# CH EPREG VS: Fetal Position - CH EPREG (R4) v1.0.2
 
 ## ValueSet: CH EPREG VS: Fetal Position 
 
@@ -25,12 +25,12 @@
   "resourceType" : "ValueSet",
   "id" : "fetal-position",
   "url" : "http://fhir.ch/ig/ch-epreg/ValueSet/fetal-position",
-  "version" : "1.0.1",
+  "version" : "1.0.2",
   "name" : "FetalPosition",
   "title" : "CH EPREG VS: Fetal Position",
   "status" : "active",
   "experimental" : false,
-  "date" : "2026-12-18T07:06:39+00:00",
+  "date" : "2026-12-18T09:15:20+00:00",
   "publisher" : "HL7 Switzerland",
   "contact" : [{
     "name" : "HL7 Switzerland",

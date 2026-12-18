@@ -1,4 +1,4 @@
-# UC 1: 80.6 kg (23.01.2025) - CH EPREG (R4) v1.0.1
+# UC 1: 80.6 kg (23.01.2025) - CH EPREG (R4) v1.0.2
 
 ## Example Observation: UC 1: 80.6 kg (23.01.2025)
 

@@ -1,4 +1,4 @@
-# CH EPREG Organization: Treating Healthcare Provider - CH EPREG (R4) v1.0.1
+# CH EPREG Organization: Treating Healthcare Provider - CH EPREG (R4) v1.0.2
 
 ## Resource Profile: CH EPREG Organization: Treating Healthcare Provider 
 
@@ -25,11 +25,11 @@ Other representations of profile: [CSV](../StructureDefinition-ch-epreg-organiza
   "resourceType" : "StructureDefinition",
   "id" : "ch-epreg-organization-thcp",
   "url" : "http://fhir.ch/ig/ch-epreg/StructureDefinition/ch-epreg-organization-thcp",
-  "version" : "1.0.1",
+  "version" : "1.0.2",
   "name" : "ChEpregOrganizationTHCP",
   "title" : "CH EPREG Organization: Treating Healthcare Provider",
   "status" : "active",
-  "date" : "2026-12-18T07:06:39+00:00",
+  "date" : "2026-12-18T09:15:20+00:00",
   "publisher" : "HL7 Switzerland",
   "contact" : [{
     "name" : "HL7 Switzerland",
@@ -81,7 +81,7 @@ Other representations of profile: [CSV](../StructureDefinition-ch-epreg-organiza
   "kind" : "resource",
   "abstract" : false,
   "type" : "Organization",
-  "baseDefinition" : "http://fhir.ch/ig/ch-core/StructureDefinition/ch-core-organization|7.0.0",
+  "baseDefinition" : "http://fhir.ch/ig/ch-core/StructureDefinition/ch-core-organization",
   "derivation" : "constraint",
   "differential" : {
     "element" : [{

@@ -1,4 +1,4 @@
-# UC 2: Fabienne Babyglück - CH EPREG (R4) v1.0.1
+# UC 2: Fabienne Babyglück - CH EPREG (R4) v1.0.2
 
 ## Example Patient: UC 2: Fabienne Babyglück
 

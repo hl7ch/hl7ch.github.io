@@ -1,4 +1,4 @@
-# CH EPREG Observation (Lab): Fetal RhD - CH EPREG (R4) v1.0.1
+# CH EPREG Observation (Lab): Fetal RhD - CH EPREG (R4) v1.0.2
 
 ## Resource Profile: CH EPREG Observation (Lab): Fetal RhD 
 
@@ -29,11 +29,11 @@ Other representations of profile: [CSV](../StructureDefinition-ch-epreg-observat
     "valueCanonical" : "http://fhir.ch/ig/ch-lab-report/StructureDefinition/ch-lab-observation-results-laboratory"
   }],
   "url" : "http://fhir.ch/ig/ch-epreg/StructureDefinition/ch-epreg-observation-fetal-rhd",
-  "version" : "1.0.1",
+  "version" : "1.0.2",
   "name" : "ChEpregObservationFetalRhD",
   "title" : "CH EPREG Observation (Lab): Fetal RhD",
   "status" : "active",
-  "date" : "2026-12-18T07:06:39+00:00",
+  "date" : "2026-12-18T09:15:20+00:00",
   "publisher" : "HL7 Switzerland",
   "contact" : [{
     "name" : "HL7 Switzerland",

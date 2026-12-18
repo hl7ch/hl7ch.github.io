@@ -1,4 +1,4 @@
-# UC 3: Claudia Frühblick - CH EPREG (R4) v1.0.1
+# UC 3: Claudia Frühblick - CH EPREG (R4) v1.0.2
 
 ## Example Practitioner: UC 3: Claudia Frühblick
 

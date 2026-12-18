@@ -1,4 +1,4 @@
-# UC 2: Examination 27.03.2025 (Child) - CH EPREG (R4) v1.0.1
+# UC 2: Examination 27.03.2025 (Child) - CH EPREG (R4) v1.0.2
 
 ## Example Encounter: UC 2: Examination 27.03.2025 (Child)
 

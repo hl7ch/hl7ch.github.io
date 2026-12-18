@@ -1,4 +1,4 @@
-# UC 3: 120/75 mmHg (10.02.2025) - CH EPREG (R4) v1.0.1
+# UC 3: 120/75 mmHg (10.02.2025) - CH EPREG (R4) v1.0.2
 
 ## Example Observation: UC 3: 120/75 mmHg (10.02.2025)
 

@@ -1,4 +1,4 @@
-# UC 1: Examination 23.01.2025 (Mother) - CH EPREG (R4) v1.0.1
+# UC 1: Examination 23.01.2025 (Mother) - CH EPREG (R4) v1.0.2
 
 ## Example Encounter: UC 1: Examination 23.01.2025 (Mother)
 

@@ -1,4 +1,4 @@
-# UC 1: Supplementary Insurance - CH EPREG (R4) v1.0.1
+# UC 1: Supplementary Insurance - CH EPREG (R4) v1.0.2
 
 ## Example Coverage: UC 1: Supplementary Insurance
 

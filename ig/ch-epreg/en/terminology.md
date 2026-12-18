@@ -1,4 +1,4 @@
-# Terminology - CH EPREG (R4) v1.0.1
+# Terminology - CH EPREG (R4) v1.0.2
 
 ## Terminology
 

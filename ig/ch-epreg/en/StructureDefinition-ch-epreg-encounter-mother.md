@@ -1,4 +1,4 @@
-# CH EPREG Encounter: Mother - CH EPREG (R4) v1.0.1
+# CH EPREG Encounter: Mother - CH EPREG (R4) v1.0.2
 
 ## Resource Profile: CH EPREG Encounter: Mother 
 
@@ -25,11 +25,11 @@ Other representations of profile: [CSV](../StructureDefinition-ch-epreg-encounte
   "resourceType" : "StructureDefinition",
   "id" : "ch-epreg-encounter-mother",
   "url" : "http://fhir.ch/ig/ch-epreg/StructureDefinition/ch-epreg-encounter-mother",
-  "version" : "1.0.1",
+  "version" : "1.0.2",
   "name" : "ChEpregEncounterMother",
   "title" : "CH EPREG Encounter: Mother",
   "status" : "active",
-  "date" : "2026-12-18T07:06:39+00:00",
+  "date" : "2026-12-18T09:15:20+00:00",
   "publisher" : "HL7 Switzerland",
   "contact" : [{
     "name" : "HL7 Switzerland",
@@ -76,7 +76,7 @@ Other representations of profile: [CSV](../StructureDefinition-ch-epreg-encounte
   "kind" : "resource",
   "abstract" : false,
   "type" : "Encounter",
-  "baseDefinition" : "http://fhir.ch/ig/ch-core/StructureDefinition/ch-core-encounter|7.0.0",
+  "baseDefinition" : "http://fhir.ch/ig/ch-core/StructureDefinition/ch-core-encounter",
   "derivation" : "constraint",
   "differential" : {
     "element" : [{

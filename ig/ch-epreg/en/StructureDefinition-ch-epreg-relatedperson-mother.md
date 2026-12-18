@@ -1,4 +1,4 @@
-# CH EPREG RelatedPerson: Mother - CH EPREG (R4) v1.0.1
+# CH EPREG RelatedPerson: Mother - CH EPREG (R4) v1.0.2
 
 ## Resource Profile: CH EPREG RelatedPerson: Mother 
 
@@ -25,11 +25,11 @@ Other representations of profile: [CSV](../StructureDefinition-ch-epreg-relatedp
   "resourceType" : "StructureDefinition",
   "id" : "ch-epreg-relatedperson-mother",
   "url" : "http://fhir.ch/ig/ch-epreg/StructureDefinition/ch-epreg-relatedperson-mother",
-  "version" : "1.0.1",
+  "version" : "1.0.2",
   "name" : "ChEpregRelatedPersonMother",
   "title" : "CH EPREG RelatedPerson: Mother",
   "status" : "active",
-  "date" : "2026-12-18T07:06:39+00:00",
+  "date" : "2026-12-18T09:15:20+00:00",
   "publisher" : "HL7 Switzerland",
   "contact" : [{
     "name" : "HL7 Switzerland",
@@ -65,7 +65,7 @@ Other representations of profile: [CSV](../StructureDefinition-ch-epreg-relatedp
   "kind" : "resource",
   "abstract" : false,
   "type" : "RelatedPerson",
-  "baseDefinition" : "http://fhir.ch/ig/ch-core/StructureDefinition/ch-core-relatedperson|7.0.0",
+  "baseDefinition" : "http://fhir.ch/ig/ch-core/StructureDefinition/ch-core-relatedperson",
   "derivation" : "constraint",
   "differential" : {
     "element" : [{

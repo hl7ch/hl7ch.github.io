@@ -1,4 +1,4 @@
-# CH EPREG Coverage - CH EPREG (R4) v1.0.1
+# CH EPREG Coverage - CH EPREG (R4) v1.0.2
 
 ## Resource Profile: CH EPREG Coverage 
 
@@ -25,11 +25,11 @@ Other representations of profile: [CSV](../StructureDefinition-ch-epreg-coverage
   "resourceType" : "StructureDefinition",
   "id" : "ch-epreg-coverage",
   "url" : "http://fhir.ch/ig/ch-epreg/StructureDefinition/ch-epreg-coverage",
-  "version" : "1.0.1",
+  "version" : "1.0.2",
   "name" : "ChEpregCoverage",
   "title" : "CH EPREG Coverage",
   "status" : "active",
-  "date" : "2026-12-18T07:06:39+00:00",
+  "date" : "2026-12-18T09:15:20+00:00",
   "publisher" : "HL7 Switzerland",
   "contact" : [{
     "name" : "HL7 Switzerland",
@@ -86,7 +86,7 @@ Other representations of profile: [CSV](../StructureDefinition-ch-epreg-coverage
   "kind" : "resource",
   "abstract" : false,
   "type" : "Coverage",
-  "baseDefinition" : "http://fhir.ch/ig/ch-core/StructureDefinition/ch-core-coverage|7.0.0",
+  "baseDefinition" : "http://fhir.ch/ig/ch-core/StructureDefinition/ch-core-coverage",
   "derivation" : "constraint",
   "differential" : {
     "element" : [{
@@ -168,7 +168,7 @@ Other representations of profile: [CSV](../StructureDefinition-ch-epreg-coverage
       "path" : "Coverage.payor",
       "type" : [{
         "code" : "Reference",
-        "targetProfile" : ["http://fhir.ch/ig/ch-core/StructureDefinition/ch-core-organization|7.0.0"],
+        "targetProfile" : ["http://fhir.ch/ig/ch-core/StructureDefinition/ch-core-organization"],
         "aggregation" : ["contained"]
       }],
       "mustSupport" : true,

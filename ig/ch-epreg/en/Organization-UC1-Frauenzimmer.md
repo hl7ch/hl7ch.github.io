@@ -1,4 +1,4 @@
-# UC 1: Frauenzimmer - CH EPREG (R4) v1.0.1
+# UC 1: Frauenzimmer - CH EPREG (R4) v1.0.2
 
 ## Example Organization: UC 1: Frauenzimmer
 

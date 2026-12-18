@@ -7,19 +7,19 @@ function Redirect($url)
 
 $accept = $_SERVER['HTTP_ACCEPT'];
 if (strpos($accept, 'application/json+fhir') !== false)
-  Redirect('https://fhir.ch/ig/ch-epreg/1.0.1/Organization-UC1-LaborPipette.json2');
+  Redirect('https://fhir.ch/ig/ch-epreg/1.0.2/Organization-UC1-LaborPipette.json2');
 elseif (strpos($accept, 'application/fhir+json') !== false)
-  Redirect('https://fhir.ch/ig/ch-epreg/1.0.1/Organization-UC1-LaborPipette.json1');
+  Redirect('https://fhir.ch/ig/ch-epreg/1.0.2/Organization-UC1-LaborPipette.json1');
 elseif (strpos($accept, 'json') !== false)
-  Redirect('https://fhir.ch/ig/ch-epreg/1.0.1/Organization-UC1-LaborPipette.json');
+  Redirect('https://fhir.ch/ig/ch-epreg/1.0.2/Organization-UC1-LaborPipette.json');
 elseif (strpos($accept, 'application/xml+fhir') !== false)
-  Redirect('https://fhir.ch/ig/ch-epreg/1.0.1/Organization-UC1-LaborPipette.xml2');
+  Redirect('https://fhir.ch/ig/ch-epreg/1.0.2/Organization-UC1-LaborPipette.xml2');
 elseif (strpos($accept, 'application/fhir+xml') !== false)
-  Redirect('https://fhir.ch/ig/ch-epreg/1.0.1/Organization-UC1-LaborPipette.xml1');
+  Redirect('https://fhir.ch/ig/ch-epreg/1.0.2/Organization-UC1-LaborPipette.xml1');
 elseif (strpos($accept, 'html') !== false)
-  Redirect('https://fhir.ch/ig/ch-epreg/1.0.1/Organization-UC1-LaborPipette.html');
+  Redirect('https://fhir.ch/ig/ch-epreg/1.0.2/Organization-UC1-LaborPipette.html');
 else 
-  Redirect('https://fhir.ch/ig/ch-epreg/1.0.1/Organization-UC1-LaborPipette.xml');
+  Redirect('https://fhir.ch/ig/ch-epreg/1.0.2/Organization-UC1-LaborPipette.xml');
 ?>
     
 You should not be seeing this page. If you do, PHP has failed badly.

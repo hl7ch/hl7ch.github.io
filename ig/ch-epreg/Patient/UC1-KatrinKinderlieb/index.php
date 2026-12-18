@@ -7,19 +7,19 @@ function Redirect($url)
 
 $accept = $_SERVER['HTTP_ACCEPT'];
 if (strpos($accept, 'application/json+fhir') !== false)
-  Redirect('https://fhir.ch/ig/ch-epreg/1.0.1/Patient-UC1-KatrinKinderlieb.json2');
+  Redirect('https://fhir.ch/ig/ch-epreg/1.0.2/Patient-UC1-KatrinKinderlieb.json2');
 elseif (strpos($accept, 'application/fhir+json') !== false)
-  Redirect('https://fhir.ch/ig/ch-epreg/1.0.1/Patient-UC1-KatrinKinderlieb.json1');
+  Redirect('https://fhir.ch/ig/ch-epreg/1.0.2/Patient-UC1-KatrinKinderlieb.json1');
 elseif (strpos($accept, 'json') !== false)
-  Redirect('https://fhir.ch/ig/ch-epreg/1.0.1/Patient-UC1-KatrinKinderlieb.json');
+  Redirect('https://fhir.ch/ig/ch-epreg/1.0.2/Patient-UC1-KatrinKinderlieb.json');
 elseif (strpos($accept, 'application/xml+fhir') !== false)
-  Redirect('https://fhir.ch/ig/ch-epreg/1.0.1/Patient-UC1-KatrinKinderlieb.xml2');
+  Redirect('https://fhir.ch/ig/ch-epreg/1.0.2/Patient-UC1-KatrinKinderlieb.xml2');
 elseif (strpos($accept, 'application/fhir+xml') !== false)
-  Redirect('https://fhir.ch/ig/ch-epreg/1.0.1/Patient-UC1-KatrinKinderlieb.xml1');
+  Redirect('https://fhir.ch/ig/ch-epreg/1.0.2/Patient-UC1-KatrinKinderlieb.xml1');
 elseif (strpos($accept, 'html') !== false)
-  Redirect('https://fhir.ch/ig/ch-epreg/1.0.1/Patient-UC1-KatrinKinderlieb.html');
+  Redirect('https://fhir.ch/ig/ch-epreg/1.0.2/Patient-UC1-KatrinKinderlieb.html');
 else 
-  Redirect('https://fhir.ch/ig/ch-epreg/1.0.1/Patient-UC1-KatrinKinderlieb.xml');
+  Redirect('https://fhir.ch/ig/ch-epreg/1.0.2/Patient-UC1-KatrinKinderlieb.xml');
 ?>
     
 You should not be seeing this page. If you do, PHP has failed badly.

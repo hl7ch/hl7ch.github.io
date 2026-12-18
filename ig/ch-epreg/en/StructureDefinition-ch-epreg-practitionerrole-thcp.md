@@ -1,4 +1,4 @@
-# CH EPREG PractitionerRole: Treating Healthcare Provider - CH EPREG (R4) v1.0.1
+# CH EPREG PractitionerRole: Treating Healthcare Provider - CH EPREG (R4) v1.0.2
 
 ## Resource Profile: CH EPREG PractitionerRole: Treating Healthcare Provider 
 
@@ -25,11 +25,11 @@ Other representations of profile: [CSV](../StructureDefinition-ch-epreg-practiti
   "resourceType" : "StructureDefinition",
   "id" : "ch-epreg-practitionerrole-thcp",
   "url" : "http://fhir.ch/ig/ch-epreg/StructureDefinition/ch-epreg-practitionerrole-thcp",
-  "version" : "1.0.1",
+  "version" : "1.0.2",
   "name" : "ChEpregPractitionerRoleTHCP",
   "title" : "CH EPREG PractitionerRole: Treating Healthcare Provider",
   "status" : "active",
-  "date" : "2026-12-18T07:06:39+00:00",
+  "date" : "2026-12-18T09:15:20+00:00",
   "publisher" : "HL7 Switzerland",
   "contact" : [{
     "name" : "HL7 Switzerland",
@@ -76,7 +76,7 @@ Other representations of profile: [CSV](../StructureDefinition-ch-epreg-practiti
   "kind" : "resource",
   "abstract" : false,
   "type" : "PractitionerRole",
-  "baseDefinition" : "http://fhir.ch/ig/ch-core/StructureDefinition/ch-core-practitionerrole|7.0.0",
+  "baseDefinition" : "http://fhir.ch/ig/ch-core/StructureDefinition/ch-core-practitionerrole",
   "derivation" : "constraint",
   "differential" : {
     "element" : [{
@@ -137,7 +137,7 @@ Other representations of profile: [CSV](../StructureDefinition-ch-epreg-practiti
       "binding" : {
         "strength" : "preferred",
         "description" : "See also [Mapping Healthcare Provider](mapping-concept-valuesets.html#healthcare-provider).",
-        "valueSet" : "http://fhir.ch/ig/ch-term/ValueSet/HCProfessional.hcProfession|3.5.0"
+        "valueSet" : "http://fhir.ch/ig/ch-term/ValueSet/HCProfessional.hcProfession"
       },
       "mapping" : [{
         "identity" : "concept-pregnancy-passport",
@@ -151,7 +151,7 @@ Other representations of profile: [CSV](../StructureDefinition-ch-epreg-practiti
       "binding" : {
         "strength" : "preferred",
         "description" : "See also [Mapping Healthcare Provider](mapping-concept-valuesets.html#healthcare-provider).",
-        "valueSet" : "http://fhir.ch/ig/ch-term/ValueSet/HCProfessional.hcSpecialisation|3.5.0"
+        "valueSet" : "http://fhir.ch/ig/ch-term/ValueSet/HCProfessional.hcSpecialisation"
       },
       "mapping" : [{
         "identity" : "concept-pregnancy-passport",

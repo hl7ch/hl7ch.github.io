@@ -1,4 +1,4 @@
-# CH EPREG Observation (Base): Results Laboratory - CH EPREG (R4) v1.0.1
+# CH EPREG Observation (Base): Results Laboratory - CH EPREG (R4) v1.0.2
 
 ## Resource Profile: CH EPREG Observation (Base): Results Laboratory 
 
@@ -30,11 +30,11 @@ Other representations of profile: [CSV](../StructureDefinition-ch-epreg-observat
     "valueCanonical" : "http://fhir.ch/ig/ch-lab-report/StructureDefinition/ch-lab-observation-results-laboratory"
   }],
   "url" : "http://fhir.ch/ig/ch-epreg/StructureDefinition/ch-epreg-observation-results-lab",
-  "version" : "1.0.1",
+  "version" : "1.0.2",
   "name" : "ChEpregObservationResultsLab",
   "title" : "CH EPREG Observation (Base): Results Laboratory",
   "status" : "active",
-  "date" : "2026-12-18T07:06:39+00:00",
+  "date" : "2026-12-18T09:15:20+00:00",
   "publisher" : "HL7 Switzerland",
   "contact" : [{
     "name" : "HL7 Switzerland",
@@ -127,11 +127,11 @@ Other representations of profile: [CSV](../StructureDefinition-ch-epreg-observat
       "min" : 1,
       "type" : [{
         "code" : "Reference",
-        "targetProfile" : ["http://fhir.ch/ig/ch-core/StructureDefinition/ch-core-practitionerrole|7.0.0",
-        "http://fhir.ch/ig/ch-core/StructureDefinition/ch-core-practitioner|7.0.0",
-        "http://fhir.ch/ig/ch-core/StructureDefinition/ch-core-organization|7.0.0",
+        "targetProfile" : ["http://fhir.ch/ig/ch-core/StructureDefinition/ch-core-practitionerrole",
+        "http://fhir.ch/ig/ch-core/StructureDefinition/ch-core-practitioner",
+        "http://fhir.ch/ig/ch-core/StructureDefinition/ch-core-organization",
         "http://hl7.org/fhir/StructureDefinition/CareTeam",
-        "http://fhir.ch/ig/ch-core/StructureDefinition/ch-core-patient|7.0.0",
+        "http://fhir.ch/ig/ch-core/StructureDefinition/ch-core-patient",
         "http://hl7.org/fhir/StructureDefinition/RelatedPerson"]
       }]
     },

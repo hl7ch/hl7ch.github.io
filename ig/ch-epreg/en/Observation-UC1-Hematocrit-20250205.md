@@ -1,4 +1,4 @@
-# UC 1: Hematocrit 46 % (05.02.2025) - CH EPREG (R4) v1.0.1
+# UC 1: Hematocrit 46 % (05.02.2025) - CH EPREG (R4) v1.0.2
 
 ## Example Observation: UC 1: Hematocrit 46 % (05.02.2025)
 

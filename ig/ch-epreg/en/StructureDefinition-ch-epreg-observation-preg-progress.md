@@ -1,4 +1,4 @@
-# CH EPREG Observation (Base): Pregnancy Progress - CH EPREG (R4) v1.0.1
+# CH EPREG Observation (Base): Pregnancy Progress - CH EPREG (R4) v1.0.2
 
 ## Resource Profile: CH EPREG Observation (Base): Pregnancy Progress 
 
@@ -26,11 +26,11 @@ Other representations of profile: [CSV](../StructureDefinition-ch-epreg-observat
   "resourceType" : "StructureDefinition",
   "id" : "ch-epreg-observation-preg-progress",
   "url" : "http://fhir.ch/ig/ch-epreg/StructureDefinition/ch-epreg-observation-preg-progress",
-  "version" : "1.0.1",
+  "version" : "1.0.2",
   "name" : "ChEpregObservationPregProgress",
   "title" : "CH EPREG Observation (Base): Pregnancy Progress",
   "status" : "active",
-  "date" : "2026-12-18T07:06:39+00:00",
+  "date" : "2026-12-18T09:15:20+00:00",
   "publisher" : "HL7 Switzerland",
   "contact" : [{
     "name" : "HL7 Switzerland",

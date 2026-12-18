@@ -1,4 +1,4 @@
-# UC 3: Child B - CH EPREG (R4) v1.0.1
+# UC 3: Child B - CH EPREG (R4) v1.0.2
 
 ## Example Patient: UC 3: Child B
 

@@ -1,4 +1,4 @@
-# UC 2: RelatedPerson Mother - CH EPREG (R4) v1.0.1
+# UC 2: RelatedPerson Mother - CH EPREG (R4) v1.0.2
 
 ## Example RelatedPerson: UC 2: RelatedPerson Mother
 

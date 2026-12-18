@@ -1,4 +1,4 @@
-# CH EPREG Patient: Mother - CH EPREG (R4) v1.0.1
+# CH EPREG Patient: Mother - CH EPREG (R4) v1.0.2
 
 ## Resource Profile: CH EPREG Patient: Mother 
 
@@ -25,11 +25,11 @@ Other representations of profile: [CSV](../StructureDefinition-ch-epreg-patient-
   "resourceType" : "StructureDefinition",
   "id" : "ch-epreg-patient-mother",
   "url" : "http://fhir.ch/ig/ch-epreg/StructureDefinition/ch-epreg-patient-mother",
-  "version" : "1.0.1",
+  "version" : "1.0.2",
   "name" : "ChEpregPatientMother",
   "title" : "CH EPREG Patient: Mother",
   "status" : "active",
-  "date" : "2026-12-18T07:06:39+00:00",
+  "date" : "2026-12-18T09:15:20+00:00",
   "publisher" : "HL7 Switzerland",
   "contact" : [{
     "name" : "HL7 Switzerland",
@@ -86,7 +86,7 @@ Other representations of profile: [CSV](../StructureDefinition-ch-epreg-patient-
   "kind" : "resource",
   "abstract" : false,
   "type" : "Patient",
-  "baseDefinition" : "http://fhir.ch/ig/ch-core/StructureDefinition/ch-core-patient-epr|7.0.0",
+  "baseDefinition" : "http://fhir.ch/ig/ch-core/StructureDefinition/ch-core-patient-epr",
   "derivation" : "constraint",
   "differential" : {
     "element" : [{
@@ -368,7 +368,7 @@ Other representations of profile: [CSV](../StructureDefinition-ch-epreg-patient-
       "max" : "*",
       "type" : [{
         "code" : "ContactPoint",
-        "profile" : ["http://fhir.ch/ig/ch-core/StructureDefinition/ch-core-contactpoint-ech-46-phone|7.0.0"]
+        "profile" : ["http://fhir.ch/ig/ch-core/StructureDefinition/ch-core-contactpoint-ech-46-phone"]
       }],
       "mustSupport" : true,
       "mapping" : [{
@@ -466,7 +466,7 @@ Other representations of profile: [CSV](../StructureDefinition-ch-epreg-patient-
       "max" : "*",
       "type" : [{
         "code" : "ContactPoint",
-        "profile" : ["http://fhir.ch/ig/ch-core/StructureDefinition/ch-core-contactpoint-ech-46-email|7.0.0"]
+        "profile" : ["http://fhir.ch/ig/ch-core/StructureDefinition/ch-core-contactpoint-ech-46-email"]
       }],
       "mapping" : [{
         "identity" : "concept-pregnancy-passport",
@@ -481,7 +481,7 @@ Other representations of profile: [CSV](../StructureDefinition-ch-epreg-patient-
       "max" : "*",
       "type" : [{
         "code" : "ContactPoint",
-        "profile" : ["http://fhir.ch/ig/ch-core/StructureDefinition/ch-core-contactpoint-ech-46-phone|7.0.0"]
+        "profile" : ["http://fhir.ch/ig/ch-core/StructureDefinition/ch-core-contactpoint-ech-46-phone"]
       }],
       "mustSupport" : true,
       "mapping" : [{
