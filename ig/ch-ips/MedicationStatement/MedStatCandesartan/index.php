@@ -7,19 +7,19 @@ function Redirect($url)
 
 $accept = $_SERVER['HTTP_ACCEPT'];
 if (strpos($accept, 'application/json+fhir') !== false)
-  Redirect('http://fhir.ch/ig/ch-ips/2.0.0/MedicationStatement-MedStatCandesartan.json2');
+  Redirect('https://fhir.ch/ig/ch-ips/2.0.1/MedicationStatement-MedStatCandesartan.json2');
 elseif (strpos($accept, 'application/fhir+json') !== false)
-  Redirect('http://fhir.ch/ig/ch-ips/2.0.0/MedicationStatement-MedStatCandesartan.json1');
+  Redirect('https://fhir.ch/ig/ch-ips/2.0.1/MedicationStatement-MedStatCandesartan.json1');
 elseif (strpos($accept, 'json') !== false)
-  Redirect('http://fhir.ch/ig/ch-ips/2.0.0/MedicationStatement-MedStatCandesartan.json');
+  Redirect('https://fhir.ch/ig/ch-ips/2.0.1/MedicationStatement-MedStatCandesartan.json');
 elseif (strpos($accept, 'application/xml+fhir') !== false)
-  Redirect('http://fhir.ch/ig/ch-ips/2.0.0/MedicationStatement-MedStatCandesartan.xml2');
+  Redirect('https://fhir.ch/ig/ch-ips/2.0.1/MedicationStatement-MedStatCandesartan.xml2');
 elseif (strpos($accept, 'application/fhir+xml') !== false)
-  Redirect('http://fhir.ch/ig/ch-ips/2.0.0/MedicationStatement-MedStatCandesartan.xml1');
+  Redirect('https://fhir.ch/ig/ch-ips/2.0.1/MedicationStatement-MedStatCandesartan.xml1');
 elseif (strpos($accept, 'html') !== false)
-  Redirect('http://fhir.ch/ig/ch-ips/2.0.0/MedicationStatement-MedStatCandesartan.html');
+  Redirect('https://fhir.ch/ig/ch-ips/2.0.1/MedicationStatement-MedStatCandesartan.html');
 else 
-  Redirect('http://fhir.ch/ig/ch-ips/2.0.0/MedicationStatement-MedStatCandesartan.xml');
+  Redirect('https://fhir.ch/ig/ch-ips/2.0.1/MedicationStatement-MedStatCandesartan.xml');
 ?>
     
 You should not be seeing this page. If you do, PHP has failed badly.
